@@ -49,7 +49,7 @@ The kickoff meeting (19 Nov 2026) also said the university wants to reuse this p
 | D5 | Who edits after launch | The web team, in the repo. Organizers send changes through the technical committee chair. | No CMS logins to secure; every change reviewed in a pull request. |
 | D6 | Pages at launch | Core call-for-papers set + Program, Keynotes and Partners as **visible "to be announced" pages**. | Chosen by B2 over auto-hidden pages. Trade-off: three placeholder pages make the site look less complete; mitigated by a designed state that says when each will be filled. |
 | D7 | Assets | Check iul.edu.lb first, then request from IUL (open item O3). | iul.edu.lb has no usable campus photos and only a raster logo. |
-| D8 | Visual direction | "Scholarly editorial" style tile and AR/EN homepage approved ("i like it"). | See [design-system.md](../design/design-system.md) and its mocks. |
+| D8 | Visual direction | "Scholarly editorial" style tile and AR/EN homepage approved ("i like it"). Revised 26 Nov 2026 to the anti-slop rules (`docs/design/anti-slop-rules.md`); the 25 Nov mock is superseded until re-approved. | See [design-system.md](../design/design-system.md) and its mocks. |
 | D9 | Relationship to IUL branding | Endorsed sub-brand: the conference keeps its own logo kit; IUL shows through the seal first in the header, the official strip, the footer and the `iul.edu.lb` domain. The palette is in the seal's blue family, not identical. | The organizer-approved logo gives the conference its own recognisable identity; the university's endorsement carries the trust. Details in design-system.md §1. |
 
 ## 6. Success criteria
