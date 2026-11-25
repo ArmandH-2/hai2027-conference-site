@@ -20,10 +20,9 @@ export type PageId = (typeof PAGES)[number];
 // Astro gives the base with or without a trailing slash depending on config; always end with one.
 const BASE = import.meta.env.BASE_URL.replace(/\/*$/, '/');
 
-/** Path below the base: Arabic has no prefix, English lives under en/; the home page has no slug. */
+/** Path below the base: every page lives under its locale (ar/ or en/); a home page has no further slug. */
 function slugOf(locale: SiteLocale, page: PageId): string {
-  const prefix = locale === 'en' ? 'en/' : '';
-  return page === 'home' ? prefix : `${prefix}${page}/`;
+  return page === 'home' ? `${locale}/` : `${locale}/${page}/`;
 }
 
 export function pagePath(locale: SiteLocale, page: PageId, hash?: string): string {
@@ -35,14 +34,14 @@ export const FR_PATH = `${BASE}fr/`;
 /** Flipped to true when the French text arrives. */
 export const FR_PUBLISHED = false;
 
-/** Entries for getStaticPaths of the catch-all route. The Arabic home has no path parameter. */
+/** Entries for getStaticPaths of the catch-all route. */
 export function staticPaths(): {
-  params: { path: string | undefined };
+  params: { path: string };
   props: { locale: SiteLocale; page: PageId };
 }[] {
   return (['ar', 'en'] as const).flatMap((locale) =>
     PAGES.map((page) => ({
-      params: { path: slugOf(locale, page).replace(/\/$/, '') || undefined },
+      params: { path: slugOf(locale, page).replace(/\/$/, '') },
       props: { locale, page },
     })),
   );
