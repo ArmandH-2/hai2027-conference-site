@@ -1,16 +1,22 @@
 ---
-export function getStaticPaths() {
-  return [{ params: { path: undefined } }];
-}
+import { staticPaths } from '../lib/routes';
+
+export const getStaticPaths = staticPaths;
+
+const { locale, page } = Astro.props;
+const dir = locale === 'ar' ? 'rtl' : 'ltr';
 ---
 
-<html lang="ar" dir="rtl">
+<html lang={locale} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HAI 2027</title>
+    <title>{page} | HAI 2027</title>
+    <meta name="description" content={`Placeholder for the ${page} page.`} />
   </head>
   <body>
-    <h1>HAI 2027</h1>
+    <main id="main">
+      <h1>{page}</h1>
+    </main>
   </body>
 </html>
