@@ -4,11 +4,11 @@
 
 **Goal:** a static Arabic (default, RTL) and English conference website under `/conferences/hai2027/` that meets the blueprint, its budgets and WCAG 2.2 AA, passes CI, plus a single-file Home fallback build.
 
-**Architecture:** Astro static output renders typed content (YAML content collections, typed UI strings, one links config) into plain HTML and CSS. One catch-all route renders every page in every locale from a single route table. About 1 KB of client JavaScript adds date-relative text (days left, current milestone), the menu dialog, the disclosure menus and the copy button. A post-build guard script fails the build on any broken guarantee (allowlist, CSP, metadata).
+**Architecture:** Astro static output renders typed content (YAML content collections, typed UI strings, one links config) into plain HTML and CSS. One catch-all route renders every page in every locale from a single route table. About 1 KB of client JavaScript adds date-relative text (days left, current milestone), the menu dialog and the disclosure menus. A post-build guard script fails the build on any broken guarantee (allowlist, CSP, metadata).
 
 **Tech stack:** Astro 7.4, TypeScript strict, Tailwind CSS 4.3, Starwind UI 3.6 (copied in), `@tabler/icons` 3.53, Fontsource 5.3 files through the Astro Fonts API, pnpm 10, Node 24 LTS; Vitest 5, Playwright 1.65, `@axe-core/playwright` 4.14, `@lhci/cli` 0.16, linkinator 8, cheerio.
 
-**Spec:** [`docs/product/prd.md`](../product/prd.md), [`docs/ux/`](../ux/), [`docs/design/design-system.md`](../design/design-system.md), [`docs/architecture/`](../architecture/). Content source of truth: the organizers' v4 draft (`Artifcats/drafts/v4-latest-2026-11-24.html`, outside the repo). Visual reference: [`docs/design/mocks/`](../design/mocks/) and the approved artifact.
+**Spec:** [`docs/product/prd.md`](../product/prd.md), [`docs/ux/`](../ux/), [`docs/design/design-system.md`](../design/design-system.md), [`docs/architecture/`](../architecture/). Binding for all UI and copy: [`docs/design/anti-slop-rules.md`](../design/anti-slop-rules.md). Content source of truth: the organizers' v4 draft (`Artifcats/drafts/v4-latest-2026-11-24.html`, outside the repo). Visual reference: the revised mocks once approved; the 25 Nov mocks in [`docs/design/mocks/`](../design/mocks/) are superseded ([audit](../design/anti-slop-audit-2026-11-26.md)).
 
 ## Decisions taken before execution (owner, 25 Nov 2026)
 
@@ -19,8 +19,23 @@ These came from measuring, not from the spec.
 | P1 | **The specified fonts exceed the budget.** Measured (Fontsource 5.3 WOFF2): Kufi Arabic 600 47.4 KB, 700 43.9 KB; Naskh Arabic variable 94.0 KB; Inter variable Latin 48.3 KB; Source Serif 4 400 20.1 KB, 600 21.5 KB, italic 400 20.1 KB. Arabic pages need **233.6 KB** (budget 180); Latin pages **110.0 KB** (budget 100). | **Keep the approved typography and raise the budgets:** Arabic fonts **240 KB**, Latin fonts **120 KB** (the English call for papers carries the Arabic verse, ≈ 204 KB, so it uses the 240 KB budget), Home total **300 KB**. Cost: about +0.3 s for fonts on Slow 4G on a first visit, cached afterwards. The lean alternative (Noto's own Latin subsets, 176.4 KB) and the conditions for switching are tracked in [issue #1](https://github.com/ArmandH-2/hai2027-conference-site/issues/1). Amends ADR 0004 and performance-budget.md in milestone 1. |
 | P2 | **Repository visibility.** A private repository on the free plan has no branch protection, CodeQL, code scanning or push protection, and its Actions minutes ran out. | **Public** since 25 Nov 2026, after a history scan (gitleaks clean, no personal data); the repository was then recreated with a history that names people only by role. Secret scanning, push protection and Dependabot alerts and security updates are on; branch protection on `main` is set in Task 1.9 once the CI check names exist. |
 | P3 | **The fallback deadline comes before the remaining pages.** ADR 0006 needs the single-file Home by 5 Dec 2026 if IUL IT hasn't answered O1. | Build order: foundation → layout → Home → call for papers / Submit / Dates → **fallback** → remaining pages → share cards, print, SEO. |
-| P4 | **One string the spec doesn't give:** what the panel says on the deadline day itself (0 days left). | Arabic «اليوم آخر يوم لاستلام الملخصات», English "Today is the last day to submit abstracts". |
+| P4 | **One string the spec doesn't give:** what the submission block says on the deadline day itself (0 days left). | Arabic «اليوم آخر يوم لاستلام الملخصات», English "Today is the last day to submit abstracts". |
 | P5 | **PR previews** (ADR 0006) need a host. | Deferred. Organizers review screenshots attached to PRs until a host is chosen. |
+
+### Revision, 26 Nov 2026
+
+The owner asked for maximum professionalism and nothing that looks AI-made. UI tasks now follow [`docs/design/anti-slop-rules.md`](../design/anti-slop-rules.md), which wins over the design system on conflict. Every UI implementer and reviewer prompt names that file as binding, and every UI or copy PR includes the rulebook §5 checks in its description. The task lines below are edited in place; in short:
+
+- **1.5:** contrast pairs only for the tokens that remain; the Starwind add list waits on the owner's decision (open question in design-system §6).
+- **2.2:** no shield icon in the official strip.
+- **2.4:** no CopyText; the contact email is a `mailto:` link.
+- **2.5:** no StatusPill; the block shows one status sentence and, at most, a small days-left note. The component is renamed SubmissionBlock.
+- **3.2:** ThemeList, DatesTable and a plain to-be-announced paragraph replace ThemeCard, Steps, Timeline, the striped Notice and TbaCard.
+- **3.3:** Home sections as revised in page-specs.
+- **4.2:** plain lists (no tick icons).
+- **4.3:** DatesTable instead of a timeline.
+- **6.3:** contact is a `mailto:` link only.
+- **Also:** P1's font numbers and Task 1.6 assume Inter; if the owner picks IBM Plex Sans (audit open question 1), both are re-measured. Task 7.1 drops the gold rule from the share card (gold stays inside the mark).
 
 ## Global constraints
 
@@ -39,6 +54,7 @@ Every task's requirements include these. Values are copied from the spec.
 - WCAG 2.2 AA; zero axe violations in AR and EN; focus outline 2 px `--focus`, 3 px offset; targets ≥ 44 × 44 px; skip link first; one `h1`; no motion beyond 180 ms colour/press feedback; everything instant under `prefers-reduced-motion`. ([accessibility.md](../ux/accessibility.md))
 - Mobile first. Breakpoints: phablet 480, tablet 768, laptop 960, desktop 1140 px. Sticky submit bar below 960 px, 64 px + safe-area inset, reserved with `scroll-padding-bottom`. No horizontal scroll at ≥ 320 px. ([responsive.md](../ux/responsive.md))
 - One filled primary button per view: the submission link (or, on Attend, the registration link).
+- [`anti-slop-rules.md`](../design/anti-slop-rules.md) is binding for every UI and copy change: no eyebrows, pills, side stripes, card grids, step rows, timelines, arrows on links, decorative icons or imagery. Every UI or copy PR lists the rulebook §5 checks and their results.
 - Tokens, type scale, radii, elevation, motion and icon names exactly as [design-system.md](../design/design-system.md). Icons only from Tabler, inlined at build, `aria-hidden`. The header shows the IUL seal first, then the 2.3 KB mark SVG plus live text; never the outlined lockups. The seal is never recoloured.
 - Content is copied from v4, not rewritten, except where page-specs gives new copy. Nothing invented: no speakers, partners, photos, phone number or committee spellings beyond v4 until the organizers confirm (O4–O9). Unconfirmed items use the "to be announced" state.
 - Repo hygiene: tool artefacts (`CLAUDE.md`, `.claude/`, `.caveman.json`, `.playwright-mcp/`) stay in `.git/info/exclude`; `.gitignore` holds only project entries. Conventional Commits; one feature branch and one PR per milestone; nothing merges to `main` without the owner's OK. Docs change in the same PR as the code they describe.
@@ -48,8 +64,8 @@ Every task's requirements include these. Values are copied from the spec.
 Inputs the spec implies but no feature test would naturally hit. Each has a test in the task that owns the code.
 
 1. **Build machine time zone.** A build or test run west of UTC must not render 12 January as 11 January. Test: date formatting under `TZ=America/Los_Angeles` (Task 1.3).
-2. **Visitors outside Beirut on the deadline day.** At 22:30 on 12 Jan in California it is already 13 Jan in Beirut: the panel must say closed. Test: Playwright clock + `timezoneId` (Task 2.5).
-3. **JavaScript blocked or failing.** The panel must still show the absolute deadline, never an empty or "NaN days" countdown. Test: JS-disabled context (Task 2.5).
+2. **Visitors outside Beirut on the deadline day.** At 22:30 on 12 Jan in California it is already 13 Jan in Beirut: the submission block must say closed. Test: Playwright clock + `timezoneId` (Task 2.5).
+3. **JavaScript blocked or failing.** The submission block must still show the absolute deadline, never an empty or "NaN days" countdown. Test: JS-disabled context (Task 2.5).
 4. **English pages downloading Arabic fonts** through the «العربية» language link. Test: on `/en/` no font request contains `arabic`, except on the call for papers (verse exception) (Task 2.2).
 5. **Lookalike and smuggled URLs** (`forms-cloud-microsoft.com`, `https://forms.cloud.microsoft@evil.example`, `forms.cloud.microsoft.evil.example`, trailing dot, `http:`). Test: allowlist unit tests (Task 1.2).
 
@@ -80,10 +96,10 @@ src/
   styles/global.css         imports: tokens, theme, base, print
   styles/tokens.css         design tokens, light + dark
   styles/theme.css          Starwind variable mapping (the one theme file)
-  components/starwind/      CLI-copied components (button, badge, card, alert, table)
+  components/starwind/      CLI-copied components (button, table; pending the owner's Starwind decision)
   components/layout/        OfficialStrip, SiteHeader, MainNav, MobileMenu, LanguageLinks, SiteFooter, StickySubmitBar, SkipLink
-  components/               Icon, ExternalAction, SubmissionPanel, StatusPill, TbaCard, Notice, ThemeCard, Steps, Timeline, LegalArticles, Verse, CopyText, LocalDate, LastUpdated, JsonLd
-  scripts/                  schedule.ts, disclosure.ts, menu.ts, copy.ts   (client, bundled by Astro)
+  components/               Icon, ExternalAction, SubmissionBlock, DefinitionList, DatesTable, ThemeList, Notice, TbaParagraph, LegalArticles, Verse, LocalDate, LastUpdated, JsonLd
+  scripts/                  schedule.ts, disclosure.ts, menu.ts   (client, bundled by Astro)
   layouts/BaseLayout.astro  html lang/dir, head metadata, fonts, CSP
   views/                    one view per page: Home.astro, CallForPapers.astro, …
   pages/[...path].astro     the only route: getStaticPaths over PAGES × locales
@@ -204,10 +220,10 @@ expect(panelState(new Date('2027-03-20T08:00:00Z'), m)).toBe('past');
 
 **Files:** create `src/styles/{global,tokens,theme,base}.css`, `src/components/Icon.astro`, `tests/unit/contrast.test.ts`; Starwind CLI output under `src/components/starwind/`.
 
-- [ ] **Step 1: failing contrast test.** Parse `tokens.css` (light block and dark block), compute WCAG relative-luminance contrast, and assert every pair in the design-system §2 table: e.g. `ink/paper ≥ 4.5`, `muted/paper ≥ 4.5`, `action/paper ≥ 4.5`, `white/action ≥ 4.5`, `gold-text/paper ≥ 4.5`, `gold-text/gold-wash ≥ 4.5`, `action/teal-wash ≥ 4.5`, `action-on-navy/navy ≥ 4.5`, `gold-on-navy/navy ≥ 4.5`, `focus/paper ≥ 3`, and the dark pairs (`ink/paper`, `muted/paper`, `action-text/action`, `gold/paper`) ≥ 4.5.
-- [ ] **Step 2:** red. **Step 3:** write `tokens.css` with the exact hex values from design-system §2, dark values under `@media (prefers-color-scheme: dark)`; the submission panel stays `#132B47` in dark. **Step 4:** green.
-- [ ] **Step 5:** `pnpm dlx starwind@3.6.0 init`, then `add button badge card alert table`. Review each copied file: replace any physical property with its logical one, remove anything that renders a `style=` attribute, check focus styles. Map Starwind's `--primary`, `--primary-foreground`, `--border`, `--ring`, `--background`, `--foreground`, `--muted`, `--radius` to our tokens in `theme.css` only.
-- [ ] **Step 6:** `Icon.astro`: props `name: IconName` (a union of the design-system §5 names), `fwd?: boolean` (adds `.icon-fwd`, which applies `scale: -1 1` under `:dir(ltr)`), `class?`. Loads `@tabler/icons/icons/outline/<name>.svg?raw` through `import.meta.glob` restricted to those names; sets `aria-hidden="true"`, `width/height="1.25em"`, `stroke-width="1.75"`.
+- [ ] **Step 1: failing contrast test.** Parse `tokens.css` (light block and dark block), compute WCAG relative-luminance contrast, and assert every text pair in the design-system §2 table, and only those (the removed tokens have no tests): `ink/paper ≥ 4.5`, `heading/paper ≥ 4.5`, `muted/paper ≥ 4.5`, `action/paper ≥ 4.5`, `white/action ≥ 4.5`, `white/action-hover ≥ 4.5`, `action-on-navy/navy ≥ 4.5`, `navy/action-on-navy ≥ 4.5`, `focus/paper ≥ 3`, and the dark pairs (`ink/paper`, `heading/paper`, `muted/paper`, `action-text/action`) ≥ 4.5. Gold has no text pair: it never carries text.
+- [ ] **Step 2:** red. **Step 3:** write `tokens.css` with the exact hex values from design-system §2, dark values under `@media (prefers-color-scheme: dark)`; the submission block stays `#132B47` in dark. **Step 4:** green.
+- [ ] **Step 5:** only if the owner keeps Starwind (design-system §6): `pnpm dlx starwind@3.6.0 init`, then `add button table` (badge, card and alert are banned patterns). If the owner drops it, write Button and Table by hand on the same tokens and skip the theme mapping. Review each copied file: replace any physical property with its logical one, remove anything that renders a `style=` attribute, check focus styles. Map Starwind's `--primary`, `--primary-foreground`, `--border`, `--ring`, `--background`, `--foreground`, `--muted`, `--radius` to our tokens in `theme.css` only.
+- [ ] **Step 6:** `Icon.astro`: props `name: IconName` (a union of the 5 action icons in design-system §5), `class?`. No directional variant: the site has no arrows. Loads `@tabler/icons/icons/outline/<name>.svg?raw` through `import.meta.glob` restricted to those names; sets `aria-hidden="true"`, `width/height="1.25em"`, `stroke-width="1.75"`.
 - [ ] **Step 7:** commit `feat(design): add tokens with contrast tests, Starwind theme mapping and icons`.
 
 ### Task 1.6: fonts and base layout
@@ -258,7 +274,7 @@ expect(panelState(new Date('2027-03-20T08:00:00Z'), m)).toBe('past');
 
 **Files:** create `src/i18n/ui.ts` (`interface UiStrings`), `src/i18n/ar.ts`, `src/i18n/en.ts` (`satisfies UiStrings`), `tests/unit/i18n.test.ts`.
 
-Covers: skip link, official strip sentence, language names, nav labels and group names (sitemap table), menu button, footer about line and legal line, submit button, domain caption template ("Opens the official conference form on {domain}"), panel labels for every `PanelState`, the plural forms for days left and "+ N more topics" (rtl-and-bidi table), P4's last-day string, "To be announced" pill, "Last updated" prefix, copy button idle/copied. Test: both locales have identical key sets, including nested plural objects (a missing key also fails `astro check`).
+Covers: skip link, official strip sentence, language names, nav labels and group names (sitemap table), menu button, footer about line and legal line, submit button, domain caption template ("Opens the official conference form on {domain}"), panel labels for every `PanelState`, the status sentences (open, closed, each later state), the plural forms for days left (rtl-and-bidi table), P4's last-day string, the word "next" for the DatesTable, the to-be-announced sentences, "Last updated" prefix. Test: both locales have identical key sets, including nested plural objects (a missing key also fails `astro check`).
 
 - [ ] Steps: failing key-parity test → write strings (Arabic copied from v4 and page-specs) → green → commit `feat(i18n): add typed Arabic and English UI strings`.
 
@@ -266,7 +282,7 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 
 **Files:** `src/components/layout/{OfficialStrip,LanguageLinks,SkipLink}.astro`, `tests/e2e/language.spec.ts`.
 
-- Strip: `shield-check` icon, the sentence with **iul.edu.lb** in `<bdi>`, then the language links. Language links: Arabic pages show `English · Français`, English pages `العربية · Français`; each link has `lang` and `hreflang`; the Français link renders only when `FR_PUBLISHED`. Switching keeps the page (`pagePath(other, page)`).
+- Strip: the sentence with **iul.edu.lb** in `<bdi>` (no icon), then the language links. Language links: Arabic pages show `English · Français`, English pages `العربية · Français`; each link has `lang` and `hreflang`; the Français link renders only when `FR_PUBLISHED`. Switching keeps the page (`pagePath(other, page)`).
 - [ ] e2e: from `/dates/` the English link goes to `/en/dates/` and back; on `/en/` no font request URL contains `arabic` (review focus 4).
 - [ ] Commit `feat(layout): add official strip, language links and skip link`.
 
@@ -274,35 +290,35 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 
 **Files:** `src/components/layout/{SiteHeader,MainNav,MobileMenu}.astro`, `src/scripts/{disclosure,menu}.ts`, `public/brand/{iul-seal.*,hai2027-mark.svg}`, `tests/e2e/navigation.spec.ts`.
 
-- Header: IUL seal (raster as supplied, until O3 brings a vector; explicit `width`/`height`, `alt` "Islamic University of Lebanon" in the page language), then the 2.3 KB mark (copied from the logo kit, unmodified) plus the live short name from 480 px; desktop (≥ 1140 px) shows the seven nav items and the header submit button (secondary styling, since the hero panel holds the page's primary button on Home).
-- Disclosure menus (About, Attend): `<button aria-expanded aria-controls>`, toggle on click/Enter/Space, Esc closes and returns focus; no hover-open. `aria-current="page"` with the 2 px gold underline.
+- Header: IUL seal (raster as supplied, until O3 brings a vector; explicit `width`/`height`, `alt` "Islamic University of Lebanon" in the page language), then the 2.3 KB mark (copied from the logo kit, unmodified) plus the live short name from 480 px; desktop (≥ 1140 px) shows the seven nav items and the header submit button (secondary styling, since the hero submission block holds the page's primary button on Home).
+- Disclosure menus (About, Attend): `<button aria-expanded aria-controls>`, toggle on click/Enter/Space, Esc closes and returns focus; no hover-open. `aria-current="page"` with a 2 px `--action` underline.
 - Below 1140 px: "Menu / القائمة" button opens a native `<dialog>` via `showModal()`; without JS the button is a link to `#site-map`.
 - [ ] e2e (Chromium and WebKit): Tab reaches the About button, Enter expands, Esc collapses with focus on the button; at 360 px the dialog opens, traps focus, Esc closes, focus returns to the menu button; current page has `aria-current`.
 - [ ] Commit `feat(layout): add header with seal and mark, disclosure nav and menu dialog`.
 
 ### Task 2.4: footer
 
-**Files:** `src/components/layout/SiteFooter.astro`, `src/components/CopyText.astro`, `src/scripts/copy.ts`.
+**Files:** `src/components/layout/SiteFooter.astro`.
 
-- About line, full site map (`id="site-map"`, both groups, the no-JS navigation), contact email as selectable text in `<bdi>` with a copy button (falls back to selecting the text when the Clipboard API is unavailable) and a `mailto:` link, the Arabic tagline (Arabic site only), legal line.
-- [ ] e2e: copy button shows the "copied" state in Chromium; the email text is selectable. Commit `feat(layout): add footer with site map and copyable contact email`.
+- About line, full site map (`id="site-map"`, both groups, the no-JS navigation), contact email as a `mailto:` link in `<bdi>` (no copy button, no phone line while `site.phone` is null), the Arabic tagline (Arabic site only), legal line.
+- [ ] e2e: the contact link's `href` is `mailto:` + `site.contactEmail` on every route; no phone text renders while `site.phone` is null. Commit `feat(layout): add footer with site map and contact link`.
 
-### Task 2.5: submission panel, sticky bar and schedule script
+### Task 2.5: submission block, sticky bar and schedule script
 
-**Files:** `src/components/{SubmissionPanel,ExternalAction,StatusPill,LocalDate}.astro`, `src/components/layout/StickySubmitBar.astro`, `src/scripts/schedule.ts`, `tests/e2e/schedule.spec.ts`.
+**Files:** `src/components/{SubmissionBlock,ExternalAction,LocalDate}.astro`, `src/components/layout/StickySubmitBar.astro`, `src/scripts/schedule.ts`, `tests/e2e/schedule.spec.ts`.
 
 **Interfaces:**
 - `ExternalAction` props `{ href: string; label: string; variant: 'primary' | 'on-navy' | 'secondary' }`: asserts `isAllowedUrl` at build, renders the button and the domain caption from `domainOf(href)`.
-- `SubmissionPanel` props `{ variant: 'full' | 'compact' }`: renders one block per `PanelState` with `data-panel-state`, all but the build-time state `hidden`; the open block holds `<span data-days-until="2027-01-12" data-forms='…json…'>` that stays empty in HTML (no-JS shows the absolute date only).
-- `schedule.ts` (≤ 1 KB minified): imports `panelState`, `daysUntil`, `pluralForm`; on load it unhides the current state block, fills each `data-days-until` span (P4 string at 0) and toggles `[data-show-from]`/`[data-show-until]` elements through `isShown`.
-- [ ] **Step 1: failing e2e** with `page.clock.setFixedTime`: 1 Dec 2026 (Beirut) → open state, Arabic text `42 يومًا متبقيًا`; 12 Jan 2027 12:00 Beirut → P4 string; `timezoneId: 'America/Los_Angeles'` at 12 Jan 2027 14:30 local → `awaiting-decision` (review focus 2); `javaScriptEnabled: false` → absolute deadline visible and no empty countdown element (review focus 3); at 360 px the sticky bar's link equals `submissionUrl()` on every route, and at 1280 px the header button does.
+- `SubmissionBlock` props `{ variant: 'full' | 'compact' }`: navy, 8 px radius, no shadow, no pill, no display number. Renders one status sentence per `PanelState` with `data-panel-state`, all but the build-time state `hidden`; the open sentence ends with `<span data-days-until="2027-01-12" data-forms='…json…'>` in body size that stays empty in HTML (no-JS shows the absolute date only), then the primary button, domain line and one text link.
+- `schedule.ts` (≤ 1 KB minified): imports `panelState`, `daysUntil`, `pluralForm`; on load it unhides the current status sentence, fills each `data-days-until` span as "(N days left)" (P4 string at 0) and toggles `[data-show-from]`/`[data-show-until]` elements through `isShown`.
+- [ ] **Step 1: failing e2e** with `page.clock.setFixedTime`: 1 Dec 2026 (Beirut) → open state, Arabic text contains `42 يومًا متبقيًا` at body font size; 12 Jan 2027 12:00 Beirut → P4 string; `timezoneId: 'America/Los_Angeles'` at 12 Jan 2027 14:30 local → `awaiting-decision` (review focus 2); `javaScriptEnabled: false` → absolute deadline visible and no empty countdown element (review focus 3); at 360 px the sticky bar's link equals `submissionUrl()` on every route, and at 1280 px the header button does.
 - [ ] **Step 2–4:** red, implement, green. Check the script size in `dist/_astro/*.js` (≤ 1 KB for schedule).
-- [ ] **Step 5:** commit `feat(submission): add submission panel, sticky bar and Beirut-time schedule script`.
+- [ ] **Step 5:** commit `feat(submission): add submission block, sticky bar and Beirut-time schedule script`.
 
 ### Task 2.6: verify the shell
 
-- [ ] Playwright screenshots of a placeholder page at 360/768/1280/1920 × AR/EN × Chromium/WebKit; reflow at 320 px and 200% zoom (`scrollWidth <= clientWidth`); compare header, strip and footer with `docs/design/mocks/`.
-- [ ] `/impeccable critique` on the shell; fix what matters. `/code-review`, `/security-review`; PR "Milestone 2: layout shell"; report; merge on OK.
+- [ ] Playwright screenshots of a placeholder page at 360/768/1280/1920 × AR/EN × Chromium/WebKit; reflow at 320 px and 200% zoom (`scrollWidth <= clientWidth`); compare header, strip and footer with the revised mocks once approved (the 25 Nov mocks are superseded).
+- [ ] Rulebook §5 checks on the shell (zero hits to pass); `/impeccable critique` on the shell; fix what matters. `/code-review`, `/security-review`; PR "Milestone 2: layout shell"; report; merge on OK.
 
 ## Milestone 3: Home (branch `feat/home`)
 
@@ -318,22 +334,25 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 
 ### Task 3.2: Home components
 
-**Files:** `src/components/{ThemeCard,Steps,Timeline,Notice,TbaCard,LastUpdated}.astro`.
+**Files:** `src/components/{DefinitionList,ThemeList,DatesTable,Notice,TbaParagraph,LastUpdated}.astro`.
 
-- `ThemeCard` `{ theme, locale }`: ordinal label in gold-text (المحور الأول … / Theme 1 …), title, first three topics, link "+ N more topics" (plural) to `pagePath(locale,'call-for-papers','theme-'+id)`.
-- `Steps` (`<ol>`, numbers in gold-text), `Timeline` (`<ol>` of `<time>`; done/next/upcoming from `daysUntil` at build plus `data-show-*` hooks for the client; horizontal from 900 px), `Notice` (Starwind Alert, gold wash, start border), `TbaCard` (dashed card, gold pill, sentence with date or "once confirmed", contact email), `LastUpdated` (`updated` date via `formatDate`).
-- [ ] Commit `feat(components): add theme card, steps, timeline, notice and to-be-announced card`.
+- `DefinitionList` `{ items: { term, value }[] }`: a `<dl>` for the hero facts (Date / Venue / Fees / Paper languages), no icons.
+- `ThemeList` `{ themes, locale }`: a `<ul>` of native `<details>`, 2 columns from 768 px; each summary is the official ordinal and title from v4 («المحور الأول: …» / "Theme 1: …"), each body the full sub-topic list; forced open in print.
+- `DatesTable` `{ dates, locale }`: a `<table>` with `<th scope="col">` Date / What happens and `<time>` cells; the next milestone's row bold with the visible word "next", from `daysUntil` at build plus `data-show-*` hooks for the client.
+- `Notice` `{ bordered?: boolean }`: a plain paragraph (key clause in `<strong>`), or a full 1 px `--line` box with 8 px radius when `bordered`; no side stripe, no tint. `TbaParagraph` `{ what, when?: string }`: one plain paragraph with the date or "once confirmed", then the contact email as a `mailto:` link; no card, pill or dashed border. `LastUpdated` (`updated` date via `formatDate`).
+- [ ] Commit `feat(components): add definition list, theme list, dates table, notice and to-be-announced paragraph`.
 
 ### Task 3.3: Home view
 
 **Files:** `src/views/Home.astro`, `src/components/JsonLd.astro` (schema.org `Event` per seo-and-social.md).
 
-- Sections 1–6 exactly as page-specs Home: hero split (title side first in reading order; panel `full`), central question in Naskh / Source Serif quote, six theme cards, how to take part (three steps + publication notice), key dates timeline, attending cards (Register and Partners in the to-be-announced state).
+- Sections 1–6 exactly as page-specs Home: hero (H1 title with the official subtitle on its own line in the same heading, organizers and patronage sentence in body colour, `DefinitionList` facts; title side first in reading order) beside the `SubmissionBlock` `full`; central question in Naskh / Source Serif quote; `ThemeList`; key dates `DatesTable` with the publication notice and the abstract-length sentence; attending as 2 paragraphs with text links. No eyebrows, no icons on facts, no to-be-announced items on Home.
 - [ ] Commit `feat(home): build Arabic and English home pages`.
 
 ### Task 3.4: verify Home
 
-- [ ] Screenshots at the four widths × AR/EN × two engines against `home-ar-desktop.jpg`, `home-en-desktop.jpg`, `home-ar-mobile.jpg`; fix differences that aren't deliberate.
+- [ ] Screenshots at the four widths × AR/EN × two engines against the revised Home mocks once approved (the 25 Nov `home-*.jpg` files are superseded); fix differences that aren't deliberate.
+- [ ] Rulebook §5 checks on Home (rulebook pass with zero hits, zoom-out, logo-swap, value inventory, side-by-side with 2 reference sites); results in the PR description.
 - [ ] Chrome DevTools MCP Lighthouse (mobile) on `/` and `/en/`: budgets met, LCP ≤ 2.5 s; axe zero; `/impeccable critique` and `/impeccable audit` on Home, fix what matters.
 - [ ] `/code-review`, `/security-review`; PR "Milestone 3: Home"; report with screenshots; merge on OK.
 
@@ -343,19 +362,19 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 
 **Files:** `src/views/CallForPapers.astro`, `src/components/{Verse,LegalArticles,OnThisPage}.astro`.
 
-- Sections 1–10 from page-specs. Themes: `<section id="theme-N">` on desktop; below 960 px each theme is a `<details>`, open only when the URL hash targets it (the schedule script's tiny hash handler, or `open` on theme 1 when no hash). Conditions as LegalArticles ("المادة الأولى … السادسة / Article 1 … 6"). Side column ≥ 960 px: sticky compact panel + "On this page" anchors.
+- Sections 1–10 from page-specs. Themes: `<section id="theme-N">` on desktop; below 960 px each theme is a `<details>`, open only when the URL hash targets it (the schedule script's tiny hash handler, or `open` on theme 1 when no hash). Conditions as LegalArticles, the legal number inline as each item's own opening text («المادة الأولى.» / "Article 1."), not a label above. No arrows on links; the CTA block is the button, the domain line and one text link. Side column ≥ 960 px: sticky compact submission block + "On this page" anchors.
 - [ ] e2e: `/call-for-papers/#theme-4` at 360 px opens theme 4 only; all six anchors resolve. Commit `feat(cfp): build the call for papers pages`.
 
 ### Task 4.2: Submit view
 
 **Files:** `src/views/Submit.astro`.
 
-- Checklist (tick icons), steps selected by `site.submission.system` (both lists in the content file), "Where your data goes" note linking `links.microsoftPrivacy`, threat model T2's sentence ("This website never asks for a password. Sign in only on the Microsoft address shown here, and ignore emails that ask you to submit anywhere else"), full-paper `TbaCard` (until 25 Jan 2027 via `data-show-until`), the CMT acknowledgement in English with `lang="en"` on both locales, rendered only when the system is `cmt`; help line with the contact email.
+- "Before you start" as a plain bulleted list (no tick icons), steps as a plain `<ol>` selected by `site.submission.system` (both lists in the content file), "Where your data goes" note linking `links.microsoftPrivacy`, threat model T2's sentence ("This website never asks for a password. Sign in only on the Microsoft address shown here, and ignore emails that ask you to submit anywhere else"), full-paper `TbaParagraph` (until 25 Jan 2027 via `data-show-until`), the CMT acknowledgement in English with `lang="en"` on both locales, rendered only when the system is `cmt`; help line with the contact email.
 - [ ] Test: a build with `SUBMISSION_SYSTEM=cmt` and no CMT link fails with the `submissionUrl()` message; with a CMT link on the allowlist it shows the CMT steps and the acknowledgement. Commit `feat(submit): build submit pages with the forms/CMT switch`.
 
 ### Task 4.3: Dates view
 
-- [ ] H1, Beirut-time intro, vertical `Timeline`, the v4 note; commit `feat(dates): build key dates pages`.
+- [ ] H1, Beirut-time intro, `DatesTable` (not a timeline), the v4 note; commit `feat(dates): build key dates pages`.
 
 ### Task 4.4: verify
 
@@ -375,19 +394,19 @@ Start by asking the owner what the file must contain: the existing demo holds th
 
 ## Milestone 6: remaining pages (branch `feat/remaining-pages`)
 
-- [ ] **Task 6.1: Committees.** `src/content/people.yaml` (`{ role: {ar,en}, name: {ar, en} }`, v4 English spellings, Media Committee correction only after O5 is confirmed); desktop `<table>` with `<th scope="row">`, phones `<dl>`; scientific committees `TbaCard`.
-- [ ] **Task 6.2: Program, Keynotes, Partners.** To-be-announced states with the page-specs sentences (Program: "published on 11 March 2027"); Partners shows v4 §partnerships bullets 2–4 as text.
-- [ ] **Task 6.3: Venue, Attend, Contact, 404.** Venue with `#remote` (v4 participation rule) and the map link (`ExternalAction`, `links.venueMap`); Attend reads `site.registrationOpen` and `links.attendeeForm` (to-be-announced state now); Contact with CopyText, postal address, phone only when `site.phone` is set; bilingual `404.astro`.
+- [ ] **Task 6.1: Committees.** `src/content/people.yaml` (`{ role: {ar,en}, name: {ar, en} }`, v4 English spellings, Media Committee correction only after O5 is confirmed); desktop `<table>` with `<th scope="row">`, phones `<dl>`; scientific committees `TbaParagraph`.
+- [ ] **Task 6.2: Program, Keynotes, Partners.** `TbaParagraph` with the page-specs sentences (Program: "published on 11 March 2027"); Partners shows v4 §partnerships bullets 2–4 as text.
+- [ ] **Task 6.3: Venue, Attend, Contact, 404.** Venue with `#remote` (v4 participation rule) and the map link (`ExternalAction`, `links.venueMap`); Attend reads `site.registrationOpen` and `links.attendeeForm` (`TbaParagraph` now); Contact with the email as a `mailto:` link only (no copy button), postal address, phone only when `site.phone` is set; bilingual `404.astro`.
 - [ ] **Task 6.4: content-change runbook** `docs/runbooks/content-change.md` (branch → one content file → PR with the organizer's approval quoted → CI → review → merge → deploy per the deploy runbook, written once O1 is answered).
 - [ ] **Task 6.5: verify** (Task 3.4 set over all new pages). PR "Milestone 6"; report; merge on OK.
 
 ## Milestone 7: share cards, print, SEO (branch `feat/share-print-seo`)
 
-- [ ] **Task 7.1: share cards.** `scripts/og-cards.ts` renders one SVG template per language (navy, mark, title in Kufi / Inter, dates, "IUL · Wardaniyeh", gold rule, 1000 × 500 safe area) to 1200 × 630 PNG with sharp; output committed to `public/og/`; test: each ≤ 300 KB. Open Graph and Twitter tags in `BaseLayout`.
+- [ ] **Task 7.1: share cards.** `scripts/og-cards.ts` renders one SVG template per language (navy, mark, title in the display faces, dates, "IUL · Wardaniyeh", 1000 × 500 safe area; gold only inside the mark) to 1200 × 630 PNG with sharp; output committed to `public/og/`; test: each ≤ 300 KB. Open Graph and Twitter tags in `BaseLayout`.
 - [ ] **Task 7.2: sitemap and icons.** `@astrojs/sitemap` with i18n alternates; favicons and a minimal manifest from the logo kit; no service worker.
 - [ ] **Task 7.3: print.** `@media print` section per print.md; Playwright `page.pdf` of the Arabic call → 4–5 A4 pages, every `<details>` open, no theme split across pages (checked by eye on the PDF).
 - [ ] **Task 7.4: visual goldens.** `toHaveScreenshot` for every route at the four widths in both engines, generated on Linux by a `workflow_dispatch` job and committed.
-- [ ] **Task 7.5: release audit.** `/security-review` over the whole codebase (not just the diff) against the threat model; Lighthouse on every route; manual keyboard pass; `/impeccable audit` site-wide. Tag `v0.1.0`; CI attaches `dist.zip` and its SHA-256 to the release. PR "Milestone 7"; report; merge on OK.
+- [ ] **Task 7.5: release audit.** `/security-review` over the whole codebase (not just the diff) against the threat model; Lighthouse on every route; manual keyboard pass; `/impeccable audit` site-wide; rulebook §5 checks on every page. Tag `v0.1.0`; CI attaches `dist.zip` and its SHA-256 to the release. PR "Milestone 7"; report; merge on OK.
 
 ## Waiting on the organizers (not blocking)
 
