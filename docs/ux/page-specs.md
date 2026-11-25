@@ -21,7 +21,7 @@ Days-left and the next milestone are computed in the visitor's browser by a smal
 
 ---
 
-## Home `/`, `/en/`
+## Home `/ar/`, `/en/`
 
 Job: get an author from "what is this?" to the submit link in one screen, and give enough credibility to act. The submission block leads; every other section supports it, and each takes the shape of its content (definition list, prose, list, table).
 
@@ -37,7 +37,7 @@ Job: get an author from "what is this?" to the submit link in one screen, and gi
 
 Not on Home, deliberately: committee table (one link from About), CMT acknowledgement (Submit page), Al-Mutanabbi verse (Call for papers), the objectives list (Call for papers), registration and partners (their own pages, V14), any step row or timeline (the DatesTable is the steps).
 
-## Call for papers `/call-for-papers/`
+## Call for papers `/ar/call-for-papers/`, `/en/call-for-papers/`
 
 Job: the complete, printable call. Long-form reading page; side column on desktop.
 
@@ -55,7 +55,7 @@ Job: the complete, printable call. Long-form reading page; side column on deskto
 Side column (desktop ≥ 960 px): sticky compact submission block + "On this page" anchor list. **Why:** on a long page the deadline and the way back to each section stay in reach.
 Print: see [print.md](print.md). This is the page people print and pin up.
 
-## Submit `/submit/`
+## Submit `/ar/submit/`, `/en/submit/`
 
 Job: remove every doubt between "I want to submit" and pressing submit on Microsoft's form.
 
@@ -71,35 +71,35 @@ Job: remove every doubt between "I want to submit" and pressing submit on Micros
 7. CMT acknowledgement (required by Microsoft when CMT is used): the English sentence from v4 §cmt-requirements, shown on both language versions (Microsoft's wording, `lang="en"` inside the Arabic page). Hidden while the system is Forms. **Why:** a condition of using CMT.
 8. Help: contact email as a `mailto:` link. **Why:** a stuck submitter needs a person.
 
-## Key dates `/dates/`
+## Key dates `/ar/dates/`, `/en/dates/`
 
 1. H1, intro line (all deadlines Beirut time, UTC+2). **Why:** authors abroad must convert the deadline to their own time.
 2. DatesTable, 5 milestones (v4 §dates), next milestone in bold with the word "next". Each date is a `<time datetime>`. Not a timeline (V7). **Why:** one place to check every deadline.
 3. v4 note on full-paper review comments and journal schedules. **Why:** sets expectations for dates the conference does not control.
 4. "Add to calendar" is **not** included: an `.ics` file is a download most of the audience won't use, and the dates are few.
 
-## Program `/program/` (to be announced)
+## Program `/ar/program/`, `/en/program/` (to be announced)
 
 Launch: the to-be-announced paragraph: "The final scientific program and presentation guidelines are published on **11 March 2027**." + a Key dates link. **Why:** presenters and attendees come here to plan their 2 days; until then they need the publication date.
 
 Filled state (March): day tabs (18 / 19 March) using a radio-style tab list that degrades to two stacked sections; per day a table of sessions: time · hall · session title · chair · papers (author, title). Day 1 morning opening is shared; afternoon sessions run in parallel halls (kickoff meeting), so hall is a column, not a separate page. Remote presentations are marked with the word "remote / عن بُعد" (no icon).
 
-## Keynote speakers `/keynotes/` (to be announced)
+## Keynote speakers `/ar/keynotes/`, `/en/keynotes/` (to be announced)
 
 Launch: the to-be-announced paragraph: "Keynote speakers are announced once confirmed." **Why:** visitors deciding whether to attend look for the speakers. Filled state: one entry per speaker (photo 1:1, name, title and affiliation, talk title, short bio ≤ 80 words, language of the talk), set as headings with text, not a card grid. Photos only with written permission.
 
-## Committees `/committees/`
+## Committees `/ar/committees/`, `/en/committees/`
 
 1. H1 "اللجان / Committees". **Why:** names the page.
 2. Supreme committee (v4 §committee) as role → name pairs. Desktop: a two-column semantic table (`<th scope="row">` for role). Phones: the same data as a definition list (`<dl>`), not a CSS-hacked table, so screen readers keep the pairing. **Why:** authors and their institutions check who stands behind a conference before submitting.
 3. Scientific committees: the to-be-announced paragraph (v4 §partnerships first bullet: "formed of professors from local, Arab and international universities and announced on the proposal of the scientific committee chairs"). **Why:** reviewers' standing matters to authors; the paragraph says when they are named.
 4. Latin spellings come from the organizers (PRD O4/O5); until confirmed, the English page shows names as in v4 English with the Media Committee correction applied only after confirmation.
 
-## Partners and journals `/partners/` (to be announced)
+## Partners and journals `/ar/partners/`, `/en/partners/` (to be announced)
 
 Launch: v4 §partnerships bullets 2–4 as text + the to-be-announced paragraph. **Why:** authors want to know where accepted papers can be published. Filled: logo grid (SVG, monochrome navy, equal optical size, linked to the partner's site with the domain shown on hover/focus) and a journals list (name, publisher, ISSN, free or supported publication).
 
-## Venue and travel `/venue/`
+## Venue and travel `/ar/venue/`, `/en/venue/`
 
 1. H1 "المكان والسفر / Venue and travel". **Why:** names the page.
 2. Venue: IUL Wardaniyeh campus, dates, in person. Campus photo (when O3 arrives) with text beside it, never on it. **Why:** attendees need to know where to go.
@@ -107,7 +107,7 @@ Launch: v4 §partnerships bullets 2–4 as text + the to-be-announced paragraph.
 4. `#remote` Remote participation: "Zoom is available only to researchers based outside Lebanon, under technical and organizational arrangements communicated to them later" (v4 §participation), as a plain paragraph. Who qualifies, what they receive (link by email, never on the site), presentation tips once provided. **Why:** researchers abroad decide whether to submit based on this rule.
 5. Travel and stay: participants from abroad cover travel and accommodation (v4 §fees). Visa: "Contact us if you need an invitation letter" (only if the organizers confirm they issue letters; otherwise omitted). **Why:** costs and visas decide whether someone abroad can come.
 
-## Register to attend `/attend/`
+## Register to attend `/ar/attend/`, `/en/attend/`
 
 1. H1 "التسجيل للحضور / Register to attend". **Why:** names the task.
 2. Who registers here: people attending without presenting. Authors do not register separately; their submission is their registration. **Why:** stops authors from registering twice.
@@ -115,7 +115,7 @@ Launch: v4 §partnerships bullets 2–4 as text + the to-be-announced paragraph.
 4. Launch state: the to-be-announced paragraph "Registration opens once the organizers confirm the form. Write to us with questions." plus the contact email. When O7 is ready: primary button to the organizers' Microsoft Form + domain line + "What happens next" (confirmation email, QR badge at the door; wording from the organizers). **Why:** the page's one action, available as soon as it is real.
 5. Privacy line as on Submit. **Why:** registrants enter personal data on a third-party form.
 
-## Contact `/contact/`
+## Contact `/ar/contact/`, `/en/contact/`
 
 Email `conferences@iul.edu.lb` as a `mailto:` link (no copy button, V19). No phone line until a number is approved (V18). Postal address of IUL. Response expectation ("We reply within 3 working days") only if the organizers commit to it. No contact form (the site collects no data). **Why:** authors and attendees with a question need a person, and an address on the `iul.edu.lb` domain helps show the site is genuine.
 

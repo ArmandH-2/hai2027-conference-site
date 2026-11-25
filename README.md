@@ -24,7 +24,7 @@ Design blueprint. No production code yet. The implementation follows the documen
 
 ## Stack (decided, see ADRs)
 
-- [Astro](https://astro.build) static build, Arabic at `/`, English at `/en/`, French call for papers at `/fr/` ([ADR 0001](docs/architecture/adr/0001-static-site-generator.md), [ADR 0002](docs/architecture/adr/0002-i18n-and-rtl.md))
+- [Astro](https://astro.build) static build, Arabic at `/ar/`, English at `/en/`, French call for papers at `/fr/`, root `/` redirects to `/ar/` ([ADR 0001](docs/architecture/adr/0001-static-site-generator.md), [ADR 0002](docs/architecture/adr/0002-i18n-and-rtl.md))
 - Tailwind CSS v4 on native HTML elements (no component library) + [Tabler Icons](https://tabler.io/icons) ([ADR 0003](docs/architecture/adr/0003-components-and-icons.md))
 - Self-hosted fonts via Fontsource: IBM Plex Sans Arabic, Noto Naskh Arabic, IBM Plex Sans, IBM Plex Serif ([ADR 0004](docs/architecture/adr/0004-font-hosting.md))
 - Content in typed files in the repo, edited by the web team ([ADR 0005](docs/architecture/adr/0005-content-editing.md))
