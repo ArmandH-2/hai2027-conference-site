@@ -31,3 +31,14 @@ Option 2. Locales `ar` (default, no prefix) and `en`. French is a single standal
 - Every page exists twice; the type system and schemas keep them in step.
 - French readers get a complete call for papers but navigation in Arabic/English elsewhere; acceptable because submission happens on the Microsoft form.
 - Adding French later costs translation, not engineering.
+
+## Amendment, 2026-11-26: explicit `/ar/` prefix
+
+Decision (approved by the owner on 26 Nov 2026): Arabic moves from the unprefixed root to `/ar/`, so every page lives under an explicit language prefix: `/conferences/hai2027/ar/…`, `/conferences/hai2027/en/…`, and `/conferences/hai2027/fr/` once the French text exists.
+
+- **Why:** a symmetric URL scheme makes the language of every link obvious when it is shared, keeps both languages equal in the structure (Arabic is the default, not "the site" with English bolted on), and leaves room to add French as a full locale without moving anything.
+- **The root `/`** is a static redirect page to `/ar/` (`meta refresh` with a canonical link, `noindex`, and a plain link for browsers that ignore the refresh). It works on any static host, under the same CSP, without server configuration. If IUL IT can set a server redirect (PRD O1), a 301 replaces the page.
+- **Still no automatic language redirect**, for the reasons above plus Google's multilingual guidance. One exception: Arabic pages show a single dismissible line of plain text, "This page is also available in English", only when the browser lists English before Arabic in `navigator.languages`. English pages show nothing. The dismissal is not remembered, because the site stores nothing in the browser.
+- **hreflang:** `x-default` points to the Arabic page under `/ar/`.
+
+Consequences: the route table and its tests change (`pagePath('ar', …)` gains `ar/`), the root page is generated on its own, and the built-site guard treats the root redirect page as a special case (canonical, `noindex`, no hreflang).

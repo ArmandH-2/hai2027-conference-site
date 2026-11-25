@@ -9,7 +9,7 @@ Most visitors arrive from a link shared in WhatsApp groups, email or university 
 | `<title>` | `{Page title} · {Short conference name}`: "دعوة للمشاركة · مؤتمر الإنسانية في عصر الذكاء الاصطناعي", "Call for papers · HAI 2027 Conference". Home: full conference title + "IUL 2027". ≤ 65 characters where possible. |
 | `meta description` | One sentence per page per language, ≤ 155 characters, written in the content file (not generated). |
 | `link rel="canonical"` | Absolute URL on `iul.edu.lb/conferences/hai2027/…`. |
-| `hreflang` | Every page lists `ar`, `en`, and `x-default` (→ Arabic). Call for papers also lists `fr` → `/fr/`. |
+| `hreflang` | Every page lists `ar` (`/ar/…`), `en` (`/en/…`), and `x-default` (→ the Arabic page under `/ar/`). Call for papers also lists `fr` → `/fr/`. The root redirect page `/` has a canonical to `/ar/`, `noindex`, and no hreflang. |
 | `meta robots` | `index, follow` on production; `noindex, nofollow` on any preview or temporary host ([ADR 0006](../architecture/adr/0006-hosting-and-deploy.md)). |
 | `theme-color` | `#0F2A47` (navy) for mobile browser chrome. |
 

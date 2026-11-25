@@ -71,7 +71,7 @@ The kickoff meeting (19 Nov 2026) also said the university wants to reuse this p
 ```mermaid
 flowchart TD
   A[Shared link or search<br/>WhatsApp / email / Google] --> B{Language}
-  B -->|Arabic| H[Home /]
+  B -->|Arabic| H[Home /ar/]
   B -->|English| HE[Home /en/]
   B -->|French| F[Appel à communications /fr/]
   H --> C[Call for papers: themes, conditions, abstract rules]
