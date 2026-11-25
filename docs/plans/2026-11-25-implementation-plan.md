@@ -10,17 +10,17 @@
 
 **Spec:** [`docs/product/prd.md`](../product/prd.md), [`docs/ux/`](../ux/), [`docs/design/design-system.md`](../design/design-system.md), [`docs/architecture/`](../architecture/). Content source of truth: the organizers' v4 draft (`Artifcats/drafts/v4-latest-2026-11-24.html`, outside the repo). Visual reference: [`docs/design/mocks/`](../design/mocks/) and the approved artifact.
 
-## Decisions to confirm before execution
+## Decisions taken before execution (owner, 25 Nov 2026)
 
-These come from measuring, not from the spec. The plan below assumes the recommended option for each.
+These came from measuring, not from the spec.
 
-| # | Finding | Recommendation |
+| # | Finding | Decision |
 |---|---|---|
-| P1 | **Arabic fonts as specified exceed the budget.** ADR 0004's set (Kufi 600 + 700, Naskh 400 + 600, Inter for digits) measures **≈ 210 KB** (Fontsource 5.3 WOFF2: Kufi Arabic 600 47.4 KB, 700 43.9 KB; Naskh variable 94.0 KB; Inter Latin 24.5 KB). Budget: 180 KB. | **Arabic pages:** Kufi 600 + 700 and Naskh 400, each with its own Latin subset (Noto ships Latin glyphs drawn to match the Arabic) = **176.4 KB**; Inter is not loaded on Arabic pages. **Latin pages:** Inter variable (48.3 KB) + Source Serif 4 400 and italic 400 (40.2 KB) = **88.5 KB** (budget 100). Consequences: the lead quote uses Naskh 400 at display size (large text doesn't need bold); Kufi 500 maps to 600; **emphasis (`strong`) in body text uses the display face at 600 in both scripts**, one rule instead of loading Naskh 600 and Serif 600; numerals on Arabic pages come from the Noto fonts, not Inter. The English call for papers carries the Arabic Al-Mutanabbi verse, so it downloads Naskh Arabic (≈ 141 KB); recorded as a per-page budget exception. Amends ADR 0004 and design-system §3. |
-| P2 | **Repository visibility limits CI.** On GitHub's free plan a private repository has no branch protection, no CodeQL, no code-scanning upload and no secret-scanning push protection; the threat model (T1, T4, T9) assumes all four. | **Make the repository public** before milestone 1 merges. It holds no secrets and the site itself is public; first names of the web team and committee names already appear on the live demo. If it stays private, CI drops CodeQL and SARIF upload (ADR 0007), and "main is protected" becomes a team rule, not a setting. |
+| P1 | **The specified fonts exceed the budget.** Measured (Fontsource 5.3 WOFF2): Kufi Arabic 600 47.4 KB, 700 43.9 KB; Naskh Arabic variable 94.0 KB; Inter variable Latin 48.3 KB; Source Serif 4 400 20.1 KB, 600 21.5 KB, italic 400 20.1 KB. Arabic pages need **233.6 KB** (budget 180); Latin pages **110.0 KB** (budget 100). | **Keep the approved typography and raise the budgets:** Arabic fonts **240 KB**, Latin fonts **120 KB** (the English call for papers carries the Arabic verse, ≈ 204 KB, so it uses the 240 KB budget), Home total **300 KB**. Cost: about +0.3 s for fonts on Slow 4G on a first visit, cached afterwards. The lean alternative (Noto's own Latin subsets, 176.4 KB) and the conditions for switching are tracked in [issue #1](https://github.com/ArmandH-2/hai2027-conference-site/issues/1). Amends ADR 0004 and performance-budget.md in milestone 1. |
+| P2 | **Repository visibility.** A private repository on the free plan has no branch protection, CodeQL, code scanning or push protection, and its Actions minutes ran out. | **Public** since 25 Nov 2026, after a history scan (gitleaks clean, no personal data); the repository was then recreated with a history that names people only by role. Secret scanning, push protection and Dependabot alerts and security updates are on; branch protection on `main` is set in Task 1.9 once the CI check names exist. |
 | P3 | **The fallback deadline comes before the remaining pages.** ADR 0006 needs the single-file Home by 5 Dec 2026 if IUL IT hasn't answered O1. | Build order: foundation → layout → Home → call for papers / Submit / Dates → **fallback** → remaining pages → share cards, print, SEO. |
 | P4 | **One string the spec doesn't give:** what the panel says on the deadline day itself (0 days left). | Arabic «اليوم آخر يوم لاستلام الملخصات», English "Today is the last day to submit abstracts". |
-| P5 | **PR previews** (ADR 0006) need a host account (Cloudflare Pages) or a public repository (GitHub Pages). | Deferred. Organizers review screenshots attached to PRs until a host is chosen. |
+| P5 | **PR previews** (ADR 0006) need a host. | Deferred. Organizers review screenshots attached to PRs until a host is chosen. |
 
 ## Global constraints
 
@@ -35,11 +35,11 @@ Every task's requirements include these. Values are copied from the spec.
 - External links: same tab (no `target="_blank"`), `rel="noreferrer"`, and the destination domain shown in visible text beside every external button ("Opens … on **{domain}**"), derived from the URL.
 - CSP meta on every page: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests`, emitted by Astro's `security.csp` (hashes for any inline code Astro emits). No inline `style=` or `on*=` attributes. The JSON-LD block is the only hand-written inline script. ([threat model T5](../architecture/threat-model.md))
 - Zero third-party requests, zero cookies, no localStorage, no analytics, no embeds.
-- Budgets per page (compressed): HTML ≤ 30 KB, CSS ≤ 25 KB, JS ≤ 10 KB (date script ≤ 1 KB), Arabic fonts ≤ 180 KB, Latin fonts ≤ 100 KB, Home total ≤ 250 KB, ≤ 15 requests. Lighthouse mobile: Performance ≥ 95, Accessibility / Best Practices / SEO = 100, LCP ≤ 2.5 s, CLS ≤ 0.05, TBT ≤ 100 ms. ([performance-budget.md](../ux/performance-budget.md))
+- Budgets per page (compressed): HTML ≤ 30 KB, CSS ≤ 25 KB, JS ≤ 10 KB (date script ≤ 1 KB), Arabic fonts ≤ 240 KB, Latin fonts ≤ 120 KB, Home total ≤ 300 KB (raised by P1), ≤ 15 requests. Lighthouse mobile: Performance ≥ 95, Accessibility / Best Practices / SEO = 100, LCP ≤ 2.5 s, CLS ≤ 0.05, TBT ≤ 100 ms. ([performance-budget.md](../ux/performance-budget.md))
 - WCAG 2.2 AA; zero axe violations in AR and EN; focus outline 2 px `--focus`, 3 px offset; targets ≥ 44 × 44 px; skip link first; one `h1`; no motion beyond 180 ms colour/press feedback; everything instant under `prefers-reduced-motion`. ([accessibility.md](../ux/accessibility.md))
 - Mobile first. Breakpoints: phablet 480, tablet 768, laptop 960, desktop 1140 px. Sticky submit bar below 960 px, 64 px + safe-area inset, reserved with `scroll-padding-bottom`. No horizontal scroll at ≥ 320 px. ([responsive.md](../ux/responsive.md))
 - One filled primary button per view: the submission link (or, on Attend, the registration link).
-- Tokens, type scale, radii, elevation, motion and icon names exactly as [design-system.md](../design/design-system.md) (as amended by P1). Icons only from Tabler, inlined at build, `aria-hidden`. The header shows the IUL seal first, then the 2.3 KB mark SVG plus live text; never the outlined lockups. The seal is never recoloured.
+- Tokens, type scale, radii, elevation, motion and icon names exactly as [design-system.md](../design/design-system.md). Icons only from Tabler, inlined at build, `aria-hidden`. The header shows the IUL seal first, then the 2.3 KB mark SVG plus live text; never the outlined lockups. The seal is never recoloured.
 - Content is copied from v4, not rewritten, except where page-specs gives new copy. Nothing invented: no speakers, partners, photos, phone number or committee spellings beyond v4 until the organizers confirm (O4–O9). Unconfirmed items use the "to be announced" state.
 - Repo hygiene: tool artefacts (`CLAUDE.md`, `.claude/`, `.caveman.json`, `.playwright-mcp/`) stay in `.git/info/exclude`; `.gitignore` holds only project entries. Conventional Commits; one feature branch and one PR per milestone; nothing merges to `main` without the owner's OK. Docs change in the same PR as the code they describe.
 
@@ -61,7 +61,7 @@ Also covered: French "1er" for the first day of a month (`1er mars 2027`, Task 1
 astro.config.mjs            base, i18n, CSP, fonts, Tailwind plugin
 pnpm-workspace.yaml         minimumReleaseAge, onlyBuiltDependencies
 vitest.config.ts · playwright.config.ts · lighthouserc.cjs · budget.json · lefthook.yml
-.github/workflows/ci.yml · .github/dependabot.yml   (+ codeql.yml if P2 = public)
+.github/workflows/ci.yml · codeql.yml · .github/dependabot.yml
 scripts/
   check-dist.ts             post-build guard (CLI), uses lib/dist-rules.ts
   lib/dist-rules.ts         pure functions over HTML strings
@@ -103,7 +103,7 @@ Why one catch-all route: the page list exists once (`PAGES`), and the navigation
 
 **Files:** create `package.json`, `pnpm-workspace.yaml`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `.gitattributes`, `.gitignore`, `.editorconfig`, `.node-version`, `src/pages/[...path].astro` (placeholder), `src/env.d.ts`.
 
-- [ ] **Step 1:** write `package.json` by hand (no starter template, so nothing arrives that we didn't choose): `"type": "module"`, `"packageManager": "pnpm@10.34.6"`, `"engines": {"node": ">=24"}`, scripts `dev`, `build` = `astro check && astro build && node scripts/check-dist.ts`, `preview`, `test` = `vitest run`, `e2e` = `playwright test`. Install exact versions (`pnpm add -E`): astro, @astrojs/check, typescript, tailwindcss, @tailwindcss/vite, @tabler/icons, the four Fontsource packages from P1; dev: vitest, @playwright/test, @axe-core/playwright, @lhci/cli, linkinator, cheerio, lefthook.
+- [ ] **Step 1:** write `package.json` by hand (no starter template, so nothing arrives that we didn't choose): `"type": "module"`, `"packageManager": "pnpm@10.34.6"`, `"engines": {"node": ">=24"}`, scripts `dev`, `build` = `astro check && astro build && node scripts/check-dist.ts`, `preview`, `test` = `vitest run`, `e2e` = `playwright test`. Install exact versions (`pnpm add -E`): astro, @astrojs/check, typescript, tailwindcss, @tailwindcss/vite, @tabler/icons, @fontsource/noto-kufi-arabic, @fontsource-variable/noto-naskh-arabic, @fontsource-variable/inter, @fontsource/source-serif-4; dev: vitest, @playwright/test, @axe-core/playwright, @lhci/cli, linkinator, cheerio, lefthook.
 - [ ] **Step 2:** `pnpm-workspace.yaml`: `minimumReleaseAge: 4320` (three days: most malicious package versions are caught and pulled within hours to days), `onlyBuiltDependencies: [esbuild, sharp, lefthook]`.
 - [ ] **Step 3:** `astro.config.mjs` with the global-constraint values, `site: 'https://iul.edu.lb'`, `i18n: { locales: ['ar','en'], defaultLocale: 'ar', routing: { prefixDefaultLocale: false } }`, `vite.plugins: [tailwindcss()]`. `tsconfig.json` extends `astro/tsconfigs/strictest`.
 - [ ] **Step 4:** `.gitattributes` = `* text=auto eol=lf` plus binary types; renormalize once (`git add --renormalize .`). `.node-version` = `24`.
@@ -214,10 +214,10 @@ expect(panelState(new Date('2027-03-20T08:00:00Z'), m)).toBe('past');
 
 **Files:** modify `astro.config.mjs`; create `src/layouts/BaseLayout.astro`, `src/components/JsonLd.astro`; modify `docs/architecture/adr/0004-font-hosting.md`, `docs/design/design-system.md` §3.
 
-- [ ] **Step 1:** Astro Fonts API, `fontProviders.local()`, files from `node_modules/@fontsource/*/files/` (the lockfile pins their integrity): `--font-kufi` (Noto Kufi Arabic 600, 700; arabic + latin files), `--font-naskh` (Noto Naskh Arabic 400; arabic + latin), `--font-sans` (Inter variable, latin), `--font-serif` (Source Serif 4 400 normal and italic, latin). Optimized fallbacks on.
+- [ ] **Step 1:** Astro Fonts API, `fontProviders.local()`, files from `node_modules/@fontsource*/*/files/` (the lockfile pins their integrity): `--font-kufi` (Noto Kufi Arabic 600, 700; arabic subset), `--font-naskh` (Noto Naskh Arabic variable 400–700; arabic subset), `--font-sans` (Inter variable; latin, used on Arabic pages for digits and Latin fragments), `--font-serif` (Source Serif 4 400, 600 and italic 400; latin). Optimized fallbacks on.
 - [ ] **Step 2:** `BaseLayout.astro` props `{ locale: 'ar' | 'en' | 'fr'; page: PageId | 'fr-cfp' | '404'; title: string; description: string }`. Emits `<html lang dir>`; `<Font>` tags for the locale's families only, preloading only the reading face (Naskh on Arabic, Source Serif on Latin); `title`, `description`, canonical (absolute on `https://iul.edu.lb/conferences/hai2027/…`), `hreflang` ar / en / x-default (and fr on call-for-papers when `FR_PUBLISHED`), `theme-color #0F2A47`, `robots` (`noindex, nofollow` when `PUBLIC_PREVIEW=1`). On Latin pages, `.lang-link:lang(ar)` uses `system-ui` so the «العربية» link doesn't download Kufi.
 - [ ] **Step 3:** `security.csp` in `astro.config.mjs`: `scriptDirective.resources: ["'self'"]`, `styleDirective.resources: ["'self'"]`, `directives` = the rest of the global-constraint CSP. Verify in `dist/index.html` that the meta exists and contains every directive.
-- [ ] **Step 4:** update ADR 0004 (an "Amendment, 2026-11-26" section with P1's measurements) and design-system §3 (weights, the emphasis rule, numerals). Commit `feat(layout): self-host fonts within budget and add base layout with CSP`.
+- [ ] **Step 4:** update ADR 0004 (an "Amendment" section with P1's measurements and the link to issue #2) and performance-budget.md (the raised numbers and why). Commit `feat(layout): self-host fonts and add base layout with CSP`.
 
 ### Task 1.7: built-site guard (TDD)
 
@@ -239,17 +239,17 @@ expect(panelState(new Date('2027-03-20T08:00:00Z'), m)).toBe('past');
 - [ ] **Step 1:** `playwright.config.ts`: `webServer` = `pnpm preview` on port 4321, `baseURL` `http://localhost:4321`, projects `chromium` and `webkit`. `tests/e2e/routes.ts` exports every URL from `staticPaths()`.
 - [ ] **Step 2:** `a11y.spec.ts`: for every route, light and dark (`colorScheme`), `AxeBuilder` with tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa` → `violations` equals `[]`.
 - [ ] **Step 3:** `privacy.spec.ts`: for every route, every request URL starts with the preview origin; `context.cookies()` is empty; `localStorage.length` is 0.
-- [ ] **Step 4:** `budget.json` with the global-constraint numbers (`resourceSizes` script 10, stylesheet 25, font 180 on Arabic paths / 100 on `/en/*` with the call-for-papers exception at 145, total 250 on Home; `resourceCounts` total 15, third-party 0). `lighthouserc.cjs`: `staticDistDir: 'dist'` cannot serve under a base, so `startServerCommand: 'pnpm preview'`, URLs = Home, call for papers and Submit in both locales; assertions: performance ≥ 0.95, accessibility, best-practices and seo = 1, LCP ≤ 2500, CLS ≤ 0.05, TBT ≤ 100.
+- [ ] **Step 4:** `budget.json` with the global-constraint numbers (`resourceSizes` script 10, stylesheet 25, font 240 on Arabic paths and `/en/call-for-papers/` / 120 on other `/en/*`, total 300 on Home; `resourceCounts` total 15, third-party 0). `lighthouserc.cjs`: `staticDistDir: 'dist'` cannot serve under a base, so `startServerCommand: 'pnpm preview'`, URLs = Home, call for papers and Submit in both locales; assertions: performance ≥ 0.95, accessibility, best-practices and seo = 1, LCP ≤ 2500, CLS ≤ 0.05, TBT ≤ 100.
 - [ ] **Step 5:** run `pnpm e2e` and `pnpm dlx @lhci/cli@0.16.1 autorun` locally: pass on the placeholder pages. Commit `test(e2e): add axe, privacy and Lighthouse budget checks`.
 
 ### Task 1.9: CI and repository safety
 
-**Files:** create `.github/workflows/ci.yml`, `.github/dependabot.yml`, `lefthook.yml`; `.github/workflows/codeql.yml` only if P2 = public.
+**Files:** create `.github/workflows/ci.yml`, `.github/workflows/codeql.yml` (JavaScript/TypeScript, default queries), `.github/dependabot.yml`, `lefthook.yml`.
 
-- [ ] **Step 1:** `ci.yml` on `pull_request` and `push` to `main`, `permissions: contents: read`, jobs: **build-test** (checkout, pnpm setup, Node from `.node-version`, `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build`, `pnpm exec playwright install --with-deps chromium webkit`, `pnpm e2e`, upload `test-results/` and the screenshots as artefacts), **lighthouse** (needs build-test; uploads the report), **links** (linkinator over the preview server), **security** (gitleaks over the full history, `pnpm audit --audit-level moderate`), **design** (`pnpm dlx impeccable@4.11.0 detect --json src/`; SARIF upload only if public).
+- [ ] **Step 1:** `ci.yml` on `pull_request` and `push` to `main`, `permissions: contents: read`, jobs: **build-test** (checkout, pnpm setup, Node from `.node-version`, `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build`, `pnpm exec playwright install --with-deps chromium webkit`, `pnpm e2e`, upload `test-results/` and the screenshots as artefacts), **lighthouse** (needs build-test; uploads the report), **links** (linkinator over the preview server), **security** (gitleaks over the full history, `pnpm audit --audit-level moderate`), **design** (`pnpm dlx impeccable@4.11.0 detect --sarif src/`, uploaded to code scanning).
 - [ ] **Step 2:** pin every action by commit SHA with `pinact run`; `actionlint` reports nothing.
 - [ ] **Step 3:** `dependabot.yml`: npm and github-actions, weekly, grouped minor/patch. `lefthook.yml`: pre-commit `gitleaks git --pre-commit --staged --redact` that skips with a warning when gitleaks isn't installed (CI is the real gate).
-- [ ] **Step 4:** push the branch, open PR "Milestone 1: foundation", CI green.
+- [ ] **Step 4:** push the branch, open PR "Milestone 1: foundation", CI green. Then protect `main`: require a pull request and the `build-test`, `lighthouse`, `links`, `security` and CodeQL checks; block force pushes and deletion; zero required approvals (a solo owner can't approve their own PR); admins can still override in an emergency.
 - [ ] **Step 5:** run `/code-review` and `/security-review` on the branch diff; fix or answer each finding. Update README "Status". Report to the owner; merge only on their OK.
 
 ## Milestone 2: layout shell (branch `feat/layout-shell`)

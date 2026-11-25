@@ -11,6 +11,7 @@ The PRD's success criteria and the UX docs set checkable targets: zero axe viola
 
 | Concern | Tool | Where it runs |
 |---|---|---|
+| Static analysis of our JavaScript/TypeScript | **CodeQL** (default queries) | CI |
 | Unit logic: URL allowlist, dates, plurals, schedule, routes, colour contrast, built-HTML rules | **Vitest** | `pnpm test`, CI |
 | Built-site guarantees: allowlist, CSP coverage of inline code, required metadata, no `style=` or `on*=` attributes, no `http:` | **`scripts/check-dist.ts`** (Node, no framework), using pure functions tested by Vitest; HTML parsed with **cheerio** | after every `astro build`, CI |
 | Browser behaviour: keyboard navigation, menu dialog, submit link reachable, schedule states under a fake clock, no-JS fallback, privacy (no cookies, no third-party requests) | **Playwright Test** in Chromium and WebKit | CI, local |
@@ -34,4 +35,4 @@ The PRD's success criteria and the UX docs set checkable targets: zero axe viola
 
 - CI takes a few minutes per pull request (Playwright in two engines plus Lighthouse).
 - Screenshot goldens must be regenerated in CI when the design changes on purpose.
-- Some checks depend on repository visibility: CodeQL and SARIF upload (code scanning) are free only on public repositories. If the repository stays private, CodeQL is replaced by the checks above, and the detector reports as a CI log instead of code-scanning alerts.
+- CodeQL, code-scanning upload, branch protection and secret-scanning push protection are free because the repository is public (made public on 25 Nov 2026 for that reason, after a history scan). The CodeQL workflow and the detector's SARIF upload depend on that; if the repository ever goes private on the free plan, they must be removed and `main` protection becomes a team rule.
