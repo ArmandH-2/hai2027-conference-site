@@ -5,7 +5,7 @@
 
 ## Context
 
-The PRD's success criteria and the UX docs set checkable targets: zero axe violations in right-to-left and left-to-right layouts, Lighthouse budgets (Home ≤ 250 KB, JavaScript ≤ 10 KB, Arabic fonts ≤ 180 KB), every external link on a hostname allowlist, no inline code outside the Content Security Policy (CSP), and no third-party requests. The date and plural logic has edge cases (time zones, Arabic plural categories) that are easy to break silently. Each guarantee needs a tool that fails the build or the pull request, otherwise it decays.
+The PRD's success criteria and the UX docs set checkable targets: zero axe violations in right-to-left and left-to-right layouts, Lighthouse budgets (Home ≤ 300 KB, JavaScript ≤ 10 KB, Arabic fonts ≤ 240 KB), every external link on a hostname allowlist, no inline code outside the Content Security Policy (CSP), and no third-party requests. The date and plural logic has edge cases (time zones, Arabic plural categories) that are easy to break silently. Each guarantee needs a tool that fails the build or the pull request, otherwise it decays.
 
 ## Decision
 

@@ -36,5 +36,7 @@ Copy hits (rule section 4): "Six conference themes" (spelled-out number in a hea
 
 ## Open questions for the user
 
+Resolved 26 Nov 2026: 1, IBM Plex (the owner delegated the choice; see design-system §3); 2, the small days-left note is kept.
+
 1. **Latin font.** The spec uses Inter (the #1 named AI default) for Latin headings and UI, justified only by the logo lettering. Option: IBM Plex Sans Arabic + IBM Plex Sans/Serif, a family designed as one bilingual system. That's a stronger reason, but it changes the approved type. The design session should present both side by side before deciding.
 2. **Countdown.** Keep "(49 days left)" as small text, or drop it and show the date only? Recommendation: keep it small. It helps the reader and is real.

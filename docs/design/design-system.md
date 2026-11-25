@@ -6,7 +6,7 @@ Direction: **scholarly editorial**. A printed call for papers made digital: warm
 
 **The 25 Nov 2026 mocks are superseded** pending re-approval. They were checked against the rulebook on 26 Nov 2026 and failed with 15 hits ([audit](anti-slop-audit-2026-11-26.md)). The original reference, approved by B2 on 25 Nov 2026, is [HAI 2027 Visual Direction](https://claude.ai/artifact/XiC4fvMpTbHu1ePf42CTmS), with screenshots in [`mocks/`](mocks/): `style-tile.jpg`, `home-ar-desktop.jpg`, `home-en-desktop.jpg`, `home-ar-mobile.jpg`. Until revised mocks are approved, use them for palette and type only, never for components or layout. Production code follows these docs, not the mock's HTML.
 
-Precedence when this document is silent: the rulebook, then the logo kit (`hai2027-v2-logo-kit`), then the [Starwind UI](https://starwind.dev) defaults where they don't break the rulebook.
+Precedence when this document is silent: the rulebook, then the logo kit (`hai2027-v2-logo-kit`).
 
 ## 1. Brand foundations
 
@@ -14,7 +14,7 @@ Precedence when this document is silent: the rulebook, then the logo kit (`hai20
 
 Decision (approved by B2, 25 Nov 2026): the conference is an **endorsed sub-brand** of the Islamic University of Lebanon. It keeps its own identity, and the university's ownership is visible on every page.
 
-- **Own identity:** the "Quill & Circuit" logo kit was approved by the organizers. Its navy and teal set the site palette, its gold stays inside the mark, and its Kufi lettering sets the Arabic display face. A conference with its own mark is easier to recognise in calls, share cards and printed material than one dressed only in the university's look.
+- **Own identity:** the "Quill & Circuit" logo kit was approved by the organizers. Its navy and teal set the site palette, its gold stays inside the mark, and its typography lives on in the lockups used for print and social media (the site itself sets text in IBM Plex, §3). A conference with its own mark is easier to recognise in calls, share cards and printed material than one dressed only in the university's look.
 - **University endorsement, in four places:**
   1. The IUL seal comes **first** in the header, before the conference mark.
   2. The official strip on every page names the `iul.edu.lb` domain.
@@ -64,24 +64,24 @@ Semantic colours (success/error) are not needed: the site has no forms. Status i
 
 | Role | Arabic | Latin (EN, FR) | Weights | Why |
 |---|---|---|---|---|
-| Display: headings, navigation, buttons, labels | **Noto Kufi Arabic** | **Inter** | 500, 600, 700 | Both are the logo's own faces, so the site and logo speak with one voice |
-| Text: reading | **Noto Naskh Arabic** | **Source Serif 4** | 400, 600 (+ italic 400 Latin for quotes) | Naskh is the book and statute hand that Arabic-literature and law readers read every day; Kufi tires the eye over a long call. Source Serif mirrors that role for Latin: a book face for reading, a geometric sans for structure. |
-| Numerals | Inter, tabular | Inter, tabular | 600–700 | Western digits in both languages, aligned in tables |
+| Display: headings, navigation, buttons, labels | **IBM Plex Sans Arabic** | **IBM Plex Sans** | 600, 700 (Latin 500 for small labels) | One family drawn for both scripts: Plex Sans Arabic was designed alongside Plex Sans, so Arabic and Latin share proportions and stroke weight. The rulebook asks every family for a reason beyond "it's common"; this is that reason. |
+| Text: reading | **Noto Naskh Arabic** | **IBM Plex Serif** | 400, 600 (+ italic 400 Latin for quotes) | Naskh is the book and statute hand that Arabic-literature and law readers read every day; a sans tires the eye over a long call. Plex Serif is Plex's own reading face, so Latin pages stay within one family. |
+| Numerals | IBM Plex Sans, tabular | IBM Plex Sans, tabular | 400–700 | Western digits in both languages, aligned in tables |
 
-Latin display face: decision pending, Inter vs IBM Plex Sans (see open question 1 in the [audit](anti-slop-audit-2026-11-26.md)). The numerals row follows the same decision.
+Decided 26 Nov 2026 (open question 1 in the [audit](anti-slop-audit-2026-11-26.md)): IBM Plex replaces Noto Kufi Arabic and Inter. The logo lockups keep their outlined lettering; on screen the header uses the letter-free mark plus live text, so no page mixes the two. Share cards are generated in Plex.
 
-All four are open-source (SIL OFL), actively maintained (Google Fonts / Adobe), and available on Fontsource for self-hosting ([ADR 0004](../architecture/adr/0004-font-hosting.md)).
+All three families are open source (SIL OFL), actively maintained (IBM for Plex, Google for Noto), and available on Fontsource for self-hosting ([ADR 0004](../architecture/adr/0004-font-hosting.md)).
 
 Scale (ratio 1.25, root 16 px), 6 sizes per script:
 
 | Step | Size | Arabic use | Latin use |
 |---|---|---|---|
-| Display | `clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem)` | H1 Kufi 700 / lh 1.45 | H1 Inter 700 / lh 1.08 / −0.022 em |
-| H2 | `clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem)` | Kufi 700 / lh 1.5 | Inter 700 / lh 1.15 / −0.015 em |
-| H3 | 1.1875–1.25rem | Kufi 600 / lh 1.55 | Inter 600 / lh 1.3 |
-| Lead / quote | `clamp(1.4rem, 1.1rem + 1.3vw, 2.05rem)` | Naskh 600 / lh 1.85 | Source Serif italic 400 / lh 1.45 |
-| Body | AR 1.1875rem (19 px) / EN 1.125rem (18 px) | Naskh 400 / lh 1.9 | Source Serif 400 / lh 1.6 |
-| Small | 0.875rem | Kufi 500 | Inter 500 |
+| Display | `clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem)` | H1 Plex Sans Arabic 700 / lh 1.45 | H1 Plex Sans 700 / lh 1.1 / −0.01 em |
+| H2 | `clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem)` | Plex Sans Arabic 700 / lh 1.5 | Plex Sans 700 / lh 1.2 / −0.005 em |
+| H3 | 1.1875–1.25rem | Plex Sans Arabic 600 / lh 1.55 | Plex Sans 600 / lh 1.3 |
+| Lead / quote | `clamp(1.4rem, 1.1rem + 1.3vw, 2.05rem)` | Naskh 600 / lh 1.85 | Plex Serif italic 400 / lh 1.45 |
+| Body | AR 1.1875rem (19 px) / EN 1.125rem (18 px) | Naskh 400 / lh 1.9 | Plex Serif 400 / lh 1.6 |
+| Small | 0.875rem | Plex Sans Arabic 600 | Plex Sans 500 |
 
 Rules: at most 7 sizes per script, all from this scale; headings `text-wrap: balance`; reading width ≤ 65 characters; no letter-spacing on Arabic; no Arabic italic; no all-caps and no wide letter-spacing anywhere (rulebook V20).
 
@@ -95,7 +95,7 @@ Rules: at most 7 sizes per script, all from this scale; headings `text-wrap: bal
 
 ## 5. Iconography: Tabler Icons
 
-One library: **[Tabler Icons](https://tabler.io/icons)** (MIT, 5,000+ icons, actively maintained, 24 px grid, 2 px stroke rendered at 1.75 for our sizes). It is the set Starwind UI already uses, so components and pages never mix styles. Icons are inlined as SVG at build time through `@tabler/icons` (no icon font, no CDN, no runtime).
+One library: **[Tabler Icons](https://tabler.io/icons)** (MIT, 5,000+ icons, actively maintained, 24 px grid, 2 px stroke rendered at 1.75 for our sizes). One set only, so pages never mix styles. Icons are inlined as SVG at build time through `@tabler/icons` (no icon font, no CDN, no runtime).
 
 Icons appear only where they speed up recognition of an action (rulebook V9). Facts, headings and links get none.
 
@@ -111,23 +111,21 @@ Rules: every icon sits beside a visible text label that carries the meaning, so 
 
 ## 6. Components
 
-Base: **[Starwind UI](https://starwind.dev)**, an Astro-native, Tailwind v4 library modelled on shadcn/ui. Components are copied into `src/components/starwind/` by its CLI, so we own and review the code; its token names (`--primary`, `--border`, …) are mapped to ours in one theme file. Behaviour comes from native HTML wherever HTML has it. See [ADR 0003](../architecture/adr/0003-components-and-icons.md).
-
-With pills, cards and alerts banned, Starwind would supply only Button and Table. Whether to keep Starwind is an open question for the owner; it stays recorded in ADR 0003 until decided.
+Base: native HTML elements styled with our tokens through Tailwind, and no component library ([ADR 0003](../architecture/adr/0003-components-and-icons.md), amended 26 Nov 2026). With pills, cards and alerts banned, a library would supply only a button and a table, and the shadcn-style defaults it brings are the look the rulebook exists to avoid. Behaviour comes from native HTML wherever HTML has it.
 
 | Component | Built from | States / variants | Notes |
 |---|---|---|---|
-| Button | Starwind `Button` (rendered as `<a>` for links) | primary (action), secondary (outline), on-navy (action-on-navy); hover, pressed, focus | Min height 48 px; one primary per view; no arrows |
+| Button | `<a>` for links, `<button>` for actions, our classes | primary (action), secondary (outline), on-navy (action-on-navy); hover, pressed, focus | Min height 48 px; one primary per view; no arrows |
 | ExternalAction | Button + caption | n/a | Always shows "Opens … on **{domain}**"; domain derived from the URL, not typed by hand |
 | SubmissionBlock | ours | open, closed, next milestone; full (Home) and compact (side column, sticky bar) | The page's one bold object. Navy, 8 px radius, no shadow. Contents in order: one status sentence (with at most a small "(N days left)" in body size), the primary button, the domain line, one text link. No pill, no display number. |
 | DefinitionList | ours (`<dl>`) | n/a | Hero facts: Date, Venue, Fees, Paper languages. Term in the display face, value in body colour at body size. No icons. |
-| DatesTable | Starwind `Table` | next milestone | A real `<table>`: columns Date and What happens, `<th scope="col">`, each date in `<time datetime>`. The next milestone's row is bold and carries the visible word "next" («التالي») so the state does not rest on weight alone. Computed at build, updated by the schedule script. |
+| DatesTable | native `<table>` | next milestone | A real `<table>`: columns Date and What happens, `<th scope="col">`, each date in `<time datetime>`. The next milestone's row is bold and carries the visible word "next" («التالي») so the state does not rest on weight alone. Computed at build, updated by the schedule script. |
 | ThemeList | ours (`<ul>` of native `<details>`) | closed, open | The 6 themes in 2 columns from 768 px, 1 below. Summary: the official ordinal and title (v4 wording, «المحور الأول: …» / "Theme 1: …"). Body: the full sub-topic list. Forced open in print. |
 | Notice | plain text | paragraph, bordered | A plain paragraph with the key clause in bold, or, when it must stand apart, a full 1 px `--line` border box with 8 px radius. No side stripe, no tint. Used for the publication caveat and the remote rule. |
 | To be announced | plain text | n/a | A plain paragraph saying what will appear and when (a date if the organizers gave one, else "once confirmed"), then the contact email as a `mailto:` link. No card, no pill, no dashed border. |
-| Accordion | native `<details>` styled like Starwind `Accordion` | closed, open | ThemeList; themes on phones on Call for papers; forced open in print |
-| Table | Starwind `Table` | n/a | DatesTable, Program, committee on desktop |
-| Mobile menu | native `<dialog>` styled like Starwind `Sheet` | n/a | Focus trap and Esc from the platform |
+| Accordion | native `<details>` | closed, open | ThemeList; themes on phones on Call for papers; forced open in print |
+| Table | native `<table>` | n/a | DatesTable, Program, committee on desktop |
+| Mobile menu | native `<dialog>`, full-height panel | n/a | Focus trap and Esc from the platform |
 | Disclosure nav | APG disclosure pattern (our component) | collapsed, expanded | No hover-open |
 | SiteHeader, OfficialStrip, LanguageLinks, SiteFooter | ours | current page | Current page: 2 px `--action` underline plus `aria-current` |
 | LegalArticles | ours (`<ol>`, list markers off) | n/a | The legal number is the item's own opening text, inline: «المادة الأولى.» / "Article 1." Not a label above the item. |

@@ -59,7 +59,7 @@ The kickoff meeting (19 Nov 2026) also said the university wants to reuse this p
 | Submit link reachable from every page | 100% of pages, ≤1 tap on mobile (sticky bar) | Automated test over the built site |
 | Time to understand the call | A first-time author finds deadline, abstract length and themes within 30 s | Hallway test with 5 people from the target faculties, AR and EN |
 | Accessibility | WCAG 2.2 AA; zero axe violations; manual screen-reader pass in Arabic and English | axe in CI; NVDA + VoiceOver checklist ([accessibility.md](../ux/accessibility.md)) |
-| Performance | Home ≤ 250 KB transferred, LCP ≤ 2.5 s on Lighthouse mobile ("Slow 4G") | Lighthouse CI budgets ([performance-budget.md](../ux/performance-budget.md)) |
+| Performance | Home ≤ 300 KB transferred, LCP ≤ 2.5 s on Lighthouse mobile ("Slow 4G") | Lighthouse CI budgets ([performance-budget.md](../ux/performance-budget.md)) |
 | Link integrity | 100% of external links on the hostname allowlist; no broken links | Build-time check + link checker in CI |
 | Content freshness | A date or link change is live within one working day of the organizers' request | Content-change runbook, measured on the first real change |
 | Privacy | Zero cookies, zero third-party requests at runtime | CI check of built HTML; browser network log |
