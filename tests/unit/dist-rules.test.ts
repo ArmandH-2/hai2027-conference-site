@@ -125,7 +125,6 @@ describe('csp-order', () => {
     ['a script', '<script type="module" src="/conferences/hai2027/_astro/a.js"></script>'],
     ['a style', '<style>main{margin-block:0}</style>'],
     ['a base', '<base href="/conferences/hai2027/">'],
-    ['a meta refresh', '<meta http-equiv="refresh" content="30">'],
     ['an alternate stylesheet', '<link rel="alternate stylesheet" href="/conferences/hai2027/_astro/b.css">'],
   ])('fails when %s precedes the CSP meta', (_, element) => {
     const html = edit('<meta http-equiv="content-security-policy"', `${element}\n<meta http-equiv="content-security-policy"`);
@@ -219,5 +218,36 @@ describe('urls', () => {
 
   it('accepts noreferrer among other rel tokens', () => {
     expect(check(inBody('<a href="https://iul.edu.lb/" rel="external noreferrer">IUL</a>'))).toEqual([]);
+  });
+});
+
+describe('root redirect page', () => {
+  const root = fixture('root-redirect');
+  const ROOT = 'index.html';
+
+  it('passes without hreflang alternates', () => {
+    expect(check(root, ROOT)).toEqual([]);
+  });
+
+  it('is exempt from hreflang only: the same page elsewhere still needs them', () => {
+    expect(rulesOf(root, PAGE)).toEqual(['hreflang']);
+  });
+
+  it('still needs the CSP meta', () => {
+    expect(rulesOf(root.replace(CSP_META, ''), ROOT)).toEqual(['csp-meta']);
+  });
+
+  it('still needs a canonical link', () => {
+    expect(rulesOf(root.replace(/<link rel="canonical"[^>]*>\n/, ''), ROOT)).toEqual(['canonical']);
+  });
+
+  it('accepts the refresh before the CSP meta, where Astro places its own meta', () => {
+    const refresh = /<meta http-equiv="refresh"[^>]*>\n/.exec(root)?.[0] ?? '!';
+    const refreshFirst = root.replace(refresh, '').replace('<meta http-equiv="content-security', `${refresh}<meta http-equiv="content-security`);
+    expect(check(refreshFirst, ROOT)).toEqual([]);
+  });
+
+  it('does not exempt a nested index.html', () => {
+    expect(rulesOf(root, 'en/index.html')).toEqual(['hreflang']);
   });
 });

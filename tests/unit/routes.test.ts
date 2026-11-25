@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { FR_PATH, FR_PUBLISHED, PAGES, pagePath, staticPaths } from '../../src/lib/routes';
 
 describe('pagePath', () => {
-  it('maps the Arabic home page to the base', () => {
-    expect(pagePath('ar', 'home')).toBe('/conferences/hai2027/');
+  it('maps the Arabic home page to ar/ under the base', () => {
+    expect(pagePath('ar', 'home')).toBe('/conferences/hai2027/ar/');
   });
 
-  it('prefixes English pages with en/ and ends with a slash', () => {
+  it('prefixes every page with its locale and ends with a slash', () => {
     expect(pagePath('en', 'dates')).toBe('/conferences/hai2027/en/dates/');
     expect(pagePath('en', 'home')).toBe('/conferences/hai2027/en/');
-    expect(pagePath('ar', 'dates')).toBe('/conferences/hai2027/dates/');
+    expect(pagePath('ar', 'dates')).toBe('/conferences/hai2027/ar/dates/');
   });
 
   it('appends a hash after the trailing slash', () => {
@@ -32,9 +32,15 @@ describe('staticPaths', () => {
     expect(paths).toHaveLength(PAGES.length * 2);
   });
 
-  it('uses undefined for the Arabic home and en for the English home', () => {
+  it('uses ar and en for the two home pages', () => {
     const homes = paths.filter((p) => p.props.page === 'home');
-    expect(homes.map((p) => p.params.path)).toEqual([undefined, 'en']);
+    expect(homes.map((p) => p.params.path)).toEqual(['ar', 'en']);
+  });
+
+  it('puts every Arabic page under ar/ and every English page under en/', () => {
+    for (const { params, props } of paths) {
+      expect(params.path).toMatch(new RegExp(`^${props.locale}(/|$)`));
+    }
   });
 
   it('keeps every path ASCII, with no duplicates', () => {
@@ -45,8 +51,7 @@ describe('staticPaths', () => {
 
   it('agrees with pagePath for every entry', () => {
     for (const { params, props } of paths) {
-      const tail = params.path ? `${params.path}/` : '';
-      expect(pagePath(props.locale, props.page)).toBe(`/conferences/hai2027/${tail}`);
+      expect(pagePath(props.locale, props.page)).toBe(`/conferences/hai2027/${params.path}/`);
     }
   });
 });

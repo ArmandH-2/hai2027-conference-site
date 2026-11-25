@@ -3,7 +3,7 @@ import { FR_PATH, FR_PUBLISHED, pagePath, type PageId } from '../lib/routes';
 
 interface Props {
   locale: 'ar' | 'en' | 'fr';
-  page: PageId | 'fr-cfp' | '404';
+  page: PageId | 'fr-cfp' | '404' | 'root';
   title: string;
   description: string;
 }
@@ -19,10 +19,15 @@ const dir = locale === 'ar' ? 'rtl' : 'ltr';
 const absolute = (path: string) => new URL(path, Astro.site).href;
 
 // The 404 page has no address of its own, so it gets neither canonical nor alternates.
+// The root page only redirects, so it points at the Arabic home and has no language set.
 // The French page is the call for papers' twin, so it shares that page's language set.
-const twin: PageId | null = page === '404' ? null : page === 'fr-cfp' ? 'call-for-papers' : page;
+const twin: PageId | null = page === '404' || page === 'root' ? null : page === 'fr-cfp' ? 'call-for-papers' : page;
 const canonical =
-  page === 'fr-cfp' ? absolute(FR_PATH) : twin && locale !== 'fr' ? absolute(pagePath(locale, twin)) : null;
+  page === 'root'
+    ? absolute(pagePath('ar', 'home'))
+    : page === 'fr-cfp'
+      ? absolute(FR_PATH)
+      : twin && locale !== 'fr' ? absolute(pagePath(locale, twin)) : null;
 const alternates = twin
   ? [
       { hreflang: 'ar', href: absolute(pagePath('ar', twin)) },
@@ -33,7 +38,13 @@ const alternates = twin
   : [];
 
 // Preview and temporary hosts must never be indexed (threat model T12).
-const robots = import.meta.env.PUBLIC_PREVIEW === '1' ? 'noindex, nofollow' : 'index, follow';
+// The root page is never indexed either: the Arabic home is the page to find.
+const robots =
+  import.meta.env.PUBLIC_PREVIEW === '1'
+    ? 'noindex, nofollow'
+    : page === 'root'
+      ? 'noindex'
+      : 'index, follow';
 ---
 
 <html lang={locale} dir={dir}>
@@ -46,6 +57,8 @@ const robots = import.meta.env.PUBLIC_PREVIEW === '1' ? 'noindex, nofollow' : 'i
     {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0F2A47" />
+    <!-- For tags that belong in <head>, such as the root page's meta refresh. Astro writes the CSP meta after them. -->
+    <slot name="head" />
   </head>
   <body>
     <slot />

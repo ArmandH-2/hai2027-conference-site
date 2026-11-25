@@ -13,7 +13,7 @@ export default defineConfig({
   i18n: {
     locales: ['ar', 'en'],
     defaultLocale: 'ar',
-    routing: { prefixDefaultLocale: false },
+    routing: { prefixDefaultLocale: true },
   },
   // Shiki colours code with inline style attributes, which the CSP blocks; the site shows no code.
   markdown: { syntaxHighlight: false },

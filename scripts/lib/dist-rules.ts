@@ -37,6 +37,9 @@ const ASTRO_CLIENT_DIRECTIVE_HASHES = new Set([
   "'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q='",
 ]);
 
+/** The redirect page at the site root, relative to dist/. */
+const ROOT_PAGE = 'index.html';
+
 const DIR_OF_LANG: Record<string, string> = { ar: 'rtl', en: 'ltr', fr: 'ltr' };
 
 /** Attributes holding one URL, a srcset list, or free text that may contain URLs (`content`). */
@@ -58,7 +61,8 @@ export function checkHtml(file: string, html: string, allowed: readonly string[]
   checkLangDir($, report);
   checkTitleAndDescription($, report);
   // The 404 page has no address of its own, so it has neither canonical nor alternates.
-  if (!/(^|[\\/])404\.html$/.test(file)) checkCanonicalAndHreflang($, report);
+  // The root page only redirects to the Arabic home: it keeps its canonical but has no language set.
+  if (!/(^|[\\/])404\.html$/.test(file)) checkCanonicalAndHreflang($, report, file !== ROOT_PAGE);
   const csp = checkCspMeta($, report);
   checkCspOrder($, report);
   checkInlineCode($, csp ?? new Map(), report);
@@ -86,12 +90,13 @@ function checkTitleAndDescription($: CheerioAPI, report: Report): void {
   }
 }
 
-function checkCanonicalAndHreflang($: CheerioAPI, report: Report): void {
+function checkCanonicalAndHreflang($: CheerioAPI, report: Report, expectAlternates: boolean): void {
   const canonicals = headLinks($, 'canonical');
   const canonical = canonicals.length === 1 ? canonicals[0]?.attribs['href'] : undefined;
   if (canonical === undefined || absoluteUrl(canonical)?.protocol !== 'https:') {
     report('canonical', `needs one canonical link with an absolute https URL, found ${canonicals.length}`);
   }
+  if (!expectAlternates) return;
 
   const alternates = new Map<string, string>();
   for (const link of headLinks($, 'alternate')) {
@@ -157,7 +162,11 @@ function checkCspMeta($: CheerioAPI, report: Report): Csp | null {
   return policy;
 }
 
-/** A meta CSP only governs what the parser meets after it. */
+/**
+ * A meta CSP only governs what the parser meets after it. A meta refresh is not listed: CSP has no
+ * directive for navigation by refresh, and Astro writes its CSP meta last in <head>, so the root
+ * redirect page's refresh always precedes it. The refresh target is checked by external-host.
+ */
 function checkCspOrder($: CheerioAPI, report: Report): void {
   const head = $('head *').toArray();
   const cspIndex = head.findIndex(isCspMeta);
@@ -174,8 +183,6 @@ function mustFollowCsp(el: Tag): boolean {
     case 'style':
     case 'base':
       return true;
-    case 'meta':
-      return isRefreshMeta(el);
     case 'link': {
       const rels = relTokens(el);
       return rels.length === 0 || rels.some((rel) => !LINK_RELS_BEFORE_CSP.has(rel));
