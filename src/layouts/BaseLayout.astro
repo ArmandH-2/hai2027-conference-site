@@ -1,0 +1,53 @@
+---
+import { FR_PATH, FR_PUBLISHED, pagePath, type PageId } from '../lib/routes';
+
+interface Props {
+  locale: 'ar' | 'en' | 'fr';
+  page: PageId | 'fr-cfp' | '404';
+  title: string;
+  description: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+// French exists only as the one call-for-papers page; any other pairing is an authoring mistake.
+if ((locale === 'fr') !== (page === 'fr-cfp')) {
+  throw new Error(`BaseLayout: locale "${locale}" cannot render page "${page}"`);
+}
+const dir = locale === 'ar' ? 'rtl' : 'ltr';
+
+// Absolute URLs come from `site` in astro.config, the one place the production origin is set.
+const absolute = (path: string) => new URL(path, Astro.site).href;
+
+// The 404 page has no address of its own, so it gets neither canonical nor alternates.
+// The French page is the call for papers' twin, so it shares that page's language set.
+const twin: PageId | null = page === '404' ? null : page === 'fr-cfp' ? 'call-for-papers' : page;
+const canonical =
+  page === 'fr-cfp' ? absolute(FR_PATH) : twin && locale !== 'fr' ? absolute(pagePath(locale, twin)) : null;
+const alternates = twin
+  ? [
+      { hreflang: 'ar', href: absolute(pagePath('ar', twin)) },
+      { hreflang: 'en', href: absolute(pagePath('en', twin)) },
+      ...(FR_PUBLISHED && twin === 'call-for-papers' ? [{ hreflang: 'fr', href: absolute(FR_PATH) }] : []),
+      { hreflang: 'x-default', href: absolute(pagePath('ar', twin)) },
+    ]
+  : [];
+
+// Preview and temporary hosts must never be indexed (threat model T12).
+const robots = import.meta.env.PUBLIC_PREVIEW === '1' ? 'noindex, nofollow' : 'index, follow';
+---
+
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#0F2A47" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
