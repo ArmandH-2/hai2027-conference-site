@@ -43,13 +43,15 @@ const DIR_OF_LANG: Record<string, string> = { ar: 'rtl', en: 'ltr', fr: 'ltr' };
 const SINGLE_URL_ATTRS = ['href', 'src', 'action', 'formaction', 'poster', 'xlink:href'];
 const SRCSET_ATTRS = ['srcset', 'imagesrcset'];
 const URL_IN_TEXT = /[a-z][a-z\d+.-]*:\/\/[^\s"'<>]+/gi;
+const REFRESH_CONTENT = /^\s*[\d.]*\s*[;,]?\s*(?:url\s*=\s*)?(.*)$/is;
 
 /** Links that load nothing, so they may sit before the CSP meta (Astro writes them first). */
 const LINK_RELS_BEFORE_CSP = new Set(['canonical', 'alternate']);
 
 export function checkHtml(file: string, html: string, allowed: readonly string[]): Violation[] {
-  // Parse as a browser with JavaScript off would, so <noscript> content is markup and gets checked.
-  const $ = load(html, { scriptingEnabled: false });
+  // Parse as a JavaScript-enabled browser does. <noscript> is banned outright (rule noscript):
+  // its content parses differently with JavaScript off, so it could hide markup from this check.
+  const $ = load(html);
   const violations: Violation[] = [];
   const report: Report = (rule, detail) => violations.push({ file, rule, detail });
 
@@ -173,7 +175,7 @@ function mustFollowCsp(el: Tag): boolean {
     case 'base':
       return true;
     case 'meta':
-      return el.attribs['http-equiv']?.trim().toLowerCase() === 'refresh';
+      return isRefreshMeta(el);
     case 'link': {
       const rels = relTokens(el);
       return rels.length === 0 || rels.some((rel) => !LINK_RELS_BEFORE_CSP.has(rel));
@@ -204,6 +206,9 @@ function checkInlineCode($: CheerioAPI, policy: Csp, report: Report): void {
 
 function checkAttributes($: CheerioAPI, report: Report): void {
   for (const el of allElements($)) {
+    if (el.tagName === 'noscript') {
+      report('noscript', '<noscript> parses differently with JavaScript off; link to #site-map instead');
+    }
     for (const [name, value] of Object.entries(el.attribs)) {
       if (name === 'style') report('style-attr', `<${el.tagName} style="${value}">`);
       else if (name.startsWith('on')) report('event-attr', `<${el.tagName} ${name}="${value}">`);
@@ -239,9 +244,24 @@ function urlCandidates(el: Tag): string[] {
     if (SINGLE_URL_ATTRS.includes(name)) candidates.push(value);
     else if (SRCSET_ATTRS.includes(name)) {
       candidates.push(...value.split(',').map((entry) => entry.trim().split(/\s+/)[0] ?? ''));
-    } else if (name === 'content') candidates.push(...(value.match(URL_IN_TEXT) ?? []));
+    } else if (name === 'content') {
+      if (isRefreshMeta(el)) candidates.push(refreshTarget(value));
+      candidates.push(...(value.match(URL_IN_TEXT) ?? []));
+    }
   }
-  return candidates.filter((c) => c.trim() !== '');
+  return [...new Set(candidates)].filter((c) => c.trim() !== '');
+}
+
+/**
+ * The URL a meta refresh navigates to, read as browsers do (HTML "shared declarative refresh
+ * steps"): a delay, an optional `;` or `,`, an optional `url=`, then the URL, optionally quoted.
+ */
+function refreshTarget(content: string): string {
+  const rest = REFRESH_CONTENT.exec(content)?.[1] ?? '';
+  const quote = rest[0];
+  if (quote !== "'" && quote !== '"') return rest;
+  const end = rest.indexOf(quote, 1);
+  return rest.slice(1, end === -1 ? undefined : end);
 }
 
 function isExternalLink(el: Tag): boolean {
@@ -272,7 +292,15 @@ function pageLang($: CheerioAPI): string {
 }
 
 function isCspMeta(el: Tag): boolean {
-  return el.tagName === 'meta' && el.attribs['http-equiv']?.trim().toLowerCase() === 'content-security-policy';
+  return isHttpEquiv(el, 'content-security-policy');
+}
+
+function isRefreshMeta(el: Tag): boolean {
+  return isHttpEquiv(el, 'refresh');
+}
+
+function isHttpEquiv(el: Tag, name: string): boolean {
+  return el.tagName === 'meta' && el.attribs['http-equiv']?.trim().toLowerCase() === name;
 }
 
 function headLinks($: CheerioAPI, rel: string): Tag[] {
