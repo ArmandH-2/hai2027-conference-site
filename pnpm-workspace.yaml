@@ -1,0 +1,6 @@
+# Three days: most malicious package versions are caught and pulled within hours to days.
+minimumReleaseAge: 4320
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - lefthook
