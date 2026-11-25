@@ -22,8 +22,8 @@
 | Venue and travel | `/venue/` | `/en/venue/` | المكان والسفر | Live (incl. remote rule) |
 | Register to attend | `/attend/` | `/en/attend/` | التسجيل للحضور | Registration opens soon |
 | Contact | `/contact/` | `/en/contact/` | تواصل معنا | Live |
-| Appel à communications | — | — | `/fr/` (French only) | Live once O2 text arrives |
-| Not found | `/404.html` | — | bilingual | Live |
+| Appel à communications | n/a | n/a | `/fr/` (French only) | Live once O2 text arrives |
+| Not found | `/404.html` | n/a | bilingual | Live |
 
 Language equivalence: every Arabic page has an English twin at the same slug. The French page is the twin of *Call for papers* only; on other pages the French link points to `/fr/`.
 
@@ -51,12 +51,12 @@ Why this shape:
 
 - **Desktop (≥ 1140 px):** horizontal nav. Disclosure menus follow the WAI-ARIA *Disclosure Navigation Menu* pattern: a `<button aria-expanded>` toggles a list of links. They open on click or Enter/Space, not on hover (hover menus fail older users with unsteady pointers). Esc closes and returns focus to the button.
 - **Below 1140 px:** a "Menu / القائمة" button opens a full-height panel (native `<dialog>` with `showModal()`, which gives focus trapping and Esc for free). The panel lists all pages flat, grouped under the two headings, plus the language links.
-- **Current page:** `aria-current="page"` and a 2 px gold underline (the only gold in the header).
+- **Current page:** `aria-current="page"` and a 2 px underline in `--action`, the same colour as every link. Gold stays inside the logo ([anti-slop rules](../design/anti-slop-rules.md) §3).
 - **No JavaScript:** desktop disclosure lists render expanded under their headings in the footer sitemap; the menu button links to the footer sitemap (`#site-map`). Nothing is unreachable without JS.
 
 ## Official strip (top of every page)
 
-A thin band above the header: shield icon + "Official conference website on the Islamic University of Lebanon domain **iul.edu.lb**" and the language links. It tells visitors which domain to trust before they reach any submit button ([threat model T2](../architecture/threat-model.md)). Pattern taken from the UAE government design system.
+A thin band above the header: the sentence "Official conference website on the Islamic University of Lebanon domain **iul.edu.lb**" and the language links. It tells visitors which domain to trust before they reach any submit button ([threat model T2](../architecture/threat-model.md)). Pattern taken from the UAE government design system. No shield or other icon: the sentence does the job, and an icon beside a fact is ornament (rulebook V9).
 
 ## Language switch
 
@@ -68,13 +68,13 @@ A thin band above the header: shield icon + "Official conference website on the 
 
 1. About line: full conference title, IUL, dates.
 2. Full site map (all pages, both groups): this is also the no-JS navigation.
-3. Contact: `conferences@iul.edu.lb` as selectable text with a copy button; phone when approved. Same position on every page (WCAG 2.2 *Consistent Help*).
+3. Contact: `conferences@iul.edu.lb` as a `mailto:` link. No copy button (rulebook V19) and no phone line until a number is approved (V18). Same position on every page (WCAG 2.2 *Consistent Help*).
 4. Legal line: "© 2027 Islamic University of Lebanon. This site collects no personal data and sets no cookies."
 
 ## Persistent "dates + submit" element
 
 Taken from CSNet's always-visible important-dates box, adapted:
-- **Home, desktop:** the navy submission panel in the hero (deadline, days left, submit button, destination domain, link to the full call).
-- **Inner pages, desktop ≥ 960 px:** a compact version of the same panel in a side column on *Call for papers*, *Submit* and *Dates*. Other pages keep the header submit button only.
+- **Home, desktop:** the navy submission block in the hero (status sentence with the deadline and, at most, a small days-left note; submit button; destination domain; link to the full call).
+- **Inner pages, desktop ≥ 960 px:** a compact version of the same block in a side column on *Call for papers*, *Submit* and *Dates*. Other pages keep the header submit button only.
 - **All pages, below 960 px:** a sticky bottom bar with the next deadline and the submit button. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*).
 - The element always describes the **next** milestone: before 12 Jan it is the abstract deadline; after 25 Jan it becomes the full-paper deadline (accepted authors only); after 1 Mar it becomes "See the program".

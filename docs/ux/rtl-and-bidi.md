@@ -11,14 +11,14 @@ Arabic is the default language and is written right to left (RTL). English and F
 
 - Use logical properties everywhere: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `border-inline-start`, `text-align: start`. Physical `left`/`right` are banned in components (a lint rule in CI flags them). Tailwind v4's `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*` utilities generate logical properties.
 - Flex and grid follow the direction automatically; no `rtl:` overrides needed for layout.
-- **What mirrors:** layout, navigation order, timeline direction, the gold underline on the current nav item, notice side borders, list bullets, chevrons and arrows that mean "forward" or "back".
+- **What mirrors:** layout, navigation order, the column order of the DatesTable and the ThemeList, list bullets and indents.
 - **What never mirrors:** the logo and the IUL seal, numbers, clocks, media play icons, the Latin text inside an Arabic page, phone numbers, email addresses, URLs, check marks.
-- **Directional icons:** Tabler's `arrow-left` is the "forward" arrow in Arabic (reading moves left). In LTR it gets `transform: scaleX(-1)`. One utility class (`.icon-fwd`) handles it; components never pick a different icon per language.
+- **Directional icons:** none. Links and buttons carry no arrows ([anti-slop rules](../design/anti-slop-rules.md) V8), and `chevron-down` points down in both directions, so nothing needs mirroring.
 
 ## Numerals
 
 - **Western digits (0–9) in both languages.** Lebanese print, IUL documents and the v4 draft use them; Eastern Arabic digits (٠١٢) would look foreign to this audience and break copy-paste of dates and word counts.
-- Numbers use the Latin face (Inter) with `font-variant-numeric: tabular-nums` where digits align (countdown, program times).
+- Numbers use the Latin face with `font-variant-numeric: tabular-nums` where digits align (DatesTable, program times).
 - Number ranges in Arabic use "و" or "إلى" in running text ("بين 250 و350 كلمة"), and an en dash only in tables.
 
 ## Dates
@@ -33,15 +33,15 @@ Arabic is the default language and is written right to left (RTL). English and F
 
 ## Plurals and counts
 
-Arabic has six plural categories. Counts like "days left" or "4 more topics" use `Intl.PluralRules('ar')`:
+Arabic has 6 plural categories. Counts like "days left" use `Intl.PluralRules('ar')`:
 
-| n | Category | Days left | Topics |
-|---|---|---|---|
-| 1 | one | يوم واحد متبقٍّ | موضوع آخر |
-| 2 | two | يومان متبقيان | موضوعان آخران |
-| 3–10 | few | 3 أيام متبقية | 4 موضوعات أخرى |
-| 11–99 | many | 48 يومًا متبقيًا | 11 موضوعًا آخر |
-| 100+ | other | 100 يوم متبقٍّ | — |
+| n | Category | Days left |
+|---|---|---|
+| 1 | one | يوم واحد متبقٍّ |
+| 2 | two | يومان متبقيان |
+| 3–10 | few | 3 أيام متبقية |
+| 11–99 | many | 48 يومًا متبقيًا |
+| 100+ | other | 100 يوم متبقٍّ |
 
 Strings live in the locale file as one entry per category; components never concatenate Arabic words.
 
@@ -59,14 +59,14 @@ Strings live in the locale file as one entry per category; components never conc
 | Body size | 19 px | 18 px |
 | Body line height | 1.9 | 1.6 |
 | Heading line height | 1.45–1.5 | 1.08–1.2 |
-| Letter spacing | never (it breaks joining) | −0.02 em on large headings; +0.08 em on uppercase eyebrows |
-| Uppercase | n/a | eyebrows only |
+| Letter spacing | never (it breaks joining) | −0.02 em on large headings only; never widened |
+| Uppercase | n/a | never as styling (rulebook V20) |
 | Italic | never (Arabic has no italic; browsers fake a slant) | quotes only |
 | Kashida / justification | `text-align: start`, no justify (justification stretches words unevenly on narrow screens) | same |
 
 ## Testing checklist
 
 - Every page in AR and EN at 360 px and 1366 px.
-- Arrows point forward in both languages; nothing positioned with `left`/`right`.
+- No arrow glyphs on links or buttons; nothing positioned with `left`/`right`.
 - Every email, URL and product name inside Arabic text renders with punctuation on the correct side.
 - Dates show both month names; counts use the right plural form at 1, 2, 3, 11 and 100.

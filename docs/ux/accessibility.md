@@ -6,8 +6,8 @@ Target: WCAG 2.2 level AA on every page in Arabic, English and French. The audie
 
 | Area | Rule | WCAG |
 |---|---|---|
-| Contrast | Body text ≥ 4.5:1, large text and UI parts ≥ 3:1, measured for every token pair in [design-system.md](../design/design-system.md). Gold (#C9A24A) never carries text on light backgrounds. | 1.4.3, 1.4.11 |
-| Colour alone | Status uses shape + word + colour (pill with dot and label; timeline dot plus "Next" label). | 1.4.1 |
+| Contrast | Body text ≥ 4.5:1, large text and UI parts ≥ 3:1, measured for every token pair in [design-system.md](../design/design-system.md). Gold appears only inside the logo and never carries text. | 1.4.3, 1.4.11 |
+| Colour alone | Status is a sentence in words. The next milestone in the DatesTable is bold and also carries the visible word "next" («التالي»). The current nav item has `aria-current` plus an underline, not a colour change alone. | 1.4.1 |
 | Text size and spacing | Body 19 px (AR) / 18 px (EN); line height 1.9 / 1.6; layout survives user text-spacing overrides and 200% text zoom. | 1.4.4, 1.4.12 |
 | Reflow | One column at 320 CSS px / 400% zoom, no horizontal scroll. | 1.4.10 |
 | Focus | 2 px teal-700 outline, 3 px offset, on every interactive element; never removed. | 2.4.7, 2.4.13 (AAA, met) |
@@ -22,14 +22,14 @@ Target: WCAG 2.2 level AA on every page in Arabic, English and French. The audie
 ## Structure
 
 - Skip link "تخطَّ إلى المحتوى / Skip to content" as the first focusable element.
-- Landmarks: `header`, `nav` (labelled "Main" / "Footer"), `main`, `aside` (submission panel, labelled), `footer`.
-- One `h1` per page; headings in order, no skipped levels (the eyebrow is a `p`, not a heading).
-- Lists are lists, tables are tables (`<th scope>`), the committee becomes a `<dl>` on phones instead of a restyled table.
+- Landmarks: `header`, `nav` (labelled "Main" / "Footer"), `main`, `aside` (submission block, labelled), `footer`.
+- One `h1` per page; headings in order, no skipped levels. The official subtitle is part of the `h1`, not a separate heading.
+- Lists are lists, tables are tables (`<th scope>`). The DatesTable stays a real `<table>` at every width; the hero facts are a `<dl>`; the committee becomes a `<dl>` on phones instead of a restyled table.
 - Disclosure menus: `<button aria-expanded aria-controls>`; mobile menu is a native `<dialog>` (focus trap, Esc, focus returns to the opener).
-- Accordions (themes on phones) are native `<details>/<summary>`.
-- Icons are `aria-hidden="true"`; the adjacent text carries the meaning. Icon-only buttons (copy) have visible text.
+- Accordions (the ThemeList on Home, themes on phones on Call for papers) are native `<details>/<summary>`.
+- Icons appear only on actions (menu, close, disclosure, print, download) and are `aria-hidden="true"`; each sits beside visible text that carries the meaning. No icon-only buttons.
 - Days-left is plain text, not a live region (it does not tick).
-- Images: meaningful `alt` in the page language; decorative linework `aria-hidden`; the logo `alt` is the conference name, not "logo".
+- Images: meaningful `alt` in the page language; the logo `alt` is the conference name, not "logo". The site has no decorative images.
 
 ## Testing (definition of done for each page)
 
@@ -38,7 +38,7 @@ Target: WCAG 2.2 level AA on every page in Arabic, English and French. The audie
 3. **Screen readers:**
    - NVDA + Firefox on Windows, with an Arabic voice (eSpeak NG Arabic or Microsoft Hoda/Naayf): Arabic home, call for papers, submit.
    - VoiceOver on iPhone, Arabic and English: home and submit.
-   - Check: language switches voice on inline English; dates are read correctly; pills are read with their words.
+   - Check: language switches voice on inline English; dates are read correctly; the DatesTable announces the word "next" on the right row.
 4. **Zoom and text spacing:** 200% and 400% zoom; the text-spacing bookmarklet.
 5. **Contrast:** recheck any new colour pair with a contrast tool; add it to the token table.
 6. **Real people:** one session with two senior faculty members (one Arabic-first, one French-first) on their own phones before launch.
