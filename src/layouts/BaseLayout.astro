@@ -57,7 +57,7 @@ const robots =
     {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0F2A47" />
-    <!-- For tags that belong in <head>, such as the root page's meta refresh. Astro writes the CSP meta after them. -->
+    {/* For tags that belong in <head>, such as the root page's meta refresh. Astro writes the CSP meta after them. */}
     <slot name="head" />
   </head>
   <body>
