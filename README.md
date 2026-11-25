@@ -15,6 +15,8 @@ Design blueprint. No production code yet. The implementation follows the documen
 | [`docs/product/prd.md`](docs/product/prd.md) | Goals, audiences, success criteria, user flows per role, recorded decisions, open items |
 | [`docs/ux/`](docs/ux/) | Sitemap and navigation, page-by-page specs, responsive rules, RTL and bidi rules, accessibility, performance budget, SEO and share cards, print styles |
 | [`docs/design/design-system.md`](docs/design/design-system.md) | Brand foundations, colour, type, spacing, grid, radii, elevation, motion, icons, components, imagery |
+| [`docs/design/anti-slop-rules.md`](docs/design/anti-slop-rules.md) | Binding rules against generic, AI-default design and copy; wins over the design system on conflict |
+| [`docs/design/anti-slop-audit-2026-11-26.md`](docs/design/anti-slop-audit-2026-11-26.md) | Audit of the 25 Nov homepage mock against those rules (15 hits) and the open questions it raised |
 | [`docs/architecture/overview.md`](docs/architecture/overview.md) | C4 context and containers, trust boundaries, data flow |
 | [`docs/architecture/threat-model.md`](docs/architecture/threat-model.md) | Threats and mitigations for a static site that links to third-party submission systems |
 | [`docs/architecture/adr/`](docs/architecture/adr/) | Architecture decision records |
