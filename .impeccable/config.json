@@ -2,6 +2,25 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": []
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "tests/fixtures/bad-inline-style.html"
+        ],
+        "createdAt": "2026-11-25T23:01:54.903Z",
+        "reason": "Controller decision: intentional bad-HTML test fixture for the built-site guard (Task 1.7), never shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "tests/fixtures/bad-style-attr.html"
+        ],
+        "createdAt": "2026-11-25T23:01:55.023Z",
+        "reason": "Controller decision: intentional bad-HTML test fixture for the built-site guard (Task 1.7), never shipped"
+      }
+    ]
   }
 }
