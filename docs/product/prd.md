@@ -1,0 +1,138 @@
+# Product requirements: HAI 2027 conference website
+
+Status: approved direction, 25 Nov 2026. Owner: the web team. Content authority: the conference technical committee and its chair, under the conference's academic oversight.
+
+## 1. Context
+
+The Islamic University of Lebanon (IUL) hosts the international peer-reviewed conference *Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility* on 18–19 March 2027 at its Wardaniyeh campus. The organizers are the Faculty of Letters and Humanities, the Faculty of Law, the Faculty of Political Science and Diplomacy, and the Tyre branch.
+
+Paper submission, reviewing and accept/reject decisions run on **Microsoft CMT**. CMT is waiting for Microsoft's verification, so authors submit through a **Microsoft Forms** link until then. The website therefore has no backend, no login and no dashboards: it presents the conference and sends people to the right external system.
+
+A single-page demo already lives at `iul.edu.lb/wp-content/uploads/2026/11/iul-ai-humanity-conference-2027.html`. We are not bound by its design. Its content (the v4 draft, 24 Nov 2026) is the content source of truth.
+
+The kickoff meeting (19 Nov 2026) also said the university wants to reuse this platform for future IUL conferences.
+
+## 2. Goals
+
+1. **Get abstracts submitted before 12 January 2027.** Every page leads to the submission link and the deadline within one glance.
+2. **Make the conference credible** to senior academics, judges and partner universities: official, complete, carefully written, bilingual.
+3. **Answer author questions without email.** Themes, rules, abstract format, dates, fees, language, remote participation, publication terms, all in place before anyone has to ask.
+4. **Be trivially safe.** No personal data, no accounts, nothing to breach. The site cannot be used to phish the people it serves.
+5. **Be cheap to keep current** for a three-person student team through March 2027, and reusable for the next IUL conference.
+
+## 3. Non-goals
+
+- Collecting any data on the site (submissions, registrations, newsletters, contact forms). External Microsoft tools do that.
+- Reviewer or admin dashboards (CMT has them).
+- A CMS with logins (see [ADR 0005](../architecture/adr/0005-content-editing.md)).
+- QR check-in and certificates (phase 2, Power Automate). The site only links to the attendee form once it exists.
+- A full French site (see decision D1).
+
+## 4. Audiences
+
+| Audience | Who they are | What they need | Constraints |
+|---|---|---|---|
+| **Prospective author** | Faculty and doctoral researchers in Arabic literature, humanities, law, political science; Lebanon, Arab region, francophone and anglophone abroad | Themes, eligibility, abstract format, deadline, submit link, fees, language, remote rule | Many are senior and non-technical; many read on phones; some read Arabic only, some French first |
+| **Accepted author** | Authors after 25 Jan 2027 | Full-paper deadline and guidelines, program, presentation instructions, venue, remote arrangements, publication terms | Need certainty that a page is current ("last updated") |
+| **Attendee** | Students, faculty, judges, guests who come to listen | Date, venue, how to get there, registration (free), program | Usually on a phone, arriving via WhatsApp share |
+| **Partner institution / journal** | Universities, research centres, journals considering partnership | Seriousness signals: committee, patron, organizers, themes, contact | Desktop, read in English or Arabic |
+| **Organizer / content editor** | Technical committee (sends content), web team (edits) | Changing a date or link safely in one place; knowing the change is live | Web team are students; organizers are not developers |
+
+## 5. Recorded decisions (from the 25 Nov 2026 brainstorm)
+
+| # | Question | Decision | Why |
+|---|---|---|---|
+| D1 | Site languages | Arabic (default) and English, complete. Plus **one French page**: *Appel à communications* (themes, rules, dates, submit link). Structure allows a full French locale later. | Papers are accepted in AR/FR/EN, so francophone researchers need the call in French. A full third locale triples every update for a three-person team; a half-translated French site would look worse than none. French text must come from the organizers. |
+| D2 | Attendee registration | In scope. A "Register to attend" page exists from launch with a "registration opens soon" state; it later links to a Microsoft Forms run by the organizers (feeds phase-2 QR check-in and certificates). | The organizers pointed at CSNet's *Registrations* page. HAI is free, so registration is for headcount, badges and certificates. The site never stores names. |
+| D3 | Submission link | Interim Microsoft Forms link now; CMT link later. One config value. | CMT awaits Microsoft verification. |
+| D4 | Hosting target | `iul.edu.lb/conferences/hai2027/`, static files. Upload mechanism to be confirmed by IUL IT (open item O1). | The technical committee chair wants it under the university domain; `/conferences/` lets later conferences sit beside it. |
+| D5 | Who edits after launch | The web team, in the repo. Organizers send changes through the technical committee chair. | No CMS logins to secure; every change reviewed in a pull request. |
+| D6 | Pages at launch | Core call-for-papers set + Program, Keynotes and Partners as **visible "to be announced" pages**. | Chosen by B2 over auto-hidden pages. Trade-off: three placeholder pages make the site look less complete; mitigated by a designed state that says when each will be filled. |
+| D7 | Assets | Check iul.edu.lb first, then request from IUL (open item O3). | iul.edu.lb has no usable campus photos and only a raster logo. |
+
+## 6. Success criteria
+
+| Criterion | Target | How we check |
+|---|---|---|
+| Submit link reachable from every page | 100% of pages, ≤1 tap on mobile (sticky bar) | Automated test over the built site |
+| Time to understand the call | A first-time author finds deadline, abstract length and themes within 30 s | Hallway test with 5 people from the target faculties, AR and EN |
+| Accessibility | WCAG 2.2 AA; zero axe violations; manual screen-reader pass in Arabic and English | axe in CI; NVDA + VoiceOver checklist ([accessibility.md](../ux/accessibility.md)) |
+| Performance | Home ≤ 250 KB transferred, LCP ≤ 2.5 s on Lighthouse mobile ("Slow 4G") | Lighthouse CI budgets ([performance-budget.md](../ux/performance-budget.md)) |
+| Link integrity | 100% of external links on the hostname allowlist; no broken links | Build-time check + link checker in CI |
+| Content freshness | A date or link change is live within one working day of the organizers' request | Content-change runbook, measured on the first real change |
+| Privacy | Zero cookies, zero third-party requests at runtime | CI check of built HTML; browser network log |
+
+## 7. User flows per role
+
+### 7.1 Prospective author (main flow)
+
+```mermaid
+flowchart TD
+  A[Shared link or search<br/>WhatsApp / email / Google] --> B{Language}
+  B -->|Arabic| H[Home /]
+  B -->|English| HE[Home /en/]
+  B -->|French| F[Appel à communications /fr/]
+  H --> C[Call for papers: themes, conditions, abstract rules]
+  HE --> C
+  C --> D{Fits a theme?}
+  D -->|No| X[Leave or contact conferences@iul.edu.lb]
+  D -->|Yes| S[Submit page: steps + what to prepare]
+  S --> L[Official form on forms.cloud.microsoft<br/>later CMT]
+  F --> L
+  H -->|deadline panel| L
+```
+
+1. Arrives on Home from a shared link. Sees title, dates, venue, "free", paper languages, and the deadline panel with days remaining.
+2. Reads the central question and the six themes, opens the full call for papers.
+3. Checks conditions (originality, AI-use disclosure, languages) and abstract rules (250–350 words, 3–5 keywords, author data).
+4. Opens Submit: three steps, what to prepare, the visible destination domain.
+5. Leaves for the official form. **The site's job ends here**; confirmation comes from Microsoft.
+
+Failure points designed for: wrong language on arrival (language switch in the first screen, named in each language); fear of phishing (domain shown next to every external button); deadline passed (panel switches to "Abstract submission closed" and points to the next milestone).
+
+### 7.2 Accepted author
+
+1. Receives the acceptance by email from the organizers or CMT.
+2. Opens Dates: sees the full-paper deadline (1 Mar 2027) marked as the next milestone.
+3. Opens Submit for full-paper instructions (published when the organizers provide them) and the CMT link.
+4. After 11 Mar 2027: opens Program to find their session and hall; Venue for directions; or, if abroad, the remote-participation section.
+
+### 7.3 Attendee
+
+1. Gets a link from a WhatsApp group or the university's social channels.
+2. Home shows date and place; "Attend" leads to Register to attend.
+3. Before registration opens: sees "Registration opens soon", that attendance is free, and the contact email.
+4. After it opens: follows the link to the organizers' Microsoft Form (domain shown).
+5. On the day: opens Venue on a phone for the campus location and the Program for the hall.
+
+### 7.4 Organizer and content editor
+
+```mermaid
+sequenceDiagram
+  participant O as Organizer (technical committee)
+  participant W as Web team member
+  participant R as Repo (GitHub)
+  participant H as IUL server
+  O->>W: Change request (WhatsApp / email), e.g. new CMT link
+  W->>R: Branch, edit one content file, open PR
+  R->>R: CI: schema check, link allowlist, a11y, budgets
+  W->>R: Second team member reviews, merges
+  W->>H: Upload build output (runbook)
+  W->>O: "Live" + link to the changed page
+```
+
+The editor changes data, never markup: dates live in one file, links in one file, page text in one file per language. A wrong date format or an unknown link domain fails the build before anything is uploaded.
+
+## 8. Open items (owner, needed by)
+
+| # | Item | Owner | Needed by |
+|---|---|---|---|
+| O1 | IUL IT: how files reach `iul.edu.lb/conferences/hai2027/` (SFTP folder? who holds credentials?), and whether they can set HTTP headers (CSP `frame-ancestors`, HSTS) | Web team to ask IT | 1 Dec 2026 |
+| O2 | French text of the *Appel à communications* | Organizers via the technical committee chair | 5 Dec 2026 |
+| O3 | Assets: (a) 6–10 landscape photos of the Wardaniyeh campus (exterior, main hall/theatre, a lecture hall), at least 2000 px wide, with permission to publish; (b) the IUL seal as vector (SVG, AI, EPS or PDF); (c) 5–10 photos of past IUL conferences (audience and stage); (d) partner and journal logos as vector when partners are confirmed | B2 to request | 3 Dec 2026 (a–c) |
+| O4 | Approved Latin spellings of committee names (the v4 English and the source index spell four names differently) | Organizers | Before launch |
+| O5 | v4 English mistranslation: one supreme committee member is listed as "Chair, Information Technology Committee"; the Arabic says اللجنة الإعلامية (**Media** Committee) | Organizers to confirm | Before launch |
+| O6 | Public phone number (v4: "not yet approved") | Organizers | Optional |
+| O7 | Attendee registration form (Microsoft Forms) and its privacy notice | Organizers | Before registration opens |
+| O8 | Full-paper guidelines and the program (11 Mar 2027) | Organizers | Per key dates |
+| O9 | Keynote speakers and partner institutions/journals | Organizers | When confirmed |

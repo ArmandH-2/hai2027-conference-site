@@ -1,0 +1,33 @@
+# HAI 2027 conference website
+
+Public website for the international peer-reviewed conference **Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility** (الإنسانية في عصر الذكاء الاصطناعي: تحوّلات المعرفة وتحديات المسؤولية), Islamic University of Lebanon (IUL), 18–19 March 2027, Wardaniyeh campus.
+
+The site presents the conference and sends authors to the official submission system (Microsoft CMT, with a Microsoft Forms link until CMT is verified). It has no backend, no login and no forms of its own, and it collects no personal data.
+
+## Status
+
+Design blueprint. No production code yet. The implementation follows the documents below.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| [`docs/product/prd.md`](docs/product/prd.md) | Goals, audiences, success criteria, user flows per role, recorded decisions, open items |
+| [`docs/ux/`](docs/ux/) | Sitemap and navigation, page-by-page specs, responsive rules, RTL and bidi rules, accessibility, performance budget, SEO and share cards, print styles |
+| [`docs/design/design-system.md`](docs/design/design-system.md) | Brand foundations, colour, type, spacing, grid, radii, elevation, motion, icons, components, imagery |
+| [`docs/architecture/overview.md`](docs/architecture/overview.md) | C4 context and containers, trust boundaries, data flow |
+| [`docs/architecture/threat-model.md`](docs/architecture/threat-model.md) | Threats and mitigations for a static site that links to third-party submission systems |
+| [`docs/architecture/adr/`](docs/architecture/adr/) | Architecture decision records |
+| [`docs/research/`](docs/research/) | Conference site teardown (with screenshots) and audience research |
+
+## Stack (decided, see ADRs)
+
+- [Astro](https://astro.build) static build, Arabic at `/`, English at `/en/`, French call for papers at `/fr/` ([ADR 0001](docs/architecture/adr/0001-static-site-generator.md), [ADR 0002](docs/architecture/adr/0002-i18n-and-rtl.md))
+- Tailwind CSS v4 + [Starwind UI](https://starwind.dev) components + [Tabler Icons](https://tabler.io/icons) ([ADR 0003](docs/architecture/adr/0003-components-and-icons.md))
+- Self-hosted fonts via Fontsource: Noto Kufi Arabic, Noto Naskh Arabic, Inter, Source Serif 4 ([ADR 0004](docs/architecture/adr/0004-font-hosting.md))
+- Content in typed files in the repo, edited by the web team ([ADR 0005](docs/architecture/adr/0005-content-editing.md))
+- Deployed as static files under `iul.edu.lb/conferences/hai2027/` ([ADR 0006](docs/architecture/adr/0006-hosting-and-deploy.md))
+
+## Team
+
+Built and maintained by the conference web team; repository owner [ArmandH-2](https://github.com/ArmandH-2). Content and approvals come from the conference's technical committee.
