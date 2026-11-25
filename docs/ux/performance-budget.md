@@ -9,13 +9,15 @@ Why it matters here: Lebanon's median fixed broadband is about 13 Mbps and power
 | HTML | ≤ 30 KB | Home is the largest page |
 | CSS | ≤ 25 KB | One file, shared, cached across pages |
 | JavaScript | ≤ 10 KB | Menu dialog, disclosure, days-left and next milestone. No framework runtime. |
-| Fonts, Arabic page | ≤ 180 KB | Kufi (headings) + Naskh (body) Arabic subsets, + Inter Latin subset for digits and Latin fragments |
-| Fonts, English/French page | ≤ 100 KB | Inter + Source Serif 4 Latin subsets |
+| Fonts, Arabic page | ≤ 240 KB | IBM Plex Sans Arabic 600 + 700 (headings) and Noto Naskh Arabic variable (body), Arabic subsets, + IBM Plex Sans Latin for digits and Latin fragments (measured worst case ≈ 230 KB) |
+| Fonts, English/French page | ≤ 120 KB | IBM Plex Sans + IBM Plex Serif Latin subsets (measured 106.7 KB). The English call for papers also carries the Arabic verse in Naskh and uses the 240 KB budget. |
 | Images above the fold | 0 KB on Home | The hero is typographic; the seal and logo mark are inline SVG (the outlined logo SVGs in the kit are 150–170 KB each, so the site uses the 2.3 KB mark plus live text) |
 | Images per page, total | ≤ 250 KB | Lazy-loaded, AVIF/WebP |
-| **Total, Home** | **≤ 250 KB** | |
+| **Total, Home** | **≤ 300 KB** | |
 | Requests | ≤ 15 | All same-origin |
 | Third-party requests | **0** | |
+
+The font and Home budgets were raised on 25 and 26 Nov 2026 (from 180, 100 and 250 KB) to keep the approved typography; [issue #1](https://github.com/ArmandH-2/hai2027-conference-site/issues/1) tracks the leaner fallback and when to switch.
 
 ## Metrics (Lighthouse mobile, "Slow 4G", Moto G Power profile)
 

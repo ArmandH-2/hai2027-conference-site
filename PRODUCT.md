@@ -10,7 +10,7 @@ web
 
 ## Stack
 
-Astro (static output) + Tailwind CSS v4 + Starwind UI + Tabler Icons + self-hosted Fontsource fonts, pnpm. Decided in [ADR 0001](docs/architecture/adr/0001-static-site-generator.md), [0003](docs/architecture/adr/0003-components-and-icons.md) and [0004](docs/architecture/adr/0004-font-hosting.md).
+Astro (static output) + Tailwind CSS v4 on native HTML elements + Tabler Icons + self-hosted Fontsource fonts (IBM Plex, Noto Naskh Arabic), pnpm. Decided in [ADR 0001](docs/architecture/adr/0001-static-site-generator.md), [0003](docs/architecture/adr/0003-components-and-icons.md) and [0004](docs/architecture/adr/0004-font-hosting.md).
 
 ## Users
 

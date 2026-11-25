@@ -6,7 +6,7 @@
 
 **Architecture:** Astro static output renders typed content (YAML content collections, typed UI strings, one links config) into plain HTML and CSS. One catch-all route renders every page in every locale from a single route table. About 1 KB of client JavaScript adds date-relative text (days left, current milestone), the menu dialog and the disclosure menus. A post-build guard script fails the build on any broken guarantee (allowlist, CSP, metadata).
 
-**Tech stack:** Astro 7.4, TypeScript strict, Tailwind CSS 4.3, Starwind UI 3.6 (copied in), `@tabler/icons` 3.53, Fontsource 5.3 files through the Astro Fonts API, pnpm 10, Node 24 LTS; Vitest 5, Playwright 1.65, `@axe-core/playwright` 4.14, `@lhci/cli` 0.16, linkinator 8, cheerio.
+**Tech stack:** Astro 7.4, TypeScript strict, Tailwind CSS 4.3 on native HTML (no component library), `@tabler/icons` 3.53, Fontsource 5.3 files through the Astro Fonts API, pnpm 10, Node 24 LTS; Vitest 5, Playwright 1.65, `@axe-core/playwright` 4.14, `@lhci/cli` 0.16, linkinator 8, cheerio.
 
 **Spec:** [`docs/product/prd.md`](../product/prd.md), [`docs/ux/`](../ux/), [`docs/design/design-system.md`](../design/design-system.md), [`docs/architecture/`](../architecture/). Binding for all UI and copy: [`docs/design/anti-slop-rules.md`](../design/anti-slop-rules.md). Content source of truth: the organizers' v4 draft (`Artifcats/drafts/v4-latest-2026-11-24.html`, outside the repo). Visual reference: the revised mocks once approved; the 25 Nov mocks in [`docs/design/mocks/`](../design/mocks/) are superseded ([audit](../design/anti-slop-audit-2026-11-26.md)).
 
@@ -26,7 +26,7 @@ These came from measuring, not from the spec.
 
 The owner asked for maximum professionalism and nothing that looks AI-made. UI tasks now follow [`docs/design/anti-slop-rules.md`](../design/anti-slop-rules.md), which wins over the design system on conflict. Every UI implementer and reviewer prompt names that file as binding, and every UI or copy PR includes the rulebook §5 checks in its description. The task lines below are edited in place; in short:
 
-- **1.5:** contrast pairs only for the tokens that remain; the Starwind add list waits on the owner's decision (open question in design-system §6).
+- **1.5:** contrast pairs only for the tokens that remain; no component library (ADR 0003 amended): Button and Table are written on the tokens.
 - **2.2:** no shield icon in the official strip.
 - **2.4:** no CopyText; the contact email is a `mailto:` link.
 - **2.5:** no StatusPill; the block shows one status sentence and, at most, a small days-left note. The component is renamed SubmissionBlock.
@@ -35,7 +35,7 @@ The owner asked for maximum professionalism and nothing that looks AI-made. UI t
 - **4.2:** plain lists (no tick icons).
 - **4.3:** DatesTable instead of a timeline.
 - **6.3:** contact is a `mailto:` link only.
-- **Also:** P1's font numbers and Task 1.6 assume Inter; if the owner picks IBM Plex Sans (audit open question 1), both are re-measured. Task 7.1 drops the gold rule from the share card (gold stays inside the mark).
+- **Also:** fonts are IBM Plex (decided 26 Nov): Arabic pages ≈ 230 KB worst case (Plex Sans Arabic 600 + 700, Naskh variable, Plex Sans Latin), Latin pages 106.7 KB, both inside P1's raised budgets. Task 1.6 installs these instead of the Task 1.1 font packages. Task 7.1 drops the gold rule from the share card (gold stays inside the mark).
 
 ## Global constraints
 
@@ -95,8 +95,6 @@ src/
   content/dates.yaml · people.yaml · pages/{ar,en}/<page>.yaml
   styles/global.css         imports: tokens, theme, base, print
   styles/tokens.css         design tokens, light + dark
-  styles/theme.css          Starwind variable mapping (the one theme file)
-  components/starwind/      CLI-copied components (button, table; pending the owner's Starwind decision)
   components/layout/        OfficialStrip, SiteHeader, MainNav, MobileMenu, LanguageLinks, SiteFooter, StickySubmitBar, SkipLink
   components/               Icon, ExternalAction, SubmissionBlock, DefinitionList, DatesTable, ThemeList, Notice, TbaParagraph, LegalArticles, Verse, LocalDate, LastUpdated, JsonLd
   scripts/                  schedule.ts, disclosure.ts, menu.ts   (client, bundled by Astro)
@@ -216,24 +214,24 @@ expect(panelState(new Date('2027-03-20T08:00:00Z'), m)).toBe('past');
 - [ ] **Step 2–4:** red, implement, green. The route renders a placeholder `<h1>` per page until the views exist.
 - [ ] **Step 5:** commit `feat(routing): add route table and single catch-all route`.
 
-### Task 1.5: tokens, theme, Starwind and icons
+### Task 1.5: tokens, base styles and icons
 
-**Files:** create `src/styles/{global,tokens,theme,base}.css`, `src/components/Icon.astro`, `tests/unit/contrast.test.ts`; Starwind CLI output under `src/components/starwind/`.
+**Files:** create `src/styles/{global,tokens,base}.css`, `src/components/Icon.astro`, `tests/unit/contrast.test.ts`.
 
 - [ ] **Step 1: failing contrast test.** Parse `tokens.css` (light block and dark block), compute WCAG relative-luminance contrast, and assert every text pair in the design-system §2 table, and only those (the removed tokens have no tests): `ink/paper ≥ 4.5`, `heading/paper ≥ 4.5`, `muted/paper ≥ 4.5`, `action/paper ≥ 4.5`, `white/action ≥ 4.5`, `white/action-hover ≥ 4.5`, `action-on-navy/navy ≥ 4.5`, `navy/action-on-navy ≥ 4.5`, `focus/paper ≥ 3`, and the dark pairs (`ink/paper`, `heading/paper`, `muted/paper`, `action-text/action`) ≥ 4.5. Gold has no text pair: it never carries text.
 - [ ] **Step 2:** red. **Step 3:** write `tokens.css` with the exact hex values from design-system §2, dark values under `@media (prefers-color-scheme: dark)`; the submission block stays `#132B47` in dark. **Step 4:** green.
-- [ ] **Step 5:** only if the owner keeps Starwind (design-system §6): `pnpm dlx starwind@3.6.0 init`, then `add button table` (badge, card and alert are banned patterns). If the owner drops it, write Button and Table by hand on the same tokens and skip the theme mapping. Review each copied file: replace any physical property with its logical one, remove anything that renders a `style=` attribute, check focus styles. Map Starwind's `--primary`, `--primary-foreground`, `--border`, `--ring`, `--background`, `--foreground`, `--muted`, `--radius` to our tokens in `theme.css` only.
+- [ ] **Step 5:** Button (primary, secondary, on-navy; `<a>` for links, `<button>` for actions) and Table styles in `base.css` on the tokens: logical properties only, no `style=` attributes, visible focus (2 px `--focus`, 3 px offset), minimum height 48 px, the two radii only.
 - [ ] **Step 6:** `Icon.astro`: props `name: IconName` (a union of the 5 action icons in design-system §5), `class?`. No directional variant: the site has no arrows. Loads `@tabler/icons/icons/outline/<name>.svg?raw` through `import.meta.glob` restricted to those names; sets `aria-hidden="true"`, `width/height="1.25em"`, `stroke-width="1.75"`.
-- [ ] **Step 7:** commit `feat(design): add tokens with contrast tests, Starwind theme mapping and icons`.
+- [ ] **Step 7:** commit `feat(design): add tokens with contrast tests, base styles and icons`.
 
 ### Task 1.6: fonts and base layout
 
 **Files:** modify `astro.config.mjs`; create `src/layouts/BaseLayout.astro`, `src/components/JsonLd.astro`; modify `docs/architecture/adr/0004-font-hosting.md`, `docs/design/design-system.md` §3.
 
-- [ ] **Step 1:** Astro Fonts API, `fontProviders.local()`, files from `node_modules/@fontsource*/*/files/` (the lockfile pins their integrity): `--font-kufi` (Noto Kufi Arabic 600, 700; arabic subset), `--font-naskh` (Noto Naskh Arabic variable 400–700; arabic subset), `--font-sans` (Inter variable; latin, used on Arabic pages for digits and Latin fragments), `--font-serif` (Source Serif 4 400, 600 and italic 400; latin). Optimized fallbacks on.
-- [ ] **Step 2:** `BaseLayout.astro` props `{ locale: 'ar' | 'en' | 'fr'; page: PageId | 'fr-cfp' | '404'; title: string; description: string }`. Emits `<html lang dir>`; `<Font>` tags for the locale's families only, preloading only the reading face (Naskh on Arabic, Source Serif on Latin); `title`, `description`, canonical (absolute on `https://iul.edu.lb/conferences/hai2027/…`), `hreflang` ar / en / x-default (and fr on call-for-papers when `FR_PUBLISHED`), `theme-color #0F2A47`, `robots` (`noindex, nofollow` when `PUBLIC_PREVIEW=1`). On Latin pages, `.lang-link:lang(ar)` uses `system-ui` so the «العربية» link doesn't download Kufi.
+- [ ] **Step 1:** replace the Task 1.1 font packages with `@fontsource/ibm-plex-sans-arabic`, `@fontsource-variable/noto-naskh-arabic`, `@fontsource-variable/ibm-plex-sans`, `@fontsource/ibm-plex-serif` (exact versions). Astro Fonts API, `fontProviders.local()`, files from `node_modules/@fontsource*/*/files/` (the lockfile pins their integrity): `--font-display-ar` (IBM Plex Sans Arabic 600, 700; arabic subset), `--font-naskh` (Noto Naskh Arabic variable 400–700; arabic subset), `--font-sans` (IBM Plex Sans variable; latin, also used on Arabic pages for digits and Latin fragments), `--font-serif` (IBM Plex Serif 400, 600 and italic 400; latin). Optimized fallbacks on.
+- [ ] **Step 2:** `BaseLayout.astro` props `{ locale: 'ar' | 'en' | 'fr'; page: PageId | 'fr-cfp' | '404'; title: string; description: string }`. Emits `<html lang dir>`; `<Font>` tags for the locale's families only, preloading only the reading face (Naskh on Arabic, Plex Serif on Latin); `title`, `description`, canonical (absolute on `https://iul.edu.lb/conferences/hai2027/…`), `hreflang` ar / en / x-default (and fr on call-for-papers when `FR_PUBLISHED`), `theme-color #0F2A47`, `robots` (`noindex, nofollow` when `PUBLIC_PREVIEW=1`). On Latin pages, `.lang-link:lang(ar)` uses `system-ui` so the «العربية» link doesn't download Plex Sans Arabic.
 - [ ] **Step 3:** `security.csp` in `astro.config.mjs`: `scriptDirective.resources: ["'self'"]`, `styleDirective.resources: ["'self'"]`, `directives` = the rest of the global-constraint CSP. Verify in `dist/index.html` that the meta exists and contains every directive.
-- [ ] **Step 4:** update ADR 0004 (an "Amendment" section with P1's measurements and the link to issue #2) and performance-budget.md (the raised numbers and why). Commit `feat(layout): self-host fonts and add base layout with CSP`.
+- [ ] **Step 4:** update ADR 0004 (amended in the anti-slop revision; correct the numbers only if the build measures differently) and performance-budget.md (the raised numbers and why). Commit `feat(layout): self-host fonts and add base layout with CSP`.
 
 ### Task 1.7: built-site guard (TDD)
 
@@ -346,7 +344,7 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 
 **Files:** `src/views/Home.astro`, `src/components/JsonLd.astro` (schema.org `Event` per seo-and-social.md).
 
-- Sections 1–6 exactly as page-specs Home: hero (H1 title with the official subtitle on its own line in the same heading, organizers and patronage sentence in body colour, `DefinitionList` facts; title side first in reading order) beside the `SubmissionBlock` `full`; central question in Naskh / Source Serif quote; `ThemeList`; key dates `DatesTable` with the publication notice and the abstract-length sentence; attending as 2 paragraphs with text links. No eyebrows, no icons on facts, no to-be-announced items on Home.
+- Sections 1–6 exactly as page-specs Home: hero (H1 title with the official subtitle on its own line in the same heading, organizers and patronage sentence in body colour, `DefinitionList` facts; title side first in reading order) beside the `SubmissionBlock` `full`; central question in Naskh / Plex Serif quote; `ThemeList`; key dates `DatesTable` with the publication notice and the abstract-length sentence; attending as 2 paragraphs with text links. No eyebrows, no icons on facts, no to-be-announced items on Home.
 - [ ] Commit `feat(home): build Arabic and English home pages`.
 
 ### Task 3.4: verify Home

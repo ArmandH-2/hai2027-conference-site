@@ -1,6 +1,6 @@
 # ADR 0004: Self-hosted fonts
 
-- Status: Accepted
+- Status: Accepted; amended 2026-11-26 (families and budgets, see the amendment)
 - Date: 2026-11-25
 
 ## Context
@@ -27,3 +27,19 @@ Option 2: Fontsource, WOFF2 only, `font-display: swap`.
 - No IP leakage, CSP stays `font-src 'self'`, fonts are cached with the site.
 - Font updates arrive through Dependabot like any dependency.
 - If a font change pushes past 180 KB, CI fails and we drop a weight (e.g. Kufi 600) before anything else.
+
+## Amendment, 2026-11-26: IBM Plex and raised budgets
+
+Two decisions changed the families and the numbers above; the hosting decision (Fontsource, self-hosted WOFF2, `font-display: swap`, no third-party requests) is unchanged.
+
+1. **Budgets raised (25 Nov 2026).** The original set measured about 210 KB on Arabic pages against a 180 KB budget. The owner chose to keep the approved typography and raise the budgets to 240 KB (Arabic pages), 120 KB (Latin pages) and 300 KB for the whole Home page. [Issue #1](https://github.com/ArmandH-2/hai2027-conference-site/issues/1) records the leaner fallback and when to switch.
+2. **Families changed (26 Nov 2026).** Under the anti-slop rulebook every family needs a reason beyond "it's common", and Inter's only reason was the logo lettering, which the site barely shows. The owner delegated the choice; IBM Plex was chosen because Plex Sans Arabic was drawn alongside Plex Sans, so both scripts share one design system, and Plex Serif gives Latin pages a reading face from the same family.
+
+Families now, measured from Fontsource 5.3 WOFF2 files:
+
+| Page | Files | Size |
+|---|---|---|
+| Arabic | IBM Plex Sans Arabic 600 + 700 (Arabic subset), Noto Naskh Arabic variable (Arabic subset), IBM Plex Sans variable (Latin: digits and Latin fragments) | ≈ 230 KB worst case |
+| English / French | IBM Plex Sans variable (Latin), IBM Plex Serif 400, 600, italic 400 (Latin; French accents are in the Latin subset) | 106.7 KB |
+
+The rule in the Consequences above now reads: if a font change pushes a page past its budget, CI fails and we drop a weight before anything else.

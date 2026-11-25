@@ -44,7 +44,7 @@ Seven items, two of them disclosure menus. Order is the order an author needs th
 Plus, always visible: the **submit button** (header, desktop) or the **sticky submit bar** (below 960 px), and the **language links** in the official strip.
 
 Why this shape:
-- CSNet's eight flat items work in English; Arabic labels are about 30% wider in Kufi, so eight flat items overflow before 1140 px. Grouping the three "who is involved" pages under *About* and the three "being there" pages under *Attend* keeps seven top-level targets.
+- CSNet's eight flat items work in English; Arabic labels run wider than their English twins, so eight flat items overflow before 1140 px. Grouping the three "who is involved" pages under *About* and the three "being there" pages under *Attend* keeps seven top-level targets.
 - Submit and Call for papers stay top-level because they serve the site's main goal.
 
 ### Behaviour
