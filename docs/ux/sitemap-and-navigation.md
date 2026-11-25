@@ -1,0 +1,80 @@
+# Sitemap and navigation
+
+## URL scheme
+
+- Arabic is the default locale and has no prefix: `/`. English lives under `/en/`. The single French page lives at `/fr/`.
+- Every path below sits under the deploy base `/conferences/hai2027/` ([ADR 0006](../architecture/adr/0006-hosting-and-deploy.md)). Links are generated, never hand-written, so the base can change.
+- **Slugs are English (ASCII) in both languages.** Arabic slugs become percent-encoded strings (`/%D8%A7%D9%84...`) when pasted into WhatsApp or email, which looks broken and suspicious. Page titles and headings carry the language; URLs stay readable.
+- Trailing slash on every page (`/dates/`), matching static-folder output (`dates/index.html`) so any plain web server serves it.
+
+## Sitemap
+
+| Page | Arabic URL | English URL | Arabic title | Launch state |
+|---|---|---|---|---|
+| Home | `/` | `/en/` | الرئيسية | Live |
+| Call for papers | `/call-for-papers/` | `/en/call-for-papers/` | دعوة للمشاركة | Live |
+| Submit | `/submit/` | `/en/submit/` | التقديم | Live |
+| Key dates | `/dates/` | `/en/dates/` | المواعيد الأساسية | Live |
+| Program | `/program/` | `/en/program/` | البرنامج | To be announced (11 Mar 2027) |
+| Keynote speakers | `/keynotes/` | `/en/keynotes/` | المتحدثون الرئيسيون | To be announced |
+| Committees | `/committees/` | `/en/committees/` | اللجان | Live (supreme committee) |
+| Partners and journals | `/partners/` | `/en/partners/` | الشركاء والمجلات | To be announced |
+| Venue and travel | `/venue/` | `/en/venue/` | المكان والسفر | Live (incl. remote rule) |
+| Register to attend | `/attend/` | `/en/attend/` | التسجيل للحضور | Registration opens soon |
+| Contact | `/contact/` | `/en/contact/` | تواصل معنا | Live |
+| Appel à communications | — | — | `/fr/` (French only) | Live once O2 text arrives |
+| Not found | `/404.html` | — | bilingual | Live |
+
+Language equivalence: every Arabic page has an English twin at the same slug. The French page is the twin of *Call for papers* only; on other pages the French link points to `/fr/`.
+
+## Primary navigation
+
+Seven items, two of them disclosure menus. Order is the order an author needs things; it reads right-to-left in Arabic and left-to-right in English.
+
+| # | Arabic | English | Target |
+|---|---|---|---|
+| 1 | عن المؤتمر ▾ | About ▾ | Committees · Keynote speakers · Partners and journals |
+| 2 | دعوة للمشاركة | Call for papers | `/call-for-papers/` |
+| 3 | التقديم | Submit | `/submit/` |
+| 4 | البرنامج | Program | `/program/` |
+| 5 | المواعيد | Dates | `/dates/` |
+| 6 | الحضور ▾ | Attend ▾ | Register to attend · Venue and travel · Remote participation (`/venue/#remote`) |
+| 7 | تواصل | Contact | `/contact/` |
+
+Plus, always visible: the **submit button** (header, desktop) or the **sticky submit bar** (below 960 px), and the **language links** in the official strip.
+
+Why this shape:
+- CSNet's eight flat items work in English; Arabic labels are about 30% wider in Kufi, so eight flat items overflow before 1140 px. Grouping the three "who is involved" pages under *About* and the three "being there" pages under *Attend* keeps seven top-level targets.
+- Submit and Call for papers stay top-level because they serve the site's main goal.
+
+### Behaviour
+
+- **Desktop (≥ 1140 px):** horizontal nav. Disclosure menus follow the WAI-ARIA *Disclosure Navigation Menu* pattern: a `<button aria-expanded>` toggles a list of links. They open on click or Enter/Space, not on hover (hover menus fail older users with unsteady pointers). Esc closes and returns focus to the button.
+- **Below 1140 px:** a "Menu / القائمة" button opens a full-height panel (native `<dialog>` with `showModal()`, which gives focus trapping and Esc for free). The panel lists all pages flat, grouped under the two headings, plus the language links.
+- **Current page:** `aria-current="page"` and a 2 px gold underline (the only gold in the header).
+- **No JavaScript:** desktop disclosure lists render expanded under their headings in the footer sitemap; the menu button links to the footer sitemap (`#site-map`). Nothing is unreachable without JS.
+
+## Official strip (top of every page)
+
+A thin band above the header: shield icon + "Official conference website on the Islamic University of Lebanon domain **iul.edu.lb**" and the language links. It tells visitors which domain to trust before they reach any submit button ([threat model T2](../architecture/threat-model.md)). Pattern taken from the UAE government design system.
+
+## Language switch
+
+- Links, not a dropdown: **English · Français** on Arabic pages; **العربية · Français** on English pages. Each name is written in its own language with a matching `lang` and `hreflang`; no flags (a flag is a country, not a language).
+- Switching keeps the visitor on the same page (`/dates/` ↔ `/en/dates/`). The French link always goes to `/fr/`.
+- No automatic redirect by browser language: a Lebanese reader with an English-language phone may still want Arabic, and redirects break shared links.
+
+## Footer (every page)
+
+1. About line: full conference title, IUL, dates.
+2. Full site map (all pages, both groups): this is also the no-JS navigation.
+3. Contact: `conferences@iul.edu.lb` as selectable text with a copy button; phone when approved. Same position on every page (WCAG 2.2 *Consistent Help*).
+4. Legal line: "© 2027 Islamic University of Lebanon. This site collects no personal data and sets no cookies."
+
+## Persistent "dates + submit" element
+
+Taken from CSNet's always-visible important-dates box, adapted:
+- **Home, desktop:** the navy submission panel in the hero (deadline, days left, submit button, destination domain, link to the full call).
+- **Inner pages, desktop ≥ 960 px:** a compact version of the same panel in a side column on *Call for papers*, *Submit* and *Dates*. Other pages keep the header submit button only.
+- **All pages, below 960 px:** a sticky bottom bar with the next deadline and the submit button. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*).
+- The element always describes the **next** milestone: before 12 Jan it is the abstract deadline; after 25 Jan it becomes the full-paper deadline (accepted authors only); after 1 Mar it becomes "See the program".
