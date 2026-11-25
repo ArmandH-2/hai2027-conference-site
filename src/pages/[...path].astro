@@ -1,22 +1,19 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { staticPaths } from '../lib/routes';
 
 export const getStaticPaths = staticPaths;
 
 const { locale, page } = Astro.props;
-const dir = locale === 'ar' ? 'rtl' : 'ltr';
 ---
 
-<html lang={locale} dir={dir}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{page} | HAI 2027</title>
-    <meta name="description" content={`Placeholder for the ${page} page.`} />
-  </head>
-  <body>
-    <main id="main">
-      <h1>{page}</h1>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  locale={locale}
+  page={page}
+  title={`${page} · HAI 2027`}
+  description={`Placeholder for the ${page} page.`}
+>
+  <main id="main">
+    <h1>{page}</h1>
+  </main>
+</BaseLayout>
