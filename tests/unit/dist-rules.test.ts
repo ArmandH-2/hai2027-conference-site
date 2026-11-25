@@ -39,6 +39,7 @@ const RULES = [
   'insecure-url',
   'external-host',
   'external-rel',
+  'noscript',
 ] as const;
 
 describe('checkHtml fixtures', () => {
@@ -149,12 +150,28 @@ describe('inline code', () => {
     expect(rulesOf(inBody('<img src="/x.png" alt="" ONERROR="alert(1)">'))).toEqual(['event-attr']);
   });
 
-  // Visitors with JavaScript off parse <noscript> content as markup, so it must be checked too.
-  it.each([
-    ['style-attr', '<noscript><p style="color:red">x</p></noscript>'],
-    ['inline-style', '<noscript><style>p{color:red}</style></noscript>'],
-  ])('checks %s inside noscript', (rule, element) => {
-    expect(rulesOf(inBody(element))).toEqual([rule]);
+});
+
+// Browsers parse <noscript> content as text or as markup depending on whether JavaScript is on,
+// so the guard cannot see one page both ways. The site has no use for it, so it is banned.
+describe('noscript', () => {
+  it('fails on noscript in the head', () => {
+    expect(rulesOf(inHead('<noscript><link rel="stylesheet" href="/x.css"></noscript>'))).toEqual(['noscript']);
+  });
+
+  it('fails when the only CSP meta hides inside noscript', () => {
+    const meta = CSP_META.exec(good)?.[0] ?? '!';
+    const rules = rulesOf(edit(meta, `<noscript>${meta}</noscript>\n`));
+    expect(rules).toContain('noscript');
+    expect(rules).toContain('csp-meta');
+  });
+
+  it('sees the link a JavaScript-enabled browser builds out of noscript text', () => {
+    const rules = rulesOf(
+      inBody('<noscript><p title="</noscript><a href=https://evil.example/>x</a>"></p></noscript>'),
+    );
+    expect(rules).toContain('noscript');
+    expect(rules).toContain('external-host');
   });
 });
 
@@ -176,6 +193,21 @@ describe('urls', () => {
     ['src', '<img src="HTTP://iul.edu.lb/x.png" alt="">'],
   ])('insecure-url fails on http: in %s', (_, element) => {
     expect(rulesOf(inBody(element))).toEqual(['insecure-url']);
+  });
+
+  // Browsers read the refresh target as: delay, `;` or `,`, optional `url=`, optional quotes.
+  it.each([
+    ['a protocol-relative target', '0; url=//evil.example/'],
+    ['a backslash target', String.raw`0; url=\\evil.example`],
+    ['a quoted target', "0; url='https://evil.example/'"],
+    ['a comma separator', '0,url=https://evil.example/'],
+    ['a bare target', '0; https://evil.example/'],
+  ])('external-host fails on a meta refresh with %s', (_, content) => {
+    expect(rulesOf(inHead(`<meta http-equiv="refresh" content="${content}">`))).toEqual(['external-host']);
+  });
+
+  it('accepts a relative meta refresh', () => {
+    expect(check(inHead('<meta http-equiv="refresh" content="0; url=ar/">'))).toEqual([]);
   });
 
   it.each([
