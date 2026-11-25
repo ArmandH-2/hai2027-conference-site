@@ -29,7 +29,7 @@ JSON-LD is a `<script type="application/ld+json">`: data, not code, so it is all
 
 - `og:type website`, `og:title`, `og:description` from the page metadata; `og:locale ar_LB` (Arabic) / `en_US` (English) with `og:locale:alternate`.
 - `og:image`: one card per language, 1200 × 630 PNG, ≤ 300 KB (WhatsApp drops larger images), absolute URL. `twitter:card summary_large_image`.
-- Card design: navy background, the logo mark and the conference title in the language's display face (Kufi / Inter), dates and "IUL · Wardaniyeh" below, a thin gold rule. Text kept inside the central 1000 × 500 safe area because WhatsApp and LinkedIn crop differently. No photo (it would shrink to noise at thumbnail size).
+- Card design: navy background, the logo mark and the conference title in the language's display face (Kufi / Inter), dates and "IUL · Wardaniyeh" below. Gold appears only in the mark itself (no gold rule). Text kept inside the central 1000 × 500 safe area because WhatsApp and LinkedIn crop differently. No photo (it would shrink to noise at thumbnail size).
 - Cards are generated at build time from one SVG template per language and committed as static PNGs (no runtime image service).
 - Before launch: check previews in WhatsApp (Android and iOS), LinkedIn Post Inspector, Facebook Sharing Debugger.
 

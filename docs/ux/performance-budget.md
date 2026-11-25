@@ -8,7 +8,7 @@ Why it matters here: Lebanon's median fixed broadband is about 13 Mbps and power
 |---|---|---|
 | HTML | ≤ 30 KB | Home is the largest page |
 | CSS | ≤ 25 KB | One file, shared, cached across pages |
-| JavaScript | ≤ 10 KB | Menu dialog, disclosure, days-left, copy button. No framework runtime. |
+| JavaScript | ≤ 10 KB | Menu dialog, disclosure, days-left and next milestone. No framework runtime. |
 | Fonts, Arabic page | ≤ 180 KB | Kufi (headings) + Naskh (body) Arabic subsets, + Inter Latin subset for digits and Latin fragments |
 | Fonts, English/French page | ≤ 100 KB | Inter + Source Serif 4 Latin subsets |
 | Images above the fold | 0 KB on Home | The hero is typographic; the seal and logo mark are inline SVG (the outlined logo SVGs in the kit are 150–170 KB each, so the site uses the 2.3 KB mark plus live text) |

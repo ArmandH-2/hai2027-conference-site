@@ -42,7 +42,7 @@ flowchart LR
 | Astro build | Astro (static output), Tailwind v4, Starwind UI, Tabler Icons, Fontsource | Renders `dist/` per locale; validates content; checks links | No |
 | CI | GitHub Actions | Build, tests, axe, Lighthouse budgets, link check, secret scan, dependency audit, CodeQL | No (no deploy secrets in CI unless ADR 0006's option B is chosen) |
 | Static site | HTML/CSS/JS/fonts/images on the IUL server under `/conferences/hai2027/` | What visitors download | No |
-| Browser runtime | ~1 KB scripts | Menu dialog, disclosure menus, days-left, copy email | No (nothing stored, nothing sent) |
+| Browser runtime | ~1 KB scripts | Menu dialog, disclosure menus, days-left, next milestone | No (nothing stored, nothing sent) |
 | Microsoft Forms / CMT | SaaS, IUL tenant / Microsoft Research | Collect submissions, registrations; review | Yes, outside our system |
 
 ## Trust boundaries
