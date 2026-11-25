@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-25T20:12:30.255Z",
+        "reason": "Brand font from the organizer-approved logo kit (design-system.md §3)"
+      }
+    ]
+  }
+}
