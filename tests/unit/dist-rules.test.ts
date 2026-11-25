@@ -1,0 +1,191 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { ALLOWED_HOSTS } from '../../src/config/links';
+import { checkHtml } from '../../scripts/lib/dist-rules';
+
+const fixture = (name: string) =>
+  readFileSync(new URL(`../fixtures/${name}.html`, import.meta.url), 'utf8');
+
+const good = fixture('good');
+const PAGE = 'en/dates/index.html';
+
+const check = (html: string, file = PAGE) => checkHtml(file, html, ALLOWED_HOSTS);
+const rulesOf = (html: string, file = PAGE) => [...new Set(check(html, file).map((v) => v.rule))];
+
+/** The good page with one exact substring replaced; throws if the substring is missing, so a test can't pass vacuously. */
+function edit(from: string, to: string): string {
+  if (!good.includes(from)) throw new Error(`fixture has no ${from}`);
+  return good.replace(from, to);
+}
+const inHead = (html: string) => edit('</head>', `${html}\n</head>`);
+const inBody = (html: string) => edit('</main>', `${html}\n</main>`);
+
+const CSP_META = /<meta http-equiv="content-security-policy"[^>]*>\n/;
+const cspOf = (html: string) => /content-security-policy" content="([^"]*)"/.exec(html)?.[1] ?? '';
+const withCsp = (policy: string) => edit(cspOf(good), policy);
+
+const RULES = [
+  'html-lang-dir',
+  'title',
+  'description',
+  'canonical',
+  'hreflang',
+  'csp-meta',
+  'csp-order',
+  'inline-script',
+  'inline-style',
+  'style-attr',
+  'event-attr',
+  'insecure-url',
+  'external-host',
+  'external-rel',
+] as const;
+
+describe('checkHtml fixtures', () => {
+  it('accepts a page that keeps every guarantee', () => {
+    expect(check(good)).toEqual([]);
+  });
+
+  it.each(RULES)('bad-%s.html fails that rule and no other', (rule) => {
+    expect(rulesOf(fixture(`bad-${rule}`))).toEqual([rule]);
+  });
+
+  it('names the file in every violation', () => {
+    const [violation] = check(fixture('bad-title'), 'en/x/index.html');
+    expect(violation).toMatchObject({ file: 'en/x/index.html', rule: 'title' });
+    expect(violation?.detail).not.toBe('');
+  });
+});
+
+describe('metadata rules', () => {
+  it('exempts 404.html from canonical and hreflang only', () => {
+    const noAddress = edit(/<link rel="canonical"[^]*?x-default[^>]*>\n/.exec(good)?.[0] ?? '!', '');
+    expect(rulesOf(noAddress, '404.html')).toEqual([]);
+    expect(rulesOf(noAddress, PAGE)).toEqual(['canonical', 'hreflang']);
+    expect(rulesOf(fixture('bad-title'), '404.html')).toEqual(['title']);
+  });
+
+  it('requires dir="rtl" on Arabic pages', () => {
+    expect(rulesOf(edit('<html lang="en" dir="ltr">', '<html lang="ar" dir="ltr">'))).toContain(
+      'html-lang-dir',
+    );
+    expect(rulesOf(edit('<html lang="en" dir="ltr">', '<html dir="ltr">'))).toContain('html-lang-dir');
+  });
+
+  it('rejects an empty title or description', () => {
+    expect(rulesOf(edit('<title>Dates · HAI 2027</title>', '<title> </title>'))).toEqual(['title']);
+    expect(rulesOf(edit('content="Key dates of HAI 2027."', 'content=""'))).toEqual(['description']);
+  });
+
+  it('requires the alternate for the page language to match the canonical URL', () => {
+    const html = edit(
+      'hreflang="en" href="https://iul.edu.lb/conferences/hai2027/en/dates/"',
+      'hreflang="en" href="https://iul.edu.lb/conferences/hai2027/en/venue/"',
+    );
+    expect(rulesOf(html)).toEqual(['hreflang']);
+  });
+
+  it('rejects a duplicated hreflang', () => {
+    expect(
+      rulesOf(inHead('<link rel="alternate" hreflang="ar" href="https://iul.edu.lb/conferences/hai2027/">')),
+    ).toEqual(['hreflang']);
+  });
+});
+
+describe('csp-meta', () => {
+  it.each([
+    ['is missing', good.replace(CSP_META, '')],
+    // inBody adds a copy at the end; replace then drops the first one, in the head.
+    ['is only in the body, where browsers ignore it', inBody(CSP_META.exec(good)?.[0] ?? '!').replace(CSP_META, '')],
+  ])('fails when the CSP meta %s', (_, html) => {
+    expect(rulesOf(html)).toContain('csp-meta');
+  });
+
+  it('fails on a second CSP meta', () => {
+    expect(rulesOf(inHead(CSP_META.exec(good)?.[0] ?? '!'))).toContain('csp-meta');
+  });
+
+  it.each([
+    ['unsafe-inline', cspOf(good).replace("style-src 'self'", "style-src 'self' 'unsafe-inline'")],
+    ['unsafe-eval', cspOf(good).replace("script-src 'self'", "script-src 'self' 'unsafe-eval'")],
+    ['an extra source', cspOf(good).replace("img-src 'self' data:", "img-src 'self' data: blob:")],
+    ['a weakened directive', cspOf(good).replace("object-src 'none'", "object-src 'self'")],
+    ['an unexpected directive', `${cspOf(good)} worker-src 'self';`],
+    ['a duplicated directive', `${cspOf(good)} img-src 'self';`],
+    ['a hash outside script-src and style-src', cspOf(good).replace("font-src 'self'", "font-src 'self' 'sha256-yEkxDbVjmO38pTMa4jH21i1pa6XQigMD/te1dOVramc='")],
+    ['an unknown script hash', cspOf(good).replace("script-src 'self'", "script-src 'self' 'sha256-bhHHL3z2vDgxUt0W3dWQOrprscmda2Y5pLsLg4GF+pI='")],
+  ])('fails on %s', (_, policy) => {
+    expect(rulesOf(withCsp(policy))).toEqual(['csp-meta']);
+  });
+});
+
+describe('csp-order', () => {
+  it.each([
+    ['a script', '<script type="module" src="/conferences/hai2027/_astro/a.js"></script>'],
+    ['a style', '<style>main{margin-block:0}</style>'],
+    ['a base', '<base href="/conferences/hai2027/">'],
+    ['a meta refresh', '<meta http-equiv="refresh" content="30">'],
+    ['an alternate stylesheet', '<link rel="alternate stylesheet" href="/conferences/hai2027/_astro/b.css">'],
+  ])('fails when %s precedes the CSP meta', (_, element) => {
+    const html = edit('<meta http-equiv="content-security-policy"', `${element}\n<meta http-equiv="content-security-policy"`);
+    expect(rulesOf(html)).toEqual(['csp-order']);
+  });
+});
+
+describe('inline code', () => {
+  it('fails on an unhashed inline module script', () => {
+    expect(rulesOf(inBody('<script type="module">alert(1)</script>'))).toEqual(['inline-script']);
+  });
+
+  it('accepts scripts loaded from a file', () => {
+    expect(check(inBody('<script type="module" src="/conferences/hai2027/_astro/x.js"></script>'))).toEqual([]);
+  });
+
+  it('fails on an unhashed style inside SVG', () => {
+    expect(rulesOf(inBody('<svg><style>circle{fill:red}</style></svg>'))).toEqual(['inline-style']);
+  });
+
+  it('detects event handlers regardless of case', () => {
+    expect(rulesOf(inBody('<img src="/x.png" alt="" ONERROR="alert(1)">'))).toEqual(['event-attr']);
+  });
+
+  // Visitors with JavaScript off parse <noscript> content as markup, so it must be checked too.
+  it.each([
+    ['style-attr', '<noscript><p style="color:red">x</p></noscript>'],
+    ['inline-style', '<noscript><style>p{color:red}</style></noscript>'],
+  ])('checks %s inside noscript', (rule, element) => {
+    expect(rulesOf(inBody(element))).toEqual([rule]);
+  });
+});
+
+describe('urls', () => {
+  it.each([
+    ['a protocol-relative URL', '<img src="//evil.example/x.png" alt="">'],
+    ['a javascript: URL', '<a href="javascript:alert(1)">x</a>'],
+    ['a smuggled host', '<a href="https://forms.cloud.microsoft@evil.example/" rel="noreferrer">x</a>'],
+    ['an external srcset candidate', '<img src="/x.png" srcset="/x.png 1x, https://evil.example/x.png 2x" alt="">'],
+    ['an external URL in meta content', '<meta property="og:image" content="https://evil.example/x.png">'],
+    ['a mailto outside iul.edu.lb', '<a href="mailto:someone@evil.example">x</a>'],
+  ])('external-host fails on %s', (_, element) => {
+    expect(rulesOf(inBody(element))).toEqual(['external-host']);
+  });
+
+  it.each([
+    ['srcset', '<img src="/x.png" srcset="/x.png 1x, http://iul.edu.lb/x.png 2x" alt="">'],
+    ['meta content', '<meta http-equiv="refresh" content="0; url=http://iul.edu.lb/">'],
+    ['src', '<img src="HTTP://iul.edu.lb/x.png" alt="">'],
+  ])('insecure-url fails on http: in %s', (_, element) => {
+    expect(rulesOf(inBody(element))).toEqual(['insecure-url']);
+  });
+
+  it.each([
+    ['rel without noreferrer', '<a href="https://iul.edu.lb/" rel="noopener">IUL</a>'],
+    ['any target', '<a href="https://iul.edu.lb/" rel="noreferrer" target="_self">IUL</a>'],
+  ])('external-rel fails on %s', (_, element) => {
+    expect(rulesOf(inBody(element))).toEqual(['external-rel']);
+  });
+
+  it('accepts noreferrer among other rel tokens', () => {
+    expect(check(inBody('<a href="https://iul.edu.lb/" rel="external noreferrer">IUL</a>'))).toEqual([]);
+  });
+});

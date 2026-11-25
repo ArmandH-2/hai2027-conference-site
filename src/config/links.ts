@@ -1,4 +1,4 @@
-import { assertAllowedUrls } from '../lib/url';
+import { assertAllowedUrls } from '../lib/url.ts';
 
 /** Every external host the site may link to. Anything else fails the build. */
 export const ALLOWED_HOSTS = [

@@ -1,0 +1,310 @@
+// Checks one built HTML page against the site's security and metadata guarantees
+// (threat model T1, T4, T5). Pure: HTML string in, violations out. scripts/check-dist.ts runs it
+// on every page after `astro build`.
+import { createHash } from 'node:crypto';
+import { load, type CheerioAPI } from 'cheerio';
+import { isAllowedUrl } from '../../src/lib/url.ts';
+
+export type Violation = { file: string; rule: string; detail: string };
+
+type Report = (rule: string, detail: string) => void;
+type Csp = Map<string, string[]>;
+/** The parts of a parsed element the rules read. */
+type Tag = { readonly tagName: string; readonly attribs: Record<string, string> };
+
+const HASH_SOURCE = /^'sha256-[A-Za-z0-9+/]+={0,2}'$/;
+const UNSAFE_SOURCES = new Set(["'unsafe-inline'", "'unsafe-eval'"]);
+
+/** The policy every page must carry, verbatim from the plan's global constraints. */
+const REQUIRED_CSP = parseCsp(
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests",
+).policy;
+
+/** Only these directives may carry hashes. */
+const HASHABLE = new Set(['script-src', 'style-src']);
+
+/**
+ * sha256 of the five client:* directive snippets (idle, load, media, only, visible) that Astro
+ * adds to script-src on every page. Source: getDefaultClientDirectives() in @astrojs/runtime 0.1.2,
+ * shipped with astro 7.4.13. That module is internal to Astro, so the hashes are pinned here; an
+ * Astro upgrade that changes the snippets fails csp-meta until they are re-verified and updated.
+ */
+const ASTRO_CLIENT_DIRECTIVE_HASHES = new Set([
+  "'sha256-xIb/Pa7FUshAu4ihwjchYcQpyCI8eS8kt40GpOAYCz8='",
+  "'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I='",
+  "'sha256-kmZE/W8I1iuTnl1b3yqzv9/DQZenPngd3NjSKMQl7y0='",
+  "'sha256-Y8t0ntteBwH+PqGKUyjWW3CAk+BNJKSoQc0xZ68FjhM='",
+  "'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q='",
+]);
+
+const DIR_OF_LANG: Record<string, string> = { ar: 'rtl', en: 'ltr', fr: 'ltr' };
+
+/** Attributes holding one URL, a srcset list, or free text that may contain URLs (`content`). */
+const SINGLE_URL_ATTRS = ['href', 'src', 'action', 'formaction', 'poster', 'xlink:href'];
+const SRCSET_ATTRS = ['srcset', 'imagesrcset'];
+const URL_IN_TEXT = /[a-z][a-z\d+.-]*:\/\/[^\s"'<>]+/gi;
+
+/** Links that load nothing, so they may sit before the CSP meta (Astro writes them first). */
+const LINK_RELS_BEFORE_CSP = new Set(['canonical', 'alternate']);
+
+export function checkHtml(file: string, html: string, allowed: readonly string[]): Violation[] {
+  // Parse as a browser with JavaScript off would, so <noscript> content is markup and gets checked.
+  const $ = load(html, { scriptingEnabled: false });
+  const violations: Violation[] = [];
+  const report: Report = (rule, detail) => violations.push({ file, rule, detail });
+
+  checkLangDir($, report);
+  checkTitleAndDescription($, report);
+  // The 404 page has no address of its own, so it has neither canonical nor alternates.
+  if (!/(^|[\\/])404\.html$/.test(file)) checkCanonicalAndHreflang($, report);
+  const csp = checkCspMeta($, report);
+  checkCspOrder($, report);
+  checkInlineCode($, csp ?? new Map(), report);
+  checkAttributes($, report);
+  checkUrls($, allowed, report);
+  return violations;
+}
+
+function checkLangDir($: CheerioAPI, report: Report): void {
+  const lang = pageLang($);
+  const dir = $('html').attr('dir')?.trim().toLowerCase() ?? '';
+  const expected = DIR_OF_LANG[lang];
+  if (!expected) report('html-lang-dir', `<html lang="${lang}"> is not one of ar, en, fr`);
+  else if (dir !== expected) report('html-lang-dir', `<html lang="${lang}"> needs dir="${expected}", has "${dir}"`);
+}
+
+function checkTitleAndDescription($: CheerioAPI, report: Report): void {
+  const titles = $('head title');
+  if (titles.length !== 1 || titles.text().trim() === '') {
+    report('title', `needs one non-empty <title> in <head>, found ${titles.length}`);
+  }
+  const descriptions = $('head meta[name="description"]');
+  if (descriptions.length !== 1 || (descriptions.attr('content') ?? '').trim() === '') {
+    report('description', `needs one non-empty meta description in <head>, found ${descriptions.length}`);
+  }
+}
+
+function checkCanonicalAndHreflang($: CheerioAPI, report: Report): void {
+  const canonicals = headLinks($, 'canonical');
+  const canonical = canonicals.length === 1 ? canonicals[0]?.attribs['href'] : undefined;
+  if (canonical === undefined || absoluteUrl(canonical)?.protocol !== 'https:') {
+    report('canonical', `needs one canonical link with an absolute https URL, found ${canonicals.length}`);
+  }
+
+  const alternates = new Map<string, string>();
+  for (const link of headLinks($, 'alternate')) {
+    const hreflang = link.attribs['hreflang']?.trim().toLowerCase();
+    if (!hreflang) continue;
+    if (alternates.has(hreflang)) report('hreflang', `hreflang="${hreflang}" appears twice`);
+    alternates.set(hreflang, link.attribs['href'] ?? '');
+  }
+  const lang = pageLang($);
+  for (const required of [lang, 'x-default']) {
+    if (required && !alternates.has(required)) report('hreflang', `missing hreflang="${required}"`);
+  }
+  // The page's own language must point back at itself, or search engines ignore the set.
+  const self = alternates.get(lang);
+  if (canonical !== undefined && self !== undefined && self !== canonical) {
+    report('hreflang', `hreflang="${lang}" points to ${self}, not the canonical ${canonical}`);
+  }
+}
+
+/** Validates the CSP meta and returns its policy, or null when there is none. */
+function checkCspMeta($: CheerioAPI, report: Report): Csp | null {
+  const metas = $('head meta').toArray().filter(isCspMeta);
+  const meta = metas[0];
+  if (!meta) {
+    report('csp-meta', 'no CSP meta in <head> (browsers ignore one anywhere else)');
+    return null;
+  }
+  if (metas.length > 1) report('csp-meta', `${metas.length} CSP metas; expected exactly one`);
+
+  const { policy, duplicates } = parseCsp(meta.attribs['content'] ?? '');
+  for (const name of duplicates) report('csp-meta', `${name} appears twice; browsers ignore the second`);
+  for (const name of REQUIRED_CSP.keys()) {
+    if (!policy.has(name)) report('csp-meta', `missing directive ${name}`);
+  }
+
+  const inlineScriptHashes = new Set(
+    $('script:not([src])')
+      .toArray()
+      .map((script) => hashOf($(script).text())),
+  );
+  for (const [name, sources] of policy) {
+    const required = REQUIRED_CSP.get(name);
+    if (!required) {
+      report('csp-meta', `unexpected directive: ${[name, ...sources].join(' ')}`);
+      continue;
+    }
+    for (const missing of required.filter((s) => !sources.includes(s))) {
+      report('csp-meta', `${name} lacks ${missing}`);
+    }
+    for (const source of sources.filter((s) => !required.includes(s))) {
+      if (UNSAFE_SOURCES.has(source)) report('csp-meta', `${name} allows ${source}, which defeats the policy`);
+      else if (!HASH_SOURCE.test(source)) report('csp-meta', `${name} has unexpected source ${source}`);
+      else if (!HASHABLE.has(name)) report('csp-meta', `${name} may not carry hashes: ${source}`);
+      else if (
+        name === 'script-src' &&
+        !ASTRO_CLIENT_DIRECTIVE_HASHES.has(source) &&
+        !inlineScriptHashes.has(source)
+      ) {
+        report('csp-meta', `script-src allows ${source}, which matches no inline script on the page`);
+      }
+    }
+  }
+  return policy;
+}
+
+/** A meta CSP only governs what the parser meets after it. */
+function checkCspOrder($: CheerioAPI, report: Report): void {
+  const head = $('head *').toArray();
+  const cspIndex = head.findIndex(isCspMeta);
+  for (const el of head.slice(0, Math.max(cspIndex, 0))) {
+    if (mustFollowCsp(el)) {
+      report('csp-order', `<${el.tagName}> comes before the CSP meta, so the policy does not cover it`);
+    }
+  }
+}
+
+function mustFollowCsp(el: Tag): boolean {
+  switch (el.tagName) {
+    case 'script':
+    case 'style':
+    case 'base':
+      return true;
+    case 'meta':
+      return el.attribs['http-equiv']?.trim().toLowerCase() === 'refresh';
+    case 'link': {
+      const rels = relTokens(el);
+      return rels.length === 0 || rels.some((rel) => !LINK_RELS_BEFORE_CSP.has(rel));
+    }
+    default:
+      return false;
+  }
+}
+
+function checkInlineCode($: CheerioAPI, policy: Csp, report: Report): void {
+  const scriptHashes = policy.get('script-src') ?? [];
+  for (const script of $('script:not([src])').toArray()) {
+    // JSON-LD is data the browser never executes, so script-src does not apply to it.
+    if (script.attribs['type']?.trim().toLowerCase() === 'application/ld+json') continue;
+    const text = $(script).text();
+    if (!scriptHashes.includes(hashOf(text))) {
+      report('inline-script', `inline <script> not hashed in script-src: ${excerpt(text)}`);
+    }
+  }
+  const styleHashes = policy.get('style-src') ?? [];
+  for (const style of $('style').toArray()) {
+    const text = $(style).text();
+    if (!styleHashes.includes(hashOf(text))) {
+      report('inline-style', `inline <style> not hashed in style-src: ${excerpt(text)}`);
+    }
+  }
+}
+
+function checkAttributes($: CheerioAPI, report: Report): void {
+  for (const el of allElements($)) {
+    for (const [name, value] of Object.entries(el.attribs)) {
+      if (name === 'style') report('style-attr', `<${el.tagName} style="${value}">`);
+      else if (name.startsWith('on')) report('event-attr', `<${el.tagName} ${name}="${value}">`);
+    }
+  }
+}
+
+function checkUrls($: CheerioAPI, allowed: readonly string[], report: Report): void {
+  for (const el of allElements($)) {
+    for (const candidate of urlCandidates(el)) {
+      const url = absoluteUrl(candidate);
+      if (!url) continue; // relative: stays on the site
+      if (url.protocol === 'http:') report('insecure-url', `<${el.tagName}> uses ${candidate}`);
+      else if (!isAllowedUrl(url.href, allowed)) {
+        report('external-host', `<${el.tagName}> points off the allowlist: ${candidate}`);
+      }
+    }
+    if ((el.tagName === 'a' || el.tagName === 'area') && isExternalLink(el)) {
+      const problems = [
+        ...(relTokens(el).includes('noreferrer') ? [] : ['rel lacks noreferrer']),
+        ...(el.attribs['target'] === undefined ? [] : [`has target="${el.attribs['target']}"`]),
+      ];
+      if (problems.length > 0) {
+        report('external-rel', `<${el.tagName} href="${el.attribs['href']}"> ${problems.join(', ')}`);
+      }
+    }
+  }
+}
+
+function urlCandidates(el: Tag): string[] {
+  const candidates: string[] = [];
+  for (const [name, value] of Object.entries(el.attribs)) {
+    if (SINGLE_URL_ATTRS.includes(name)) candidates.push(value);
+    else if (SRCSET_ATTRS.includes(name)) {
+      candidates.push(...value.split(',').map((entry) => entry.trim().split(/\s+/)[0] ?? ''));
+    } else if (name === 'content') candidates.push(...(value.match(URL_IN_TEXT) ?? []));
+  }
+  return candidates.filter((c) => c.trim() !== '');
+}
+
+function isExternalLink(el: Tag): boolean {
+  const protocol = absoluteUrl(el.attribs['href'] ?? '')?.protocol;
+  return protocol === 'https:' || protocol === 'http:';
+}
+
+/**
+ * Parses a URL as a browser on an https page would, or returns null for a relative one.
+ * `//host` and `\\host` are protocol-relative: they leave the site just like `https://host`.
+ */
+function absoluteUrl(raw: string): URL | null {
+  const value = raw.replace(/[\t\n\r]/g, '').trim();
+  try {
+    return new URL(/^[\\/]{2}/.test(value) ? `https:${value}` : value);
+  } catch {
+    return null;
+  }
+}
+
+/** Every element in the document, <html> included. */
+function allElements($: CheerioAPI): Tag[] {
+  return $.root().find('*').toArray();
+}
+
+function pageLang($: CheerioAPI): string {
+  return $('html').attr('lang')?.trim().toLowerCase() ?? '';
+}
+
+function isCspMeta(el: Tag): boolean {
+  return el.tagName === 'meta' && el.attribs['http-equiv']?.trim().toLowerCase() === 'content-security-policy';
+}
+
+function headLinks($: CheerioAPI, rel: string): Tag[] {
+  return $('head link')
+    .toArray()
+    .filter((link) => relTokens(link).includes(rel));
+}
+
+function relTokens(el: Tag): string[] {
+  return (el.attribs['rel'] ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+}
+
+/** The CSP source for a piece of inline code: sha256 of its exact UTF-8 text, as browsers hash it. */
+function hashOf(text: string): string {
+  return `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
+}
+
+function excerpt(text: string): string {
+  const flat = text.trim().replace(/\s+/g, ' ');
+  return flat.length > 60 ? `${flat.slice(0, 60)}…` : flat;
+}
+
+/** Splits a policy into directives; keywords are case-insensitive, hashes are not. */
+function parseCsp(policy: string): { policy: Csp; duplicates: string[] } {
+  const parsed: Csp = new Map();
+  const duplicates: string[] = [];
+  for (const directive of policy.split(';')) {
+    const [rawName, ...sources] = directive.trim().split(/\s+/);
+    if (!rawName) continue;
+    const name = rawName.toLowerCase();
+    if (parsed.has(name)) duplicates.push(name);
+    else parsed.set(name, sources.map((s) => (HASH_SOURCE.test(s) ? s : s.toLowerCase())));
+  }
+  return { policy: parsed, duplicates };
+}
