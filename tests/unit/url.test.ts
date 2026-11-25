@@ -19,6 +19,11 @@ describe('isAllowedUrl', () => {
     ['mailto:conferences@iul.edu.lb.evil.example', false],
     ['javascript:alert(1)', false],
     ['not a url', false],
+    ['https://user@forms.cloud.microsoft/r/x', false],
+    ['https://forms.cloud.microsoft:8443/r/x', false],
+    ['https://forms.cloud.microsoft:443/r/x', true],
+    ['mailto:conferences@iul.edu.lb,other@evil.example', false],
+    ['mailto:conferences%40iul.edu.lb', false],
   ])('isAllowedUrl(%s) is %s', (u, ok) => expect(isAllowedUrl(u, A)).toBe(ok));
 });
 
