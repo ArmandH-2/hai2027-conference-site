@@ -1,6 +1,6 @@
 # Product requirements: HAI 2027 conference website
 
-Status: approved direction, 25 Nov 2026. Owner: the web team. Content authority: the conference technical committee and its chair, under the conference's academic oversight.
+Status: approved direction and visuals, 25 Nov 2026. Owner: the web team. Content authority: the conference technical committee and its chair, under the conference's academic oversight.
 
 ## 1. Context
 
@@ -49,6 +49,8 @@ The kickoff meeting (19 Nov 2026) also said the university wants to reuse this p
 | D5 | Who edits after launch | The web team, in the repo. Organizers send changes through the technical committee chair. | No CMS logins to secure; every change reviewed in a pull request. |
 | D6 | Pages at launch | Core call-for-papers set + Program, Keynotes and Partners as **visible "to be announced" pages**. | Chosen by B2 over auto-hidden pages. Trade-off: three placeholder pages make the site look less complete; mitigated by a designed state that says when each will be filled. |
 | D7 | Assets | Check iul.edu.lb first, then request from IUL (open item O3). | iul.edu.lb has no usable campus photos and only a raster logo. |
+| D8 | Visual direction | "Scholarly editorial" style tile and AR/EN homepage approved ("i like it"). | See [design-system.md](../design/design-system.md) and its mocks. |
+| D9 | Relationship to IUL branding | Endorsed sub-brand: the conference keeps its own logo kit; IUL shows through the seal first in the header, the official strip, the footer and the `iul.edu.lb` domain. The palette is in the seal's blue family, not identical. | The organizer-approved logo gives the conference its own recognisable identity; the university's endorsement carries the trust. Details in design-system.md §1. |
 
 ## 6. Success criteria
 
@@ -136,3 +138,4 @@ The editor changes data, never markup: dates live in one file, links in one file
 | O7 | Attendee registration form (Microsoft Forms) and its privacy notice | Organizers | Before registration opens |
 | O8 | Full-paper guidelines and the program (11 Mar 2027) | Organizers | Per key dates |
 | O9 | Keynote speakers and partner institutions/journals | Organizers | When confirmed |
+| O10 | Does IUL have brand guidelines for its seal (clear space, minimum size, approved colour versions such as white-on-navy)? If yes, the header and footer must follow them ([design-system.md §1](../design/design-system.md)) | B2 to ask, with O3 | Before launch |

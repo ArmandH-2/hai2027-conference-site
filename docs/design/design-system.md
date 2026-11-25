@@ -2,11 +2,24 @@
 
 Direction: **scholarly editorial**. A printed call for papers made digital: warm paper ground, navy ink, typographic hierarchy doing the work, one dark submission panel as the only loud object on a page.
 
-Visual reference (approved artifact, both languages, both themes): [HAI 2027 Visual Direction](https://claude.ai/artifact/XiC4fvMpTbHu1ePf42CTmS). Screenshots in [`mocks/`](mocks/).
+Visual reference (approved by B2 on 25 Nov 2026; both languages, both themes): [HAI 2027 Visual Direction](https://claude.ai/artifact/XiC4fvMpTbHu1ePf42CTmS). Screenshots in [`mocks/`](mocks/): `style-tile.jpg`, `home-ar-desktop.jpg`, `home-en-desktop.jpg`, `home-ar-mobile.jpg`. The mock is a reference for look and structure; production code follows these docs, not the mock's HTML.
 
 Precedence when this document is silent: the logo kit (`hai2027-v2-logo-kit`), then the [Starwind UI](https://starwind.dev) defaults, then the reference artifact.
 
 ## 1. Brand foundations
+
+### Relationship to IUL's brand: endorsed sub-brand
+
+Decision (approved by B2, 25 Nov 2026): the conference is an **endorsed sub-brand** of the Islamic University of Lebanon. It keeps its own identity, and the university's ownership is visible on every page.
+
+- **Own identity:** the "Quill & Circuit" logo kit was approved by the organizers. Its navy, teal and gold and its Kufi/Inter lettering drive the site. A conference with its own mark is easier to recognise in calls, share cards and printed material than one dressed only in the university's look.
+- **University endorsement, in four places:**
+  1. The IUL seal comes **first** in the header, before the conference mark.
+  2. The official strip on every page names the `iul.edu.lb` domain.
+  3. The footer carries the university's name and copyright.
+  4. The site is served from `iul.edu.lb/conferences/hai2027/`.
+- **Colour kinship, not identity:** the conference navy (`#0F2A47`) is in the same blue family as the IUL seal's blue but is not the same colour. The two sit side by side without clashing, and the conference does not pretend to be the university's main site.
+- **Seal usage:** the seal is used as supplied, never recoloured, cropped or redrawn. If IUL has brand guidelines for the seal (clear space, minimum size, approved colour versions), the header and footer must follow them (PRD O10).
 
 - **Logo:** "Quill & Circuit": a quill-leaf (humanity, writing) and circuit traces (AI) rising from an open book, with a gold sun-dot (the human core). Kit: `Artifcats/brand/hai2027-v2-logo-kit/`.
 - **On the site the header uses the 2.3 KB mark SVG plus live text**, not the full lockups: those are 145–170 KB each because their letters are outlined paths, which would break the performance budget, can't be translated, and aren't read by screen readers. Full lockups are for share cards, print and social media.
