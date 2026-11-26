@@ -4,3 +4,8 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - lefthook
+overrides:
+  # linkinator 8.1.0 (the latest) still pins glob 13, affected by GHSA-3g3m-2fjr-6pw4 and, through
+  # minimatch 10, GHSA-g3hv-75wg-m249. glob 14 keeps the plain `glob(path)` call linkinator makes.
+  # Remove this once a linkinator release depends on glob >= 14.0.2.
+  linkinator>glob: 14.0.6
