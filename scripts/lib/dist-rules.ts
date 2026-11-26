@@ -167,7 +167,12 @@ function checkCspMeta($: CheerioAPI, report: Report): Csp | null {
         !ASTRO_CLIENT_DIRECTIVE_HASHES.has(source) &&
         !inlineScriptHashes.has(source)
       ) {
-        report('csp-meta', `script-src allows ${source}, which matches no inline script on the page`);
+        report(
+          'csp-meta',
+          `script-src allows ${source}, which matches no inline script on the page. After an Astro upgrade, ` +
+            're-verify ASTRO_CLIENT_DIRECTIVE_HASHES in scripts/lib/dist-rules.ts against ' +
+            "getDefaultClientDirectives() in Astro's @astrojs/runtime package, where they were derived",
+        );
       }
     }
   }

@@ -118,6 +118,11 @@ describe('csp-meta', () => {
   ])('fails on %s', (_, policy) => {
     expect(rulesOf(withCsp(policy))).toEqual(['csp-meta']);
   });
+
+  it('points an unknown script hash at the pinned Astro hashes', () => {
+    const policy = cspOf(good).replace("script-src 'self'", "script-src 'self' 'sha256-bhHHL3z2vDgxUt0W3dWQOrprscmda2Y5pLsLg4GF+pI='");
+    expect(check(withCsp(policy))[0]?.detail).toContain('ASTRO_CLIENT_DIRECTIVE_HASHES');
+  });
 });
 
 describe('csp-order', () => {
