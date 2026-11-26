@@ -16,7 +16,7 @@ Design consequence: phone layout is primary; the submit action is one tap from a
 - **Lebanon, fixed broadband:** median about **13 Mbps**, among the slowest in the region; power cuts push people onto mobile data.
 - **Data cost:** Alfa and Touch prepaid bundles (2025) cost $3.50 for 1 GB, $9 for 7 GB, $14.50 for 22 GB: **$1.29–3.50 per GB** for the bundles most people buy. A 3 MB "modern" landing page costs a visitor about one cent per view on a small bundle; ours aims for 0.25 MB.
 
-Design consequence: the [performance budget](../ux/performance-budget.md): ≤ 250 KB home, no third-party requests, no preloader, no video, fonts subset per script.
+Design consequence: the [performance budget](../ux/performance-budget.md): ≤ 250 KB home at research time (the current figure is 300 KB, see the performance budget), no third-party requests, no preloader, no video, fonts subset per script.
 
 ## Readers
 

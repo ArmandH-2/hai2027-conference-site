@@ -56,10 +56,8 @@ Strings live in the locale file as one entry per category; components never conc
 
 | Property | Arabic | Latin |
 |---|---|---|
-| Body size | 19 px | 18 px |
-| Body line height | 1.9 | 1.6 |
-| Heading line height | 1.45–1.5 | 1.08–1.2 |
-| Letter spacing | never (it breaks joining) | −0.02 em on large headings only; never widened |
+| Sizes, line heights, heading tracking | [design-system.md §3](../design/design-system.md) owns the numbers | same |
+| Letter spacing | never (it breaks joining) | slight negative tracking on H1 and H2 only (values in design-system §3); never widened |
 | Uppercase | n/a | never as styling (rulebook V20) |
 | Italic | never (Arabic has no italic; browsers fake a slant) | quotes only |
 | Kashida / justification | `text-align: start`, no justify (justification stretches words unevenly on narrow screens) | same |

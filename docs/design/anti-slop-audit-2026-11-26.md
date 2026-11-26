@@ -28,6 +28,8 @@ Copy hits (rule section 4): "Six conference themes" (spelled-out number in a hea
 
 ## Things that pass and stay
 
+> Update: the official strip, the domain line and the header submit button were removed later the same day (V21 and owner decisions; see design-system §1 and §6).
+
 - The palette itself (navy, one teal action colour, warm paper ground): it comes from the logo, not a model default. No gradients, glow or glass anywhere.
 - One dark submission block as the main object: one clear focal point is what professionals do. It loses the pill, the big number and the shadow.
 - The official strip naming the `iul.edu.lb` domain: it does a real job (anti-phishing).

@@ -33,3 +33,7 @@ Astro with `output: 'static'`, `base: '/conferences/hai2027/'`, `trailingSlash: 
 - The team needs Node.js and pnpm to build; editing content is still plain text files.
 - Upgrades: Astro majors arrive about yearly; pin the version, upgrade deliberately after the conference.
 - Build output must be uploaded somewhere; see ADR 0006.
+
+## Amendment, 2026-11-26
+
+Option 3 and the last reason above cite a component library (Starwind UI). [ADR 0003's amendment](0003-components-and-icons.md) dropped it under the anti-slop rules, so that reason no longer applies. Astro's other reasons stand: one source per fact, schema-checked content, plain static output under any subpath, and zero JavaScript by default.

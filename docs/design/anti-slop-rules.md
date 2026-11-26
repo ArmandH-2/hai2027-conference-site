@@ -46,7 +46,7 @@ For every element (section, label, icon, colour, border, animation, sentence), w
 - **Shadows:** none on in-page content. One shadow only for things that float above the page (open menu, dialog).
 - **Spacing:** only the 4 px-based scale in the design system; no one-off values.
 - **Type sizes:** at most 7 sizes per script, all from the scale.
-- **Families:** at most 2 per script (one display, one reading). Any family needs a written reason beyond "it's common". Inter is used only if the reason survives review (see open question in the audit).
+- **Families:** at most 2 per script (one display, one reading). Any family needs a written reason beyond "it's common". Current choice: IBM Plex Sans Arabic + Plex Sans for display, Noto Naskh Arabic + Plex Serif for reading (design-system §3).
 - **Colour:** navy for text and structure, one action colour for everything clickable, gold only inside the logo/seal context. No second accent colour.
 - Any value used exactly once in the CSS is treated as a mistake until justified.
 
@@ -80,10 +80,10 @@ Every piece of English copy goes through the `humanizer` skill before merge. On 
 
 - [Paralect: 21 patterns of AI slop in design](https://www.paralect.com/blog/signs-of-ai-slop-in-design)
 - [Developers Digest: 16 patterns; audit of 1,590 Show HN pages](https://www.developersdigest.tech/blog/ai-design-slop-and-how-to-spot-it)
-- [Tatsu Ikeda: How I know your website was vibe coded](https://tatsuikeda.substack.com/p/how-i-know-your-website-was-vibe)
+- [Substack: How I know your website was vibe coded](https://tatsuikeda.substack.com/p/how-i-know-your-website-was-vibe)
 - [Illos: AI slop website checklist (consistency)](https://illos.dev/guides/ai-slop-website-checklist)
-- [Laith0003/ux-skill: anti-AI-slop ban list](https://github.com/Laith0003/ux-skill/wiki/Anti-AI-slop-ban-list)
-- [miqdadbadjuber/anti-slop: 40 rules](https://github.com/miqdadbadjuber/anti-slop)
+- [`Laith0003/ux-skill` wiki: anti-AI-slop ban list](https://github.com/Laith0003/ux-skill/wiki/Anti-AI-slop-ban-list)
+- [`miqdadbadjuber/anti-slop` repository: 40 rules](https://github.com/miqdadbadjuber/anti-slop)
 - [925 Studios: AI slop web design guide](https://www.925studios.co/blog/ai-slop-web-design-guide)
 - [Studio Maydit: vibe coded vs designed](https://studiomaydit.com/blog/vibe-coded-website-vs-designed)
 - [Noqode: 10 signs your design was made by AI](https://www.noqode.fr/en/blog/design-ia-generique)

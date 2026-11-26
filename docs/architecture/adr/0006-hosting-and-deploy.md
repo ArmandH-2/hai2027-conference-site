@@ -23,5 +23,5 @@ The technical committee chair wants the site under the university domain, with t
 ## Consequences
 
 - Dependence on IUL IT for access and HTTP headers (CSP `frame-ancestors`, HSTS, cache headers); tracked as PRD O1.
-- After the conference, the site stays at the same URL with a "past edition" banner (pattern from AIES) and the submission panel removed.
+- After the conference, the site stays at the same URL with a "past edition" banner (pattern from AIES) and the submission block removed.
 - A future IUL conference deploys to `/conferences/{slug}/` from a copy of this repo.

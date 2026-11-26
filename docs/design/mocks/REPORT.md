@@ -15,7 +15,7 @@ Approved by the owner on 26 Nov 2026, after a rebuild from the revised spec and 
 
 ## How the page is built
 
-- Official strip and header in one banner: the IUL seal first, then the mark and the live title; the navigation on its own row from 1140 px, a Menu control below it. The nav's Submit item is the header's only submit entry.
+- Header: the IUL seal first, then the mark and the live title (from 768 px), then the language links at the end side; the navigation on its own row from 1140 px, a Menu control below it. The nav's Submit item is the header's only submit entry; like the sticky bar, it goes to the Submit page, while the block's button goes to the form.
 - Hero: the H1 with the official subtitle, one organizers and patronage sentence, and a definition list (Date, Venue, Fees, Paper languages). From 960 px the navy submission block sits beside it; below 960 px it comes right after the H1.
 - Then the central question (large Naskh or Plex Serif), the 6 themes as a one-column list of `<details>`, the key dates as a real table with the next milestone in bold plus the word "next", 2 attending paragraphs, and the footer.
 - Sections are separated by space on one paper ground. The navy block is the only filled object and its button the only filled button in the content.
@@ -31,7 +31,7 @@ Approved by the owner on 26 Nov 2026, after a rebuild from the revised spec and 
 5. **Impeccable:** audit 18/20; critique 28/36 before the phone-order change, which fixed its top issue (the block sat far down on phones). Detector: only the spec-pinned paper colour remains.
 6. **Humanizer** on every English string not taken from the organizers' draft; official text unchanged.
 7. **Zoom-out test (25 %):** the navy block and title read first, then the question, the theme list and the table as distinct shapes.
-8. **Logo-swap test:** the page depends on its own content (the central question, the 6 IUL themes, the Zoom rule for researchers abroad, the iul.edu.lb strip, the double month names), so it would not work for another conference.
+8. **Logo-swap test:** the page depends on its own content (the central question, the 6 IUL themes, the Zoom rule for researchers abroad, the double month names), so it would not work for another conference.
 9. **Side by side** with ACL, FAccT, the Doha Institute and the King Faisal Prize (`docs/research/screens/`): the same academic register, quieter, with one clear action.
 
 ## Spec questions settled while building
@@ -39,7 +39,7 @@ Approved by the owner on 26 Nov 2026, after a rebuild from the revised spec and 
 - The organizers sentence appeared in both the hero and the central-question section; the hero keeps it and the question section uses the invitation sentence from the official draft.
 - Arabic measure: `62ch` rendered about 95 characters per line in Naskh; `42ch` gives 62 to 65 (responsive.md updated).
 - Text on navy and text on the action colour got their own tokens (`--on-navy`, `--on-action`); focus inside navy surfaces uses `--action-on-navy`, since `--focus` is too dark there.
-- The header link and the sticky bar go to the Submit page, not the form, because neither has room for the mandatory domain line (threat model T2); the block's button goes to the form with its domain line.
+- The header link and the sticky bar go to the Submit page, not the form: navigation links to pages, and the Submit page carries the security note (threat model T2). The block's button goes to the form.
 
 ## Changed after approval (26 Nov 2026, rulebook V21)
 

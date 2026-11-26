@@ -6,9 +6,9 @@ Mobile-first CSS: base styles target a 360 px phone; breakpoints add layout. Mea
 
 | Name | Min width | What changes |
 |---|---|---|
-| `phone` | 0 | One column. Menu button. Sticky submit bar. ThemeList in one column; committee as a definition list. DatesTable stays a table (2 short columns fit at 320 px). Hero: title, the submission block, the organizers sentence, then the facts. On Home the sticky bar appears only after the block scrolls away. The header shows one language link (the other site language); Français is in the menu. |
-| `phablet` | 480 px | Header shows the short conference name beside the logo, and all language links. Hero facts (the `<dl>`) in two columns. |
-| `tablet` | 768 px | Side gutters 32 px. |
+| `phone` | 0 | One column. Menu button with the language links beside it. Sticky submit bar. ThemeList in one column; committee as a definition list. DatesTable stays a table (2 short columns fit at 320 px). Hero: title, the submission block, the organizers sentence, then the facts. On Home the sticky bar appears only after the block scrolls away. |
+| `phablet` | 480 px | Hero facts (the `<dl>`) in two columns. |
+| `tablet` | 768 px | Side gutters 32 px. The header shows the live title beside the mark. |
 | `laptop` | 960 px | Hero becomes two columns (title side 1.55fr, submission block 1fr). Sticky bar disappears; the compact submission block appears in a side column on Call for papers, Submit and Dates. |
 | `desktop` | 1140 px | Full horizontal navigation; its Submit item is the header's only submit entry. |
 

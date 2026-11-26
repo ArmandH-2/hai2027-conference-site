@@ -4,7 +4,7 @@ Content source of truth: the v4 draft (24 Nov 2026). "v4 §X" points to the matc
 
 Binding: [anti-slop-rules.md](../design/anti-slop-rules.md). Every section below carries a **Why:** line, the visitor's need it serves (rulebook §1, gate question 1). A section without a convincing why is cut. Components are defined in [design-system.md §6](../design/design-system.md).
 
-Shared on every page (not repeated below): header with the seal, mark, navigation and language links, footer, sticky submit bar below 960 px (on Home it appears only after the submission block has scrolled away). See [sitemap-and-navigation.md](sitemap-and-navigation.md).
+Shared on every page (not repeated below): header with the seal, mark, navigation and language links, footer, sticky submit bar below 960 px (on Home it appears only after the submission block has scrolled away). The sticky bar and the nav's Submit item go to the Submit page; the submission block's button goes straight to the form. See [sitemap-and-navigation.md](sitemap-and-navigation.md).
 
 **One primary button per view.** On every page the only filled button in the main content is the submission link (or, on Attend, the registration link). Everything else is a secondary button or a text link.
 
