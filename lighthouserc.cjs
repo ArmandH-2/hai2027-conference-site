@@ -44,6 +44,8 @@ module.exports = {
             // Page-weight budgets (docs/ux/performance-budget.md) that hold on every page.
             'resource-summary:script:size': atMost(10),
             'resource-summary:stylesheet:size': atMost(25),
+            'resource-summary:document:size': atMost(30),
+            'resource-summary:image:size': atMost(250),
             'resource-summary:total:count': ['error', { maxNumericValue: 15 }],
             'resource-summary:third-party:count': ['error', { maxNumericValue: 0 }],
           },
