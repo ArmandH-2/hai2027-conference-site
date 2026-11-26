@@ -1,6 +1,6 @@
 # Audit: the approved homepage mock against the anti-slop rules
 
-> Note (26 Nov 2026): the mock files in `docs/design/mocks/` are superseded until the revised mocks are approved.
+> Note (26 Nov 2026): the audited mock files were replaced the same day by the approved revised mocks; see [`mocks/REPORT.md`](mocks/REPORT.md). The old files remain in the repository history.
 
 Checked: `docs/design/mocks/home-en-desktop.jpg` and `style-tile.jpg` (approved 25 Nov 2026) against `anti-slop-rules.md`. The mock was produced before Impeccable was installed and before these rules existed.
 

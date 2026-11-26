@@ -6,13 +6,13 @@ Mobile-first CSS: base styles target a 360 px phone; breakpoints add layout. Mea
 
 | Name | Min width | What changes |
 |---|---|---|
-| `phone` | 0 | One column. Menu button. Sticky submit bar. ThemeList in one column; committee as a definition list. DatesTable stays a table (2 short columns fit at 320 px). Hero: title, facts, then the submission block. |
+| `phone` | 0 | One column. Menu button. Sticky submit bar. ThemeList in one column; committee as a definition list. DatesTable stays a table (2 short columns fit at 320 px). Hero: title, the submission block, the organizers sentence, then the facts. On Home the sticky bar appears only after the block scrolls away. The official strip is one short line below 480 px. |
 | `phablet` | 480 px | Header shows the short conference name beside the logo. Hero facts (the `<dl>`) in two columns. |
-| `tablet` | 768 px | Side gutters 32 px. ThemeList in two columns. |
+| `tablet` | 768 px | Side gutters 32 px. |
 | `laptop` | 960 px | Hero becomes two columns (title side 1.55fr, submission block 1fr). Sticky bar disappears; the compact submission block appears in a side column on Call for papers, Submit and Dates. |
-| `desktop` | 1140 px | Full horizontal navigation and header submit button. |
+| `desktop` | 1140 px | Full horizontal navigation; its Submit item is the header's only submit entry. |
 
-Content max width 1200 px. Reading text max about 65 characters (≈ 62ch in Arabic Naskh, which sets wider).
+Content max width 1200 px. Reading text max about 65 characters (set as `42ch` for Arabic Naskh: Naskh's `ch` unit is narrow, and 42ch renders about 62 to 65 Arabic characters per line, measured in the mocks).
 
 ## Rules
 

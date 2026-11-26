@@ -4,7 +4,7 @@ Direction: **scholarly editorial**. A printed call for papers made digital: warm
 
 **Binding rules.** [`anti-slop-rules.md`](anti-slop-rules.md) is binding for every design, copy and code change on this site. If this document and the rulebook disagree, the rulebook wins, and this document is corrected in the same PR.
 
-**The 25 Nov 2026 mocks are superseded** pending re-approval. They were checked against the rulebook on 26 Nov 2026 and failed with 15 hits ([audit](anti-slop-audit-2026-11-26.md)). The original reference, approved by B2 on 25 Nov 2026, is [HAI 2027 Visual Direction](https://claude.ai/artifact/XiC4fvMpTbHu1ePf42CTmS), with screenshots in [`mocks/`](mocks/): `style-tile.jpg`, `home-ar-desktop.jpg`, `home-en-desktop.jpg`, `home-ar-mobile.jpg`. Until revised mocks are approved, use them for palette and type only, never for components or layout. Production code follows these docs, not the mock's HTML.
+**Approved mocks (26 Nov 2026).** [`mocks/`](mocks/) holds the approved screenshots of the Arabic and English Home (360 and 1280 px, light and dark) and the style tile, with [`mocks/REPORT.md`](mocks/REPORT.md) listing every check they passed. The 25 Nov mocks failed the rulebook ([audit](anti-slop-audit-2026-11-26.md)) and were replaced. Production code follows these docs, not the mock HTML.
 
 Precedence when this document is silent: the rulebook, then the logo kit (`hai2027-v2-logo-kit`).
 
@@ -22,6 +22,7 @@ Decision (approved by B2, 25 Nov 2026): the conference is an **endorsed sub-bran
   4. The site is served from `iul.edu.lb/conferences/hai2027/`.
 - **Colour kinship, not identity:** the conference navy (`#0F2A47`) is in the same blue family as the IUL seal's blue but is not the same colour. The two sit side by side without clashing, and the conference does not pretend to be the university's main site.
 - **Seal usage:** the seal is used as supplied, never recoloured, cropped or redrawn. If IUL has brand guidelines for the seal (clear space, minimum size, approved colour versions), the header and footer must follow them (PRD O10).
+- **Seal on dark backgrounds (interim, 26 Nov 2026):** the supplied JPEG has a white square background, so the header clips it to its own disc in CSS (`clip-path: circle(46% at 50% 49.4%)`, measured on the 447 px source so no white ring shows at 1x or 2x). The image file itself is not changed. The official vector or transparent file replaces it when IUL supplies it (PRD O3, O10).
 
 - **Logo:** "Quill & Circuit": a quill-leaf (humanity, writing) and circuit traces (AI) rising from an open book, with a gold sun-dot (the human core). Kit: `Artifcats/brand/hai2027-v2-logo-kit/`.
 - **On the site the header uses the 2.3 KB mark SVG plus live text**, not the full lockups: those are 145–170 KB each because their letters are outlined paths, which would break the performance budget, can't be translated, and aren't read by screen readers. Full lockups are for share cards, print and social media.
@@ -120,7 +121,7 @@ Base: native HTML elements styled with our tokens through Tailwind, and no compo
 | SubmissionBlock | ours | open, closed, next milestone; full (Home) and compact (side column, sticky bar) | The page's one bold object. Navy, 8 px radius, no shadow. Contents in order: one status sentence (with at most a small "(N days left)" in body size), the primary button, the domain line, one text link. No pill, no display number. |
 | DefinitionList | ours (`<dl>`) | n/a | Hero facts: Date, Venue, Fees, Paper languages. Term in the display face, value in body colour at body size. No icons. |
 | DatesTable | native `<table>` | next milestone | A real `<table>`: columns Date and What happens, `<th scope="col">`, each date in `<time datetime>`. The next milestone's row is bold and carries the visible word "next" («التالي») so the state does not rest on weight alone. Computed at build, updated by the schedule script. |
-| ThemeList | ours (`<ul>` of native `<details>`) | closed, open | The 6 themes in 2 columns from 768 px, 1 below. Summary: the official ordinal and title (v4 wording, «المحور الأول: …» / "Theme 1: …"). Body: the full sub-topic list. Forced open in print. |
+| ThemeList | ours (`<ul>` of native `<details>`) | closed, open | The 6 themes in one column at every width. Summary: the official ordinal and title (v4 wording, «المحور الأول: …» / "Theme 1: …"). Body: the full sub-topic list. Forced open in print. |
 | Notice | plain text | paragraph, bordered | A plain paragraph with the key clause in bold, or, when it must stand apart, a full 1 px `--line` border box with 8 px radius. No side stripe, no tint. Used for the publication caveat and the remote rule. |
 | To be announced | plain text | n/a | A plain paragraph saying what will appear and when (a date if the organizers gave one, else "once confirmed"), then the contact email as a `mailto:` link. No card, no pill, no dashed border. |
 | Accordion | native `<details>` | closed, open | ThemeList; themes on phones on Call for papers; forced open in print |
