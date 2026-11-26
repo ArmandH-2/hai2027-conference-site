@@ -126,30 +126,29 @@ jobs:
           install: 'false'
       - run: pnpm audit --audit-level moderate
 
+  # The detector runs with the read-only token; only design-upload can write to code scanning, and all it runs is
+  # the pinned upload action, so a tampered SARIF artifact could at worst add fake alerts.
   design:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
-      security-events: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-        with:
-          install: 'false'
       # Exit status: 0 clean, 1 a target could not be scanned, 2 findings. It is kept so the SARIF is uploaded first.
       - name: Scan the source for design anti-patterns
         id: detect
         run: |
           status=0
-          pnpm dlx impeccable@4.11.0 detect --sarif src/ > impeccable.sarif || status=$?
+          pnpm exec impeccable detect --sarif src/ > impeccable.sarif || status=$?
           echo "status=$status" >> "$GITHUB_OUTPUT"
-      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          sarif_file: impeccable.sarif
-          category: impeccable
+          name: impeccable-sarif
+          path: impeccable.sarif
+          if-no-files-found: error
+          retention-days: 7
       # Every primary finding fails the job, not only error-level ones: all of the detector's design rules report
       # at warning level. Advisories never change the exit status; waivers live in .impeccable/config.json.
       - name: Fail on design findings
@@ -159,3 +158,25 @@ jobs:
         run: |
           echo "::error::impeccable detect exited with $STATUS (2: findings, listed under Security > Code scanning; 1: a target could not be scanned)"
           exit 1
+
+  # Runs when design fails on findings too, so they reach code scanning. Fork pull requests get a read-only token,
+  # so they skip it; design still gates them.
+  design-upload:
+    needs: design
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: impeccable-sarif
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          sarif_file: impeccable.sarif
+          category: impeccable
