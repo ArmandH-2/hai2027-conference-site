@@ -43,14 +43,16 @@ Approved by the owner on 26 Nov 2026, after a rebuild from the revised spec and 
 
 ## Changed after approval (26 Nov 2026, rulebook V21)
 
-The owner then banned narrating the interface. The screenshots still show 4 things the spec no longer has; the build follows the spec:
+The owner then banned narrating the interface. The mocks were updated and re-checked the same day, and these screenshots show the result:
 
-- the official strip above the header (the language links move into the header);
-- the domain line under the submit button, and "(Microsoft Forms)" in its label (now just "Submit an abstract");
-- the footer sentence before the email address (the Contact heading and the `mailto:` link stay);
-- "This site collects no personal data and sets no cookies" in the footer (the copyright line stays).
+- no official strip above the header; the language links sit in the header at the end side, beside Menu;
+- no domain line under the submit button, and the label is just "Submit an abstract" / «تقديم ملخص»;
+- the footer contact is the Contact heading plus the `mailto:` link, with no sentence before it;
+- the footer legal line is only "© 2027 Islamic University of Lebanon".
 
-The reason given above for sending the header link and the sticky bar to the Submit page (no room for the domain line) no longer applies. They still go to the Submit page until the owner decides otherwise.
+Re-checked after the change: rulebook pass including V21, 0 hits on all 3 pages; axe 0 violations (light and dark, 360 and 1280 px); no horizontal scroll at the 15 widths; the seal clip unchanged.
+
+The nav's Submit item and the sticky bar go to the Submit page (navigation links to pages, and that page carries the security note); the submission block's button goes straight to the form.
 
 ## Open
 
