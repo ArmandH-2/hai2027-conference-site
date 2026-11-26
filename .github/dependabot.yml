@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # pnpm-workspace.yaml's minimumReleaseAge (3 days) also applies when Dependabot updates pnpm-lock.yaml.
+  # The cooldown keeps Dependabot from proposing a version pnpm would refuse to install.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  # Same three-day rule for actions; it also covers the composite action under .github/actions/.
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
