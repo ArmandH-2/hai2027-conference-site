@@ -1,0 +1,145 @@
+[
+  {
+    "path": "/conferences/hai2027/ar/",
+    "resourceSizes": [
+      {
+        "resourceType": "script",
+        "budget": 10
+      },
+      {
+        "resourceType": "stylesheet",
+        "budget": 25
+      },
+      {
+        "resourceType": "font",
+        "budget": 240
+      },
+      {
+        "resourceType": "total",
+        "budget": 300
+      }
+    ],
+    "resourceCounts": [
+      {
+        "resourceType": "total",
+        "budget": 15
+      },
+      {
+        "resourceType": "third-party",
+        "budget": 0
+      }
+    ]
+  },
+  {
+    "path": "/conferences/hai2027/en/",
+    "resourceSizes": [
+      {
+        "resourceType": "script",
+        "budget": 10
+      },
+      {
+        "resourceType": "stylesheet",
+        "budget": 25
+      },
+      {
+        "resourceType": "font",
+        "budget": 120
+      },
+      {
+        "resourceType": "total",
+        "budget": 300
+      }
+    ],
+    "resourceCounts": [
+      {
+        "resourceType": "total",
+        "budget": 15
+      },
+      {
+        "resourceType": "third-party",
+        "budget": 0
+      }
+    ]
+  },
+  {
+    "path": "/conferences/hai2027/en/call-for-papers/",
+    "resourceSizes": [
+      {
+        "resourceType": "script",
+        "budget": 10
+      },
+      {
+        "resourceType": "stylesheet",
+        "budget": 25
+      },
+      {
+        "resourceType": "font",
+        "budget": 240
+      }
+    ],
+    "resourceCounts": [
+      {
+        "resourceType": "total",
+        "budget": 15
+      },
+      {
+        "resourceType": "third-party",
+        "budget": 0
+      }
+    ]
+  },
+  {
+    "path": "/conferences/hai2027/ar/*",
+    "resourceSizes": [
+      {
+        "resourceType": "script",
+        "budget": 10
+      },
+      {
+        "resourceType": "stylesheet",
+        "budget": 25
+      },
+      {
+        "resourceType": "font",
+        "budget": 240
+      }
+    ],
+    "resourceCounts": [
+      {
+        "resourceType": "total",
+        "budget": 15
+      },
+      {
+        "resourceType": "third-party",
+        "budget": 0
+      }
+    ]
+  },
+  {
+    "path": "/conferences/hai2027/en/*",
+    "resourceSizes": [
+      {
+        "resourceType": "script",
+        "budget": 10
+      },
+      {
+        "resourceType": "stylesheet",
+        "budget": 25
+      },
+      {
+        "resourceType": "font",
+        "budget": 120
+      }
+    ],
+    "resourceCounts": [
+      {
+        "resourceType": "total",
+        "budget": 15
+      },
+      {
+        "resourceType": "third-party",
+        "budget": 0
+      }
+    ]
+  }
+]

@@ -18,7 +18,8 @@ export const PAGES = [
 export type PageId = (typeof PAGES)[number];
 
 // Astro gives the base with or without a trailing slash depending on config; always end with one.
-const BASE = import.meta.env.BASE_URL.replace(/\/*$/, '/');
+// Plain Node (the Playwright tests) has no import.meta.env: paths then start at "/" and the caller adds the base.
+const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/*$/, '/');
 
 /** Path below the base: every page lives under its locale (ar/ or en/); a home page has no further slug. */
 function slugOf(locale: SiteLocale, page: PageId): string {
