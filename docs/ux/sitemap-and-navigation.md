@@ -43,7 +43,7 @@ Seven items, two of them disclosure menus. Order is the order an author needs th
 | 6 | الحضور ▾ | Attend ▾ | Register to attend · Venue and travel · Remote participation (`/venue/#remote`) |
 | 7 | تواصل | Contact | `/contact/` |
 
-Plus, always visible: the **submit button** (header, desktop) or the **sticky submit bar** (below 960 px), and the **language links** in the official strip.
+Plus, always reachable: the **Submit** item in the navigation (the header's only submit entry, decided 26 Nov 2026), the **sticky submit bar** below 960 px (on Home only once the submission block has scrolled away), and the **language links** in the official strip.
 
 Why this shape:
 - CSNet's eight flat items work in English; Arabic labels run wider than their English twins, so eight flat items overflow before 1140 px. Grouping the three "who is involved" pages under *About* and the three "being there" pages under *Attend* keeps seven top-level targets.
@@ -58,7 +58,7 @@ Why this shape:
 
 ## Official strip (top of every page)
 
-A thin band above the header: the sentence "Official conference website on the Islamic University of Lebanon domain **iul.edu.lb**" and the language links. It tells visitors which domain to trust before they reach any submit button ([threat model T2](../architecture/threat-model.md)). Pattern taken from the UAE government design system. No shield or other icon: the sentence does the job, and an icon beside a fact is ornament (rulebook V9).
+A thin band above the header: the sentence "Official conference website on the Islamic University of Lebanon domain **iul.edu.lb**" and the language links. It tells visitors which domain to trust before they reach any submit button ([threat model T2](../architecture/threat-model.md)). Pattern taken from the UAE government design system. No shield or other icon: the sentence does the job, and an icon beside a fact is ornament (rulebook V9). Below 480 px it is one short line: "Official site on **iul.edu.lb**" / «الموقع الرسمي على iul.edu.lb», with the language links on the same line.
 
 ## Language switch
 
@@ -79,6 +79,6 @@ A thin band above the header: the sentence "Official conference website on the I
 
 Taken from CSNet's always-visible important-dates box, adapted:
 - **Home, desktop:** the navy submission block in the hero (status sentence with the deadline and, at most, a small days-left note; submit button; destination domain; link to the full call).
-- **Inner pages, desktop ≥ 960 px:** a compact version of the same block in a side column on *Call for papers*, *Submit* and *Dates*. Other pages keep the header submit button only.
-- **All pages, below 960 px:** a sticky bottom bar with the next deadline and the submit button. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*).
+- **Inner pages, desktop ≥ 960 px:** a compact version of the same block in a side column on *Call for papers*, *Submit* and *Dates*. Other pages rely on the Submit item in the navigation.
+- **All pages, below 960 px:** a sticky bottom bar with the next deadline and the submit button. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*). On Home the bar stays hidden while the submission block is on screen or still below it (a small script; without JavaScript the bar always shows).
 - The element always describes the **next** milestone: before 12 Jan it is the abstract deadline; after 25 Jan it becomes the full-paper deadline (accepted authors only); after 1 Mar it becomes "See the program".

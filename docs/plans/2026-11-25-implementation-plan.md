@@ -297,7 +297,7 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 
 **Files:** `src/components/layout/{SiteHeader,MainNav,MobileMenu}.astro`, `src/scripts/{disclosure,menu}.ts`, `public/brand/{iul-seal.*,hai2027-mark.svg}`, `tests/e2e/navigation.spec.ts`.
 
-- Header: IUL seal (raster as supplied, until O3 brings a vector; explicit `width`/`height`, `alt` "Islamic University of Lebanon" in the page language), then the 2.3 KB mark (copied from the logo kit, unmodified) plus the live short name from 480 px; desktop (≥ 1140 px) shows the seven nav items and the header submit button (secondary styling, since the hero submission block holds the page's primary button on Home).
+- Header: IUL seal (raster as supplied, until O3 brings a vector; explicit `width`/`height`, `alt` "Islamic University of Lebanon" in the page language), then the 2.3 KB mark (copied from the logo kit, unmodified) plus the live short name from 480 px; desktop (≥ 1140 px) shows the seven nav items; there is no separate header submit button (owner decision, 26 Nov 2026): the nav's Submit item is the header's only submit entry. The seal is clipped to its disc in CSS (design-system §1).
 - Disclosure menus (About, Attend): `<button aria-expanded aria-controls>`, toggle on click/Enter/Space, Esc closes and returns focus; no hover-open. `aria-current="page"` with a 2 px `--action` underline.
 - Below 1140 px: "Menu / القائمة" button opens a native `<dialog>` via `showModal()`; without JS the button is a link to `#site-map`.
 - [ ] e2e (Chromium and WebKit): Tab reaches the About button, Enter expands, Esc collapses with focus on the button; at 360 px the dialog opens, traps focus, Esc closes, focus returns to the menu button; current page has `aria-current`.
@@ -313,6 +313,8 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 ### Task 2.5: submission block, sticky bar and schedule script
 
 **Files:** `src/components/{SubmissionBlock,ExternalAction,LocalDate}.astro`, `src/components/layout/StickySubmitBar.astro`, `src/scripts/schedule.ts`, `tests/e2e/schedule.spec.ts`.
+
+**Home phone behaviour (26 Nov 2026):** below 960 px Home renders H1, then the SubmissionBlock, then the organizers sentence and facts; the sticky bar on Home is hidden while the block is on screen or below it (IntersectionObserver in an external script, inside the JS budget) and always shown without JavaScript. e2e: at 360 px the first screen shows the block and no bar; after scrolling past the block the bar is visible; with JavaScript off the bar is visible.
 
 **Interfaces:**
 - `ExternalAction` props `{ href: string; label: string; variant: 'primary' | 'on-navy' | 'secondary' }`: asserts `isAllowedUrl` at build, renders the button and the domain caption from `domainOf(href)`.

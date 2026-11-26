@@ -4,7 +4,7 @@ Content source of truth: the v4 draft (24 Nov 2026). "v4 §X" points to the matc
 
 Binding: [anti-slop-rules.md](../design/anti-slop-rules.md). Every section below carries a **Why:** line, the visitor's need it serves (rulebook §1, gate question 1). A section without a convincing why is cut. Components are defined in [design-system.md §6](../design/design-system.md).
 
-Shared on every page (not repeated below): official strip, header with navigation and language links, footer, sticky submit bar below 960 px. See [sitemap-and-navigation.md](sitemap-and-navigation.md).
+Shared on every page (not repeated below): official strip, header with navigation and language links, footer, sticky submit bar below 960 px (on Home it appears only after the submission block has scrolled away). See [sitemap-and-navigation.md](sitemap-and-navigation.md).
 
 **One primary button per view.** On every page the only filled button in the main content is the submission link (or, on Attend, the registration link). Everything else is a secondary button or a text link.
 
@@ -34,6 +34,8 @@ Job: get an author from "what is this?" to the submit link in one screen, and gi
 | 5 | Key dates | H2 «المواعيد الأساسية» / "Key dates". DatesTable with the 5 milestones (v4 §dates); the next milestone's row in bold with the word "next". Under it, the publication notice as a plain paragraph with the key clause in bold ("Acceptance of an abstract … is not final acceptance for publication", v4 §fees, plus the ISBN proceedings), and one sentence on abstract length (250–350 words, 3–5 keywords) linking to the call. | Authors plan around deadlines, and the dates are the steps, so the old "How to take part" row merges here. |
 | 6 | Attending | H2 «الحضور والمشاركة» / "Attending". 2 short paragraphs: in person at the Wardaniyeh campus (link "Venue and travel"); remote via Zoom only for researchers based outside Lebanon (link "Remote participation rules" to Venue `#remote`). Underlined text links, no arrows. No cards, and no to-be-announced items for registration or partners (V14). | Tells attendees and researchers abroad whether and how they can take part. |
 | 7 | Footer | Shared footer. | Contact and full site map on every page. |
+
+Phone order (below 960 px): H1 with the subtitle, then the submission block, then the organizers sentence, then the facts. The first phone screen therefore holds the deadline, the direct form button and its domain, and the sticky bar stays hidden until the block has scrolled away, so a phone never shows two submit objects at once. Decided 26 Nov 2026.
 
 Not on Home, deliberately: committee table (one link from About), CMT acknowledgement (Submit page), Al-Mutanabbi verse (Call for papers), the objectives list (Call for papers), registration and partners (their own pages, V14), any step row or timeline (the DatesTable is the steps).
 
