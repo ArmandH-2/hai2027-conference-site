@@ -3,6 +3,7 @@
 // on every page after `astro build`.
 import { createHash } from 'node:crypto';
 import { load, type CheerioAPI } from 'cheerio';
+import astroConfig from '../../astro.config.mjs';
 import { isAllowedUrl } from '../../src/lib/url.ts';
 
 export type Violation = { file: string; rule: string; detail: string };
@@ -36,6 +37,12 @@ const ASTRO_CLIENT_DIRECTIVE_HASHES = new Set([
   "'sha256-Y8t0ntteBwH+PqGKUyjWW3CAk+BNJKSoQc0xZ68FjhM='",
   "'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q='",
 ]);
+
+if (!astroConfig.site) throw new Error('dist-rules: astro.config.mjs must set site');
+/** Where the site is deployed: astro.config `site` + `base`, the one place both are set. */
+const SITE_BASE = new URL(astroConfig.base ?? '/', astroConfig.site);
+/** Any origin other than the site's; see resolve(). `.invalid` never resolves (RFC 2606). */
+const OTHER_ORIGIN = new URL('https://other.invalid/');
 
 /** The redirect page at the site root, relative to dist/. */
 const ROOT_PAGE = 'index.html';
@@ -97,7 +104,8 @@ function checkTitleAndDescription($: CheerioAPI, report: Report): void {
 function checkCanonicalAndHreflang($: CheerioAPI, report: Report, expectAlternates: boolean): void {
   const canonicals = headLinks($, 'canonical');
   const canonical = canonicals.length === 1 ? canonicals[0]?.attribs['href'] : undefined;
-  if (canonical === undefined || absoluteUrl(canonical)?.protocol !== 'https:') {
+  const target = canonical === undefined ? null : resolve(canonical);
+  if (!target || target.relative || target.url.protocol !== 'https:') {
     report('canonical', `needs one canonical link with an absolute https URL, found ${canonicals.length}`);
   }
   if (!expectAlternates) return;
@@ -230,11 +238,13 @@ function checkAttributes($: CheerioAPI, report: Report): void {
 function checkUrls($: CheerioAPI, allowed: readonly string[], report: Report): void {
   for (const el of allElements($)) {
     for (const candidate of urlCandidates(el)) {
-      const url = absoluteUrl(candidate);
-      if (!url) continue; // relative: stays on the site
-      if (url.protocol === 'http:') report('insecure-url', `<${el.tagName}> uses ${candidate}`);
-      else if (!isAllowedUrl(url.href, allowed)) {
-        report('external-host', `<${el.tagName}> points off the allowlist: ${candidate}`);
+      const resolved = resolve(candidate);
+      if (resolved?.relative) continue; // stays on the site
+      const url = resolved?.url;
+      // JSON.stringify shows control characters a browser would strip, which a plain print hides.
+      if (url?.protocol === 'http:') report('insecure-url', `<${el.tagName}> uses ${JSON.stringify(candidate)}`);
+      else if (!url || !isAllowedUrl(url.href, allowed)) {
+        report('external-host', `<${el.tagName}> points off the allowlist: ${JSON.stringify(candidate)}`);
       }
     }
     if ((el.tagName === 'a' || el.tagName === 'area') && isExternalLink(el)) {
@@ -275,19 +285,28 @@ function refreshTarget(content: string): string {
   return rest.slice(1, end === -1 ? undefined : end);
 }
 
+/** A link to another site on the web; one no browser could parse counts too (deny by default). */
 function isExternalLink(el: Tag): boolean {
-  const protocol = absoluteUrl(el.attribs['href'] ?? '')?.protocol;
-  return protocol === 'https:' || protocol === 'http:';
+  const resolved = resolve(el.attribs['href'] ?? '');
+  if (!resolved) return true;
+  const { url, relative } = resolved;
+  return !relative && (url.protocol === 'https:' || url.protocol === 'http:');
 }
 
 /**
- * Parses a URL as a browser on an https page would, or returns null for a relative one.
- * `//host` and `\\host` are protocol-relative: they leave the site just like `https://host`.
+ * Parses a URL as a browser on one of the site's pages does, or returns null when a browser could
+ * not parse it either. The WHATWG parser strips leading and trailing control characters and
+ * spaces, drops tabs and newlines, and reads `//host` and `\\host` as another host, so no prefix
+ * can make an external URL look relative.
+ *
+ * `relative` is true when the URL takes its origin from the page: resolved against a base on
+ * another origin, it lands on that origin instead. Such a URL stays on the site. A URL that names
+ * its own scheme or host is external even when it names iul.edu.lb, which is the university's site.
  */
-function absoluteUrl(raw: string): URL | null {
-  const value = raw.replace(/[\t\n\r]/g, '').trim();
+function resolve(raw: string): { url: URL; relative: boolean } | null {
   try {
-    return new URL(/^[\\/]{2}/.test(value) ? `https:${value}` : value);
+    const url = new URL(raw, SITE_BASE);
+    return { url, relative: new URL(raw, OTHER_ORIGIN).origin !== url.origin };
   } catch {
     return null;
   }
