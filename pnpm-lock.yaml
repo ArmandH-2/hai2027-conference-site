@@ -54,6 +54,9 @@ importers:
       cheerio:
         specifier: 1.2.0
         version: 1.2.0
+      impeccable:
+        specifier: 4.11.0
+        version: 4.11.0
       lefthook:
         specifier: 2.2.2
         version: 2.2.2
@@ -514,6 +517,36 @@ packages:
     engines: {node: '>=20.9.0'}
     cpu: [x64]
     os: [win32]
+
+  '@impeccable/cli-darwin-arm64@0.1.30':
+    resolution: {integrity: sha512-18YnS41FyG0ADii3vq4kkWpO1gG7upd1FvrexMnrtC0rFDl5u0G/8DJN2bwKxNE1lBSf7LCi6p9VrsA00rdqoA==}
+    cpu: [arm64]
+    os: [darwin]
+    hasBin: true
+
+  '@impeccable/cli-darwin-x64@0.1.30':
+    resolution: {integrity: sha512-tSmjSv3Kh9gb9IRDD2yzBdcAWEh8QPA+ImGqM0it+bQfct+CpveA/BOtnI7RKwm1azPHlzwo3vxHDIHjMc1tJg==}
+    cpu: [x64]
+    os: [darwin]
+    hasBin: true
+
+  '@impeccable/cli-linux-arm64@0.1.30':
+    resolution: {integrity: sha512-EvcFeqL0DSVNGFkV98zLWTD171AyVPxdXVdE0Tvh66efOcupa8KgroVjUF82MNyM5wmM3j/DkMRp8IfmgoALpQ==}
+    cpu: [arm64]
+    os: [linux]
+    hasBin: true
+
+  '@impeccable/cli-linux-x64@0.1.30':
+    resolution: {integrity: sha512-H9pOotQHyYh6q4gsmczWnbI7NpTUXOwEs4sKjIpbJwmhGtlsINKYEOnkvcYmZ+/PdTTLsENnN4gaa5LP+Fmuyg==}
+    cpu: [x64]
+    os: [linux]
+    hasBin: true
+
+  '@impeccable/cli-windows-x64@0.1.30':
+    resolution: {integrity: sha512-XG3IDRbbTj09DFvljdh5a38+eCFtMuHQNNQlyP+IbHOpuiOlwuFEtvIRtS+IVnNUZnOhhvENhUUN4eNThUo/Iw==}
+    cpu: [x64]
+    os: [win32]
+    hasBin: true
 
   '@inquirer/external-editor@1.0.3':
     resolution: {integrity: sha512-RWbSrDiYmO4LbejWY7ttpxczuwQyZLBUyygsA9Nsv95hpzUWwnNTVQmAq3xuh7vNwCp07UTmE5i11XAEExx4RA==}
@@ -1951,6 +1984,11 @@ packages:
 
   image-ssim@0.2.0:
     resolution: {integrity: sha512-W7+sO6/yhxy83L0G7xR8YAc5Z5QFtYEXXRV6EaE8tuYBZJnA3gVgp3q7X7muhLZVodeb9UfvjSbwt9VJwjIYAg==}
+
+  impeccable@4.11.0:
+    resolution: {integrity: sha512-RvRzlt3TZ/+uYe3i6klk2CZjAD3Qawiztdq6lBoMP2MEIcV2fY16AbwSsCgL6cUIRcXfD/S3P80cSvaLx2dVCw==}
+    engines: {node: '>=18.19.0'}
+    hasBin: true
 
   inflight@1.0.6:
     resolution: {integrity: sha512-k92I/b08q4wvFscXCLvqfsHCrjrF7yiXsQuIVvVE7N82W3+aqpzuUdBbfhWcy/FZR3/4IgflMgKLOsvPDrGCJA==}
@@ -3812,6 +3850,21 @@ snapshots:
   '@img/sharp-win32-x64@0.35.5':
     optional: true
 
+  '@impeccable/cli-darwin-arm64@0.1.30':
+    optional: true
+
+  '@impeccable/cli-darwin-x64@0.1.30':
+    optional: true
+
+  '@impeccable/cli-linux-arm64@0.1.30':
+    optional: true
+
+  '@impeccable/cli-linux-x64@0.1.30':
+    optional: true
+
+  '@impeccable/cli-windows-x64@0.1.30':
+    optional: true
+
   '@inquirer/external-editor@1.0.3(@types/node@26.6.6)':
     dependencies:
       chardet: 2.2.0
@@ -5224,6 +5277,14 @@ snapshots:
   ieee754@1.2.1: {}
 
   image-ssim@0.2.0: {}
+
+  impeccable@4.11.0:
+    optionalDependencies:
+      '@impeccable/cli-darwin-arm64': 0.1.30
+      '@impeccable/cli-darwin-x64': 0.1.30
+      '@impeccable/cli-linux-arm64': 0.1.30
+      '@impeccable/cli-linux-x64': 0.1.30
+      '@impeccable/cli-windows-x64': 0.1.30
 
   inflight@1.0.6:
     dependencies:
