@@ -8,6 +8,9 @@ test('the root page redirects to the Arabic home', async ({ page, request, brows
   // Read the raw HTML: the browser leaves the page too fast to inspect it.
   const html = await (await request.get(ROOT)).text();
   expect(html).toMatch(/<meta http-equiv="refresh" content="0; url=ar\/">/);
+  // Canonical to the Arabic home, without noindex: search engines may carry a noindex over to the canonical target.
+  expect(html).toMatch(/<link rel="canonical" href="[^"]*\/ar\/">/);
+  expect(html).not.toContain('noindex');
   // WebKit upgrades the refresh to https (the CSP asks for it) and has no TLS on localhost, so only Chromium can follow it here.
   if (browserName === 'chromium') {
     await page.goto(ROOT);
