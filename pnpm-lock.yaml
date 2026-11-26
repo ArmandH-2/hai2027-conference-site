@@ -14,18 +14,9 @@ importers:
       '@astrojs/check':
         specifier: 0.9.12
         version: 0.9.12(prettier@3.10.1)(typescript@6.0.3)
-      '@fontsource-variable/inter':
-        specifier: 5.3.0
-        version: 5.3.0
       '@fontsource-variable/noto-naskh-arabic':
         specifier: 5.3.0
         version: 5.3.0
-      '@fontsource/noto-kufi-arabic':
-        specifier: 5.3.0
-        version: 5.3.0
-      '@fontsource/source-serif-4':
-        specifier: 5.3.1
-        version: 5.3.1
       '@tabler/icons':
         specifier: 3.52.0
         version: 3.52.0
@@ -329,17 +320,8 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource-variable/inter@5.3.0':
-    resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==}
-
   '@fontsource-variable/noto-naskh-arabic@5.3.0':
     resolution: {integrity: sha512-Ot0G5iln5MeLPKp1WNt6AGi4KHbPIVm0GEow2ED6rZ+8Rao+OuswhX4D+RPerc3aQ6teneLdqXSL8VPGorJvGg==}
-
-  '@fontsource/noto-kufi-arabic@5.3.0':
-    resolution: {integrity: sha512-3iSq8i00+omfUXFXuCUrNDz1ghck3HDXul3p3iAfY0Vd9NZqI1NcUNoAVPiUW+BaEQGYQSi+r0R3d1eoNK3OBg==}
-
-  '@fontsource/source-serif-4@5.3.1':
-    resolution: {integrity: sha512-cWcTCXjYYrgF9A67fThVir1VSc0lPEYmwQ6jA4pPt01s2MSCi/maINUcZoCzaqnU8fyUReDO97eGcBUkHgOeug==}
 
   '@formatjs/ecma402-abstract@2.3.6':
     resolution: {integrity: sha512-HJnTFeRM2kVFVr5gr5kH1XP6K0JcJtE7Lzvtr3FS/so5f1kpsqqqxy5JF+FRaO6H2qmcMfAUIox7AJteieRtVw==}
@@ -3709,13 +3691,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource-variable/inter@5.3.0': {}
-
   '@fontsource-variable/noto-naskh-arabic@5.3.0': {}
-
-  '@fontsource/noto-kufi-arabic@5.3.0': {}
-
-  '@fontsource/source-serif-4@5.3.1': {}
 
   '@formatjs/ecma402-abstract@2.3.6':
     dependencies:
