@@ -1,0 +1,161 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only by default; a job widens this only for what it uploads.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+# Branch protection requires these job ids by name; renaming one needs the rule updated too.
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm test
+      - run: pnpm build
+      # The checks below reuse this build instead of rebuilding it.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  lighthouse:
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      # lighthouserc.cjs starts `pnpm preview`, which serves dist/ under the site's base path.
+      - run: pnpm exec lhci autorun
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  links:
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE_URL: http://localhost:4321/conferences/hai2027/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      # The preview server serves dist/ under the base path, so the site's absolute links resolve as deployed.
+      - name: Serve the built site
+        run: |
+          pnpm preview > "$RUNNER_TEMP/preview.log" 2>&1 &
+          curl --silent --fail --retry 30 --retry-connrefused --retry-delay 1 --output /dev/null "$SITE_URL"
+      # Every built page is a starting point, so pages no link reaches yet are checked too. External hosts are
+      # skipped: the built-site guard already holds them to the allowlist, and their uptime is not ours to gate on.
+      - name: Check internal links
+        run: |
+          mapfile -t pages < <(cd dist && find . -name index.html -printf '%P\n' | sed -e 's|index\.html$||' -e "s|^|$SITE_URL|" | sort)
+          pnpm exec linkinator "${pages[@]}" --recurse --check-css --check-fragments --redirects error --skip "^(?!$SITE_URL)"
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Pinned binary with a checksum from the release; Dependabot does not track it, so bump both values by hand.
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          curl --silent --show-error --fail --location --output "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$archive"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Scan the full history for secrets
+        run: gitleaks git --redact --no-banner --verbose .
+      - uses: ./.github/actions/setup
+        with:
+          install: 'false'
+      - run: pnpm audit --audit-level moderate
+
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          install: 'false'
+      # Exit status: 0 clean, 1 a target could not be scanned, 2 findings. It is kept so the SARIF is uploaded first.
+      - name: Scan the source for design anti-patterns
+        id: detect
+        run: |
+          status=0
+          pnpm dlx impeccable@4.11.0 detect --sarif src/ > impeccable.sarif || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          sarif_file: impeccable.sarif
+          category: impeccable
+      # Every primary finding fails the job, not only error-level ones: all of the detector's design rules report
+      # at warning level. Advisories never change the exit status; waivers live in .impeccable/config.json.
+      - name: Fail on design findings
+        if: steps.detect.outputs.status != '0'
+        env:
+          STATUS: ${{ steps.detect.outputs.status }}
+        run: |
+          echo "::error::impeccable detect exited with $STATUS (2: findings, listed under Security > Code scanning; 1: a target could not be scanned)"
+          exit 1
