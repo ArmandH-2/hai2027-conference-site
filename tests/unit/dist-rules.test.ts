@@ -121,6 +121,13 @@ describe('csp-meta', () => {
 });
 
 describe('csp-order', () => {
+  it('accepts an icon link before the CSP meta', () => {
+    const icon = '<link rel="icon" href="/conferences/hai2027/favicon.svg">';
+    const html = edit('<meta http-equiv="content-security-policy"', `${icon}
+<meta http-equiv="content-security-policy"`);
+    expect(check(html)).toEqual([]);
+  });
+
   it.each([
     ['a script', '<script type="module" src="/conferences/hai2027/_astro/a.js"></script>'],
     ['a style', '<style>main{margin-block:0}</style>'],
