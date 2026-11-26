@@ -44,7 +44,7 @@ describe('staticPaths', () => {
   });
 
   it('keeps every path ASCII, with no duplicates', () => {
-    const keys = paths.map((p) => p.params.path ?? '');
+    const keys = paths.map((p) => p.params.path);
     expect(keys.every((k) => /^[\x20-\x7e]*$/.test(k))).toBe(true);
     expect(new Set(keys).size).toBe(keys.length);
   });
