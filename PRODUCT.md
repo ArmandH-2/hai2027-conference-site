@@ -28,7 +28,7 @@ The public website of the international peer-reviewed conference *Humanity in th
 
 ## Positioning
 
-The official conference site on the university's own domain (`iul.edu.lb/conferences/hai2027/`), in Arabic first and English, with the IUL seal as the endorsement. It shows the real destination domain next to every external button, so authors can tell it apart from the fake conference sites that target academics. Owner: [PRD D9](docs/product/prd.md#5-recorded-decisions-from-the-25-nov-2026-brainstorm), [threat model T2](docs/architecture/threat-model.md).
+The official conference site on the university's own domain (`iul.edu.lb/conferences/hai2027/`), in Arabic first and English, with the IUL seal as the endorsement. Authors tell it apart from the fake conference sites that target academics by its address on `iul.edu.lb`, which the organizers announce through IUL's own channels (PRD O11); the pages don't narrate their own authenticity, because a clone would copy that text. Owner: [PRD D9](docs/product/prd.md#5-recorded-decisions-from-the-25-nov-2026-brainstorm), [threat model T2](docs/architecture/threat-model.md).
 
 ## Operating Context
 
@@ -40,7 +40,7 @@ Visitors arrive from links shared in WhatsApp groups, email and university socia
 - Arabic (default, right to left) and English are complete; one French call-for-papers page ships only when the organizers send the text.
 - Submission link switches from Microsoft Forms to CMT with one config value.
 - Pages without content yet (program, keynotes, partners, registration) show a designed "to be announced" state, never placeholder text.
-- Undecided, waiting on the organizers: [PRD open items O1–O10](docs/product/prd.md#8-open-items-owner-needed-by) (upload method, French text, photos and vector seal, Latin name spellings, phone, attendee form, guidelines, program, keynotes, partners, seal guidelines).
+- Undecided, waiting on the organizers: [PRD open items O1–O11](docs/product/prd.md#8-open-items-owner-needed-by) (upload method, French text, photos and vector seal, Latin name spellings, phone, attendee form, guidelines, program, keynotes, partners, seal guidelines, announcing the official URL).
 
 ## Brand Commitments
 
@@ -55,7 +55,7 @@ Endorsed sub-brand of the Islamic University of Lebanon: the conference keeps it
 ## Product Principles
 
 1. The submission path is the product: every page reaches the submit link and the deadline in one glance.
-2. Trust is shown, not claimed: the official domain, real destination domains and the university seal do the work.
+2. Trust is shown, not claimed: the university's domain in the address bar, the seal and the plain official content do the work.
 3. One source per fact: dates, links and people live once and render everywhere.
 4. Arabic is the original, not a translation; English is its equal.
 5. Honest gaps over filler: an unannounced item says what will appear and when.

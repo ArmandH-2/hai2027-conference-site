@@ -50,7 +50,7 @@ The kickoff meeting (19 Nov 2026) also said the university wants to reuse this p
 | D6 | Pages at launch | Core call-for-papers set + Program, Keynotes and Partners as **visible "to be announced" pages**. | Chosen by B2 over auto-hidden pages. Trade-off: three placeholder pages make the site look less complete; mitigated by a designed state that says when each will be filled. |
 | D7 | Assets | Check iul.edu.lb first, then request from IUL (open item O3). | iul.edu.lb has no usable campus photos and only a raster logo. |
 | D8 | Visual direction | "Scholarly editorial" style tile and AR/EN homepage approved ("i like it"). Revised 26 Nov 2026 to the anti-slop rules (`docs/design/anti-slop-rules.md`); the 25 Nov mock is superseded until re-approved. | See [design-system.md](../design/design-system.md) and its mocks. |
-| D9 | Relationship to IUL branding | Endorsed sub-brand: the conference keeps its own logo kit; IUL shows through the seal first in the header, the official strip, the footer and the `iul.edu.lb` domain. The palette is in the seal's blue family, not identical. | The organizer-approved logo gives the conference its own recognisable identity; the university's endorsement carries the trust. Details in design-system.md §1. |
+| D9 | Relationship to IUL branding | Endorsed sub-brand: the conference keeps its own logo kit; IUL shows through the seal first in the header, the footer and the `iul.edu.lb` domain (the official strip was dropped on 26 Nov 2026 under rulebook V21). The palette is in the seal's blue family, not identical. | The organizer-approved logo gives the conference its own recognisable identity; the university's endorsement carries the trust. Details in design-system.md §1. |
 
 ## 6. Success criteria
 
@@ -87,10 +87,10 @@ flowchart TD
 1. Arrives on Home from a shared link. Sees title, dates, venue, "free", paper languages, and the deadline panel with days remaining.
 2. Reads the central question and the six themes, opens the full call for papers.
 3. Checks conditions (originality, AI-use disclosure, languages) and abstract rules (250–350 words, 3–5 keywords, author data).
-4. Opens Submit: three steps, what to prepare, the visible destination domain.
+4. Opens Submit: what to prepare, the steps when CMT is the channel, and the security note naming the real Microsoft address.
 5. Leaves for the official form. **The site's job ends here**; confirmation comes from Microsoft.
 
-Failure points designed for: wrong language on arrival (language switch in the first screen, named in each language); fear of phishing (domain shown next to every external button); deadline passed (panel switches to "Abstract submission closed" and points to the next milestone).
+Failure points designed for: wrong language on arrival (language switch in the first screen, named in each language); fear of phishing (the `iul.edu.lb` address announced by the organizers, the allowlisted links, and the security note on Submit; see threat model T2); deadline passed (panel switches to "Abstract submission closed" and points to the next milestone).
 
 ### 7.2 Accepted author
 
@@ -104,7 +104,7 @@ Failure points designed for: wrong language on arrival (language switch in the f
 1. Gets a link from a WhatsApp group or the university's social channels.
 2. Home shows date and place; "Attend" leads to Register to attend.
 3. Before registration opens: sees "Registration opens soon", that attendance is free, and the contact email.
-4. After it opens: follows the link to the organizers' Microsoft Form (domain shown).
+4. After it opens: follows the link to the organizers' Microsoft Form.
 5. On the day: opens Venue on a phone for the campus location and the Program for the hall.
 
 ### 7.4 Organizer and content editor
@@ -139,3 +139,4 @@ The editor changes data, never markup: dates live in one file, links in one file
 | O8 | Full-paper guidelines and the program (11 Mar 2027) | Organizers | Per key dates |
 | O9 | Keynote speakers and partner institutions/journals | Organizers | When confirmed |
 | O10 | Does IUL have brand guidelines for its seal (clear space, minimum size, approved colour versions such as white-on-navy)? If yes, the header and footer must follow them ([design-system.md §1](../design/design-system.md)) | B2 to ask, with O3 | Before launch |
+| O11 | Announce the one official URL (`iul.edu.lb/conferences/hai2027/`) through IUL's own channels (the university website, its official social accounts, and the call emails sent from `iul.edu.lb`), and never link to any other copy. This is the main defence against cloned sites (threat model T2) | Organizers | By launch |

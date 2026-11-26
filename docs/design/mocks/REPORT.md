@@ -41,6 +41,17 @@ Approved by the owner on 26 Nov 2026, after a rebuild from the revised spec and 
 - Text on navy and text on the action colour got their own tokens (`--on-navy`, `--on-action`); focus inside navy surfaces uses `--action-on-navy`, since `--focus` is too dark there.
 - The header link and the sticky bar go to the Submit page, not the form, because neither has room for the mandatory domain line (threat model T2); the block's button goes to the form with its domain line.
 
+## Changed after approval (26 Nov 2026, rulebook V21)
+
+The owner then banned narrating the interface. The screenshots still show 4 things the spec no longer has; the build follows the spec:
+
+- the official strip above the header (the language links move into the header);
+- the domain line under the submit button, and "(Microsoft Forms)" in its label (now just "Submit an abstract");
+- the footer sentence before the email address (the Contact heading and the `mailto:` link stay);
+- "This site collects no personal data and sets no cookies" in the footer (the copyright line stays).
+
+The reason given above for sending the header link and the sticky bar to the Submit page (no room for the domain line) no longer applies. They still go to the Submit page until the owner decides otherwise.
+
 ## Open
 
 - Native-speaker review of the Arabic strings the web team wrote: [issue #3](https://github.com/ArmandH-2/hai2027-conference-site/issues/3).

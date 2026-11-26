@@ -6,8 +6,8 @@ Mobile-first CSS: base styles target a 360 px phone; breakpoints add layout. Mea
 
 | Name | Min width | What changes |
 |---|---|---|
-| `phone` | 0 | One column. Menu button. Sticky submit bar. ThemeList in one column; committee as a definition list. DatesTable stays a table (2 short columns fit at 320 px). Hero: title, the submission block, the organizers sentence, then the facts. On Home the sticky bar appears only after the block scrolls away. The official strip is one short line below 480 px. |
-| `phablet` | 480 px | Header shows the short conference name beside the logo. Hero facts (the `<dl>`) in two columns. |
+| `phone` | 0 | One column. Menu button. Sticky submit bar. ThemeList in one column; committee as a definition list. DatesTable stays a table (2 short columns fit at 320 px). Hero: title, the submission block, the organizers sentence, then the facts. On Home the sticky bar appears only after the block scrolls away. The header shows one language link (the other site language); Français is in the menu. |
+| `phablet` | 480 px | Header shows the short conference name beside the logo, and all language links. Hero facts (the `<dl>`) in two columns. |
 | `tablet` | 768 px | Side gutters 32 px. |
 | `laptop` | 960 px | Hero becomes two columns (title side 1.55fr, submission block 1fr). Sticky bar disappears; the compact submission block appears in a side column on Call for papers, Submit and Dates. |
 | `desktop` | 1140 px | Full horizontal navigation; its Submit item is the header's only submit entry. |
@@ -22,5 +22,5 @@ Content max width 1200 px. Reading text max about 65 characters (set as `42ch` f
 - **The sticky submit bar** is 64 px plus the device's bottom safe-area inset. `scroll-padding-bottom` on `html` equals its height.
 - **Images** have explicit width and height (no layout shift), `srcset` at 480/960/1600 widths, AVIF with WebP and JPEG fallback, `loading="lazy"` except the first one in view.
 - **Landscape phones** (height < 500 px): the sticky bar shrinks to one line (button only) so it does not cover a third of the screen.
-- **Large screens** (≥ 1600 px): content stays at 1200 px, centred. Sections are not told apart by alternating background bands (rulebook V15); the footer's navy and the official strip's tint run full width.
+- **Large screens** (≥ 1600 px): content stays at 1200 px, centred. Sections are not told apart by alternating background bands (rulebook V15); the footer's navy runs full width.
 - Test devices (minimum): a 360 × 800 Android (Samsung A-series class, the common phone in Lebanon), iPhone SE (375 × 667), iPad portrait, a 1366 × 768 laptop (common on campus), 1920 × 1080 desktop.

@@ -17,7 +17,7 @@ Target: WCAG 2.2 level AA on every page in Arabic, English and French. The audie
 | Language | `lang` on `<html>` and on every inline foreign phrase. | 3.1.1, 3.1.2 |
 | Motion | Only hover/press feedback, ≤ 180 ms; nothing animates under `prefers-reduced-motion`. No auto-advancing content, no seconds-ticking countdown. | 2.2.2, 2.3.3 |
 | Time limits | None. | 2.2.1 |
-| Links | Link text says where it goes ("Read the full call for papers"), never "click here". External links state the destination domain in visible text. All links open in the same tab (new tabs disorient screen-reader and older users). | 2.4.4, 3.2.5 |
+| Links | Link text says where it goes ("Read the full call for papers"), never "click here". No caption under a link or button says what it does or where it goes ([rulebook V21](../design/anti-slop-rules.md)); the label does that. All links open in the same tab (new tabs disorient screen-reader and older users). | 2.4.4, 3.2.5 |
 
 ## Structure
 

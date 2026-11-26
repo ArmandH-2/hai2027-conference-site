@@ -27,7 +27,7 @@ These came from measuring, not from the spec.
 The owner asked for maximum professionalism and nothing that looks AI-made. UI tasks now follow [`docs/design/anti-slop-rules.md`](../design/anti-slop-rules.md), which wins over the design system on conflict. Every UI implementer and reviewer prompt names that file as binding, and every UI or copy PR includes the rulebook §5 checks in its description. The task lines below are edited in place; in short:
 
 - **1.5:** contrast pairs only for the tokens that remain; no component library (ADR 0003 amended): Button and Table are written on the tokens.
-- **2.2:** no shield icon in the official strip.
+- **2.2:** no official strip at all; the language links move into the header (V21, below).
 - **2.4:** no CopyText; the contact email is a `mailto:` link.
 - **2.5:** no StatusPill; the block shows one status sentence and, at most, a small days-left note. The component is renamed SubmissionBlock.
 - **3.2:** ThemeList, DatesTable and a plain to-be-announced paragraph replace ThemeCard, Steps, Timeline, the striped Notice and TbaCard.
@@ -35,6 +35,7 @@ The owner asked for maximum professionalism and nothing that looks AI-made. UI t
 - **4.2:** plain lists (no tick icons).
 - **4.3:** DatesTable instead of a timeline.
 - **6.3:** contact is a `mailto:` link only.
+- **V21, narrating the interface (owner, later on 26 Nov):** no caption under external buttons, no "(Microsoft Forms)" in the submit label (it is "Submit an abstract" / «تقديم ملخص»), no official strip, no footer privacy sentence, no sentence introducing the contact email. Affects Tasks 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 4.1 and 4.2, edited in place. The Submit page keeps its security note and "Where your data goes" because that page is about submission. Why on-page domain statements are no defence: threat model T2.
 - **Also:** fonts are IBM Plex (decided 26 Nov): Arabic pages ≈ 230 KB worst case (Plex Sans Arabic 600 + 700, Naskh variable, Plex Sans Latin), Latin pages 106.7 KB, both inside P1's raised budgets. Task 1.6 installs these instead of the Task 1.1 font packages. Task 7.1 drops the gold rule from the share card (gold stays inside the mark).
 
 ## Global constraints
@@ -47,14 +48,14 @@ Every task's requirements include these. Values are copied from the spec.
 - Western digits (0–9) in every language. Arabic dates: `12 كانون الثاني (يناير) 2027`; range `18 و19 آذار (مارس) 2027`. English `12 January 2027`, range `18–19 March 2027`. French `12 janvier 2027`, range `18–19 mars 2027`. Every rendered date in `<time datetime>`. All deadlines are Beirut time.
 - Arabic plurals through `Intl.PluralRules('ar')`, one string per category; components never concatenate Arabic words.
 - Every external URL comes from `src/config/links.ts` and must have an exact hostname on the allowlist: `iul.edu.lb`, `forms.cloud.microsoft`, `forms.office.com`, `cmt3.research.microsoft.com`, `privacy.microsoft.com`, `www.openstreetmap.org`, `maps.google.com`, plus partner domains added with their entries. HTTPS only. The build fails otherwise.
-- External links: same tab (no `target="_blank"`), `rel="noreferrer"`, and the destination domain shown in visible text beside every external button ("Opens … on **{domain}**"), derived from the URL.
+- External links: same tab (no `target="_blank"`), `rel="noreferrer"`, plain button or link text that names the action, and no caption saying where it goes (rulebook V21). The allowlist above is the control that matters (threat model T2).
 - CSP meta on every page: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests`, emitted by Astro's `security.csp` (hashes for any inline code Astro emits). No inline `style=` or `on*=` attributes. The JSON-LD block is the only hand-written inline script. ([threat model T5](../architecture/threat-model.md))
 - Zero third-party requests, zero cookies, no localStorage, no analytics, no embeds.
 - Budgets per page (compressed): HTML ≤ 30 KB, CSS ≤ 25 KB, JS ≤ 10 KB (date script ≤ 1 KB), Arabic fonts ≤ 240 KB, Latin fonts ≤ 120 KB, Home total ≤ 300 KB (raised by P1), ≤ 15 requests. Lighthouse mobile: Performance ≥ 95, Accessibility / Best Practices / SEO = 100, LCP ≤ 2.5 s, CLS ≤ 0.05, TBT ≤ 100 ms. ([performance-budget.md](../ux/performance-budget.md))
 - WCAG 2.2 AA; zero axe violations in AR and EN; focus outline 2 px `--focus`, 3 px offset; targets ≥ 44 × 44 px; skip link first; one `h1`; no motion beyond 180 ms colour/press feedback; everything instant under `prefers-reduced-motion`. ([accessibility.md](../ux/accessibility.md))
 - Mobile first. Breakpoints: phablet 480, tablet 768, laptop 960, desktop 1140 px. Sticky submit bar below 960 px, 64 px + safe-area inset, reserved with `scroll-padding-bottom`. No horizontal scroll at ≥ 320 px. ([responsive.md](../ux/responsive.md))
 - One filled primary button per view: the submission link (or, on Attend, the registration link).
-- [`anti-slop-rules.md`](../design/anti-slop-rules.md) is binding for every UI and copy change: no eyebrows, pills, side stripes, card grids, step rows, timelines, arrows on links, decorative icons or imagery. Every UI or copy PR lists the rulebook §5 checks and their results.
+- [`anti-slop-rules.md`](../design/anti-slop-rules.md) is binding for every UI and copy change: no eyebrows, pills, side stripes, card grids, step rows, timelines, arrows on links, decorative icons or imagery, and no narrating the interface (V21). Every reviewer prompt checks V21 by reading each line of visible copy. Every UI or copy PR lists the rulebook §5 checks and their results.
 - Tokens, type scale, radii, elevation, motion and icon names exactly as [design-system.md](../design/design-system.md). Icons only from Tabler, inlined at build, `aria-hidden`. The header shows the IUL seal first, then the 2.3 KB mark SVG plus live text; never the outlined lockups. The seal is never recoloured.
 - Content is copied from v4, not rewritten, except where page-specs gives new copy. Nothing invented: no speakers, partners, photos, phone number or committee spellings beyond v4 until the organizers confirm (O4–O9). Unconfirmed items use the "to be announced" state.
 - Repo hygiene: tool artefacts (`CLAUDE.md`, `.claude/`, `.caveman.json`, `.playwright-mcp/`) stay in `.git/info/exclude`; `.gitignore` holds only project entries. Conventional Commits; one feature branch and one PR per milestone; nothing merges to `main` without the owner's OK. Docs change in the same PR as the code they describe.
@@ -95,7 +96,7 @@ src/
   content/dates.yaml · people.yaml · pages/{ar,en}/<page>.yaml
   styles/global.css         imports: tokens, theme, base, print
   styles/tokens.css         design tokens, light + dark
-  components/layout/        OfficialStrip, SiteHeader, MainNav, MobileMenu, LanguageLinks, SiteFooter, StickySubmitBar, SkipLink
+  components/layout/        SiteHeader, MainNav, MobileMenu, LanguageLinks, SiteFooter, StickySubmitBar, SkipLink
   components/               Icon, ExternalAction, SubmissionBlock, DefinitionList, DatesTable, ThemeList, Notice, TbaParagraph, LegalArticles, Verse, LocalDate, LastUpdated, JsonLd
   scripts/                  schedule.ts, disclosure.ts, menu.ts   (client, bundled by Astro)
   layouts/BaseLayout.astro  html lang/dir, head metadata, fonts, CSP
@@ -131,7 +132,7 @@ Why one catch-all route: the page list exists once (`PAGES`), and the navigation
 **Interfaces (produces):**
 - `isAllowedUrl(url: string, allowed: readonly string[]): boolean`: true only for `https:` URLs whose lower-cased hostname exactly equals an allowed host; `mailto:` allowed only when the address's domain is `iul.edu.lb`.
 - `assertAllowedUrls(urls: Record<string, string | null>, allowed: readonly string[]): void`: throws one `Error` that lists every offending key.
-- `domainOf(url: string): string`: hostname for display (`forms.cloud.microsoft`).
+- `domainOf(url: string): string`: hostname for display (`forms.cloud.microsoft`), used only by the Submit page's security note.
 - `links.ts`: `ALLOWED_HOSTS` (the global-constraint list, `as const`) and `links = { submissionForms: 'https://forms.cloud.microsoft/r/qVSQvsQJGm', submissionCmt: null, attendeeForm: null, microsoftPrivacy: 'https://privacy.microsoft.com/privacystatement', venueMap: <OpenStreetMap URL of the Wardaniyeh campus, verified by hand>, iul: 'https://iul.edu.lb/' }`; calls `assertAllowedUrls(links, ALLOWED_HOSTS)` at module load.
 - `site.ts`: `site = { submission: { system: 'forms' as 'forms' | 'cmt' }, contactEmail: 'conferences@iul.edu.lb', phone: null, registrationOpen: false }` and `submissionUrl(): string`, which returns the URL for the active system and throws `"submission.system is 'cmt' but links.submissionCmt is not set"` when the CMT link is missing.
 
@@ -280,24 +281,24 @@ expect(panelState(new Date('2027-03-20T08:00:00Z'), m)).toBe('past');
 
 **Files:** create `src/i18n/ui.ts` (`interface UiStrings`), `src/i18n/ar.ts`, `src/i18n/en.ts` (`satisfies UiStrings`), `tests/unit/i18n.test.ts`.
 
-Covers: skip link, official strip sentence, language names, nav labels and group names (sitemap table), menu button, footer about line and legal line, submit button, domain caption template ("Opens the official conference form on {domain}"), panel labels for every `PanelState`, the status sentences (open, closed, each later state), the plural forms for days left (rtl-and-bidi table), P4's last-day string, the word "next" for the DatesTable, the to-be-announced sentences, "Last updated" prefix. Test: both locales have identical key sets, including nested plural objects (a missing key also fails `astro check`).
+Covers: skip link, language names, the language-suggestion link ("Read this page in English"), nav labels and group names (sitemap table), menu button, footer about line, Contact heading and copyright line, submit button ("Submit an abstract" / «تقديم ملخص»), the Submit page's security note template ("This website never asks for a password. Submit only through the form linked on this page, on {domain}, and ignore emails that ask you to submit anywhere else."), panel labels for every `PanelState`, the status sentences (open, closed, each later state), the plural forms for days left (rtl-and-bidi table), P4's last-day string, the word "next" for the DatesTable, the to-be-announced sentences, "Last updated" prefix. Test: both locales have identical key sets, including nested plural objects (a missing key also fails `astro check`).
 
 - [ ] Steps: failing key-parity test → write strings (Arabic copied from v4 and page-specs) → green → commit `feat(i18n): add typed Arabic and English UI strings`.
 
-### Task 2.2: official strip, language links, skip link
+### Task 2.2: language links, language suggestion, skip link
 
-**Files:** `src/components/layout/{OfficialStrip,LanguageLinks,SkipLink}.astro`, `tests/e2e/language.spec.ts`.
+**Files:** `src/components/layout/{LanguageLinks,SkipLink}.astro`, `tests/e2e/language.spec.ts`.
 
-- Strip: the sentence with **iul.edu.lb** in `<bdi>` (no icon), then the language links. Language links: Arabic pages show `English · Français`, English pages `العربية · Français`; each link has `lang` and `hreflang`; the Français link renders only when `FR_PUBLISHED`. Switching keeps the page (`pagePath(other, page)`).
-- Language suggestion (Arabic pages only, ADR 0002 amendment): `src/scripts/lang-suggest.ts` shows one plain line "This page is also available in English" (`lang="en"`) linking to the `/en/` twin, with a text dismiss button, only when `navigator.languages` puts English before Arabic. External script, no storage, inside the JS budget, no icon or banner styling. e2e: an Arabic page with browser locale `en-US` shows it and dismiss hides it; with `ar-LB` nothing shows; English pages never show it; with JavaScript off nothing shows.
+- No official strip (rulebook V21; threat model T2). Language links sit at the header's end at every width (below 480 px only the other site language; Français moves into the menu). Language links: Arabic pages show `English · Français`, English pages `العربية · Français`; each link has `lang` and `hreflang`; the Français link renders only when `FR_PUBLISHED`. Switching keeps the page (`pagePath(other, page)`).
+- Language suggestion (Arabic pages only, ADR 0002 amendment): `src/scripts/lang-suggest.ts` shows one plain link "Read this page in English" (`lang="en"`) to the `/en/` twin, with a text dismiss button, only when `navigator.languages` puts English before Arabic. External script, no storage, inside the JS budget, no icon or banner styling. e2e: an Arabic page with browser locale `en-US` shows it and dismiss hides it; with `ar-LB` nothing shows; English pages never show it; with JavaScript off nothing shows.
 - [ ] e2e: from `/ar/dates/` the English link goes to `/en/dates/` and back; on `/en/` no font request URL contains `arabic` (review focus 4).
-- [ ] Commit `feat(layout): add official strip, language links and skip link`.
+- [ ] Commit `feat(layout): add language links, language suggestion and skip link`.
 
 ### Task 2.3: header and navigation
 
 **Files:** `src/components/layout/{SiteHeader,MainNav,MobileMenu}.astro`, `src/scripts/{disclosure,menu}.ts`, `public/brand/{iul-seal.*,hai2027-mark.svg}`, `tests/e2e/navigation.spec.ts`.
 
-- Header: IUL seal (raster as supplied, until O3 brings a vector; explicit `width`/`height`, `alt` "Islamic University of Lebanon" in the page language), then the 2.3 KB mark (copied from the logo kit, unmodified) plus the live short name from 480 px; desktop (≥ 1140 px) shows the seven nav items; there is no separate header submit button (owner decision, 26 Nov 2026): the nav's Submit item is the header's only submit entry. The seal is clipped to its disc in CSS (design-system §1).
+- Header: IUL seal (raster as supplied, until O3 brings a vector; explicit `width`/`height`, `alt` "Islamic University of Lebanon" in the page language), then the 2.3 KB mark (copied from the logo kit, unmodified) plus the live short name from 480 px, and the language links at the header's end; desktop (≥ 1140 px) shows the seven nav items; there is no separate header submit button (owner decision, 26 Nov 2026): the nav's Submit item is the header's only submit entry. The seal is clipped to its disc in CSS (design-system §1).
 - Disclosure menus (About, Attend): `<button aria-expanded aria-controls>`, toggle on click/Enter/Space, Esc closes and returns focus; no hover-open. `aria-current="page"` with a 2 px `--action` underline.
 - Below 1140 px: "Menu / القائمة" button opens a native `<dialog>` via `showModal()`; without JS the button is a link to `#site-map`.
 - [ ] e2e (Chromium and WebKit): Tab reaches the About button, Enter expands, Esc collapses with focus on the button; at 360 px the dialog opens, traps focus, Esc closes, focus returns to the menu button; current page has `aria-current`.
@@ -307,7 +308,7 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 
 **Files:** `src/components/layout/SiteFooter.astro`.
 
-- About line, full site map (`id="site-map"`, both groups, the no-JS navigation), contact email as a `mailto:` link in `<bdi>` (no copy button, no phone line while `site.phone` is null), the Arabic tagline (Arabic site only), legal line.
+- About line, full site map (`id="site-map"`, both groups, the no-JS navigation), a "Contact" heading and the email as a `mailto:` link in `<bdi>` (no sentence introducing it, no copy button, no phone line while `site.phone` is null), the Arabic tagline (Arabic site only), the copyright line "© 2027 Islamic University of Lebanon" (no privacy sentence, V21).
 - [ ] e2e: the contact link's `href` is `mailto:` + `site.contactEmail` on every route; no phone text renders while `site.phone` is null. Commit `feat(layout): add footer with site map and contact link`.
 
 ### Task 2.5: submission block, sticky bar and schedule script
@@ -317,16 +318,16 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 **Home phone behaviour (26 Nov 2026):** below 960 px Home renders H1, then the SubmissionBlock, then the organizers sentence and facts; the sticky bar on Home is hidden while the block is on screen or below it (IntersectionObserver in an external script, inside the JS budget) and always shown without JavaScript. e2e: at 360 px the first screen shows the block and no bar; after scrolling past the block the bar is visible; with JavaScript off the bar is visible.
 
 **Interfaces:**
-- `ExternalAction` props `{ href: string; label: string; variant: 'primary' | 'on-navy' | 'secondary' }`: asserts `isAllowedUrl` at build, renders the button and the domain caption from `domainOf(href)`.
-- `SubmissionBlock` props `{ variant: 'full' | 'compact' }`: navy, 8 px radius, no shadow, no pill, no display number. Renders one status sentence per `PanelState` with `data-panel-state`, all but the build-time state `hidden`; the open sentence ends with `<span data-days-until="2027-01-12" data-forms='…json…'>` in body size that stays empty in HTML (no-JS shows the absolute date only), then the primary button, domain line and one text link.
+- `ExternalAction` props `{ href: string; label: string; variant: 'primary' | 'on-navy' | 'secondary' }`: asserts `isAllowedUrl` at build and renders a plain button link, with no caption (V21).
+- `SubmissionBlock` props `{ variant: 'full' | 'compact' }`: navy, 8 px radius, no shadow, no pill, no display number. Renders one status sentence per `PanelState` with `data-panel-state`, all but the build-time state `hidden`; the open sentence ends with `<span data-days-until="2027-01-12" data-forms='…json…'>` in body size that stays empty in HTML (no-JS shows the absolute date only), then the primary button "Submit an abstract" and one text link.
 - `schedule.ts` (≤ 1 KB minified): imports `panelState`, `daysUntil`, `pluralForm`; on load it unhides the current status sentence, fills each `data-days-until` span as "(N days left)" (P4 string at 0) and toggles `[data-show-from]`/`[data-show-until]` elements through `isShown`.
-- [ ] **Step 1: failing e2e** with `page.clock.setFixedTime`: 1 Dec 2026 (Beirut) → open state, Arabic text contains `42 يومًا متبقيًا` at body font size; 12 Jan 2027 12:00 Beirut → P4 string; `timezoneId: 'America/Los_Angeles'` at 12 Jan 2027 14:30 local → `awaiting-decision` (review focus 2); `javaScriptEnabled: false` → absolute deadline visible and no empty countdown element (review focus 3); at 360 px the sticky bar's link equals `submissionUrl()` on every route, and at 1280 px the header button does.
+- [ ] **Step 1: failing e2e** with `page.clock.setFixedTime`: 1 Dec 2026 (Beirut) → open state, Arabic text contains `42 يومًا متبقيًا` at body font size; 12 Jan 2027 12:00 Beirut → P4 string; `timezoneId: 'America/Los_Angeles'` at 12 Jan 2027 14:30 local → `awaiting-decision` (review focus 2); `javaScriptEnabled: false` → absolute deadline visible and no empty countdown element (review focus 3); at 360 px the sticky bar's link goes to the Submit page on every route, and at 1280 px the nav's Submit item does (the block's own button is the one that goes to `submissionUrl()`).
 - [ ] **Step 2–4:** red, implement, green. Check the script size in `dist/_astro/*.js` (≤ 1 KB for schedule).
 - [ ] **Step 5:** commit `feat(submission): add submission block, sticky bar and Beirut-time schedule script`.
 
 ### Task 2.6: verify the shell
 
-- [ ] Playwright screenshots of a placeholder page at 360/768/1280/1920 × AR/EN × Chromium/WebKit; reflow at 320 px and 200% zoom (`scrollWidth <= clientWidth`); compare header, strip and footer with the revised mocks once approved (the 25 Nov mocks are superseded).
+- [ ] Playwright screenshots of a placeholder page at 360/768/1280/1920 × AR/EN × Chromium/WebKit; reflow at 320 px and 200% zoom (`scrollWidth <= clientWidth`); compare header and footer with the approved mocks in `docs/design/mocks/`, minus the V21 removals listed in its REPORT.md.
 - [ ] Rulebook §5 checks on the shell (zero hits to pass); `/impeccable critique` on the shell; fix what matters. `/code-review`, `/security-review`; PR "Milestone 2: layout shell"; report; merge on OK.
 
 ## Milestone 3: Home (branch `feat/home`)
@@ -371,14 +372,14 @@ Covers: skip link, official strip sentence, language names, nav labels and group
 
 **Files:** `src/views/CallForPapers.astro`, `src/components/{Verse,LegalArticles,OnThisPage}.astro`.
 
-- Sections 1–10 from page-specs. Themes: `<section id="theme-N">` on desktop; below 960 px each theme is a `<details>`, open only when the URL hash targets it (the schedule script's tiny hash handler, or `open` on theme 1 when no hash). Conditions as LegalArticles, the legal number inline as each item's own opening text («المادة الأولى.» / "Article 1."), not a label above. No arrows on links; the CTA block is the button, the domain line and one text link. Side column ≥ 960 px: sticky compact submission block + "On this page" anchors.
+- Sections 1–10 from page-specs. Themes: `<section id="theme-N">` on desktop; below 960 px each theme is a `<details>`, open only when the URL hash targets it (the schedule script's tiny hash handler, or `open` on theme 1 when no hash). Conditions as LegalArticles, the legal number inline as each item's own opening text («المادة الأولى.» / "Article 1."), not a label above. No arrows on links; the CTA block is the button and one text link, with no caption. Side column ≥ 960 px: sticky compact submission block + "On this page" anchors.
 - [ ] e2e: `/call-for-papers/#theme-4` at 360 px opens theme 4 only; all six anchors resolve. Commit `feat(cfp): build the call for papers pages`.
 
 ### Task 4.2: Submit view
 
 **Files:** `src/views/Submit.astro`.
 
-- "Before you start" as a plain bulleted list (no tick icons), steps as a plain `<ol>` selected by `site.submission.system` (both lists in the content file), "Where your data goes" note linking `links.microsoftPrivacy`, threat model T2's sentence ("This website never asks for a password. Sign in only on the Microsoft address shown here, and ignore emails that ask you to submit anywhere else"), full-paper `TbaParagraph` (until 25 Jan 2027 via `data-show-until`), the CMT acknowledgement in English with `lang="en"` on both locales, rendered only when the system is `cmt`; help line with the contact email.
+- "Before you start" as a plain bulleted list (no tick icons), steps as a plain `<ol>` selected by `site.submission.system` (both lists in the content file), "Where your data goes" note linking `links.microsoftPrivacy`, threat model T2's security note ("This website never asks for a password. Submit only through the form linked on this page, on {domain}, and ignore emails that ask you to submit anywhere else.", `{domain}` from `domainOf(submissionUrl())`), full-paper `TbaParagraph` (until 25 Jan 2027 via `data-show-until`), the CMT acknowledgement in English with `lang="en"` on both locales, rendered only when the system is `cmt`; help line with the contact email.
 - [ ] Test: a build with `SUBMISSION_SYSTEM=cmt` and no CMT link fails with the `submissionUrl()` message; with a CMT link on the allowlist it shows the CMT steps and the acknowledgement. Commit `feat(submit): build submit pages with the forms/CMT switch`.
 
 ### Task 4.3: Dates view

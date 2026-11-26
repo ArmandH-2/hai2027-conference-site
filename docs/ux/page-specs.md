@@ -4,7 +4,7 @@ Content source of truth: the v4 draft (24 Nov 2026). "v4 §X" points to the matc
 
 Binding: [anti-slop-rules.md](../design/anti-slop-rules.md). Every section below carries a **Why:** line, the visitor's need it serves (rulebook §1, gate question 1). A section without a convincing why is cut. Components are defined in [design-system.md §6](../design/design-system.md).
 
-Shared on every page (not repeated below): official strip, header with navigation and language links, footer, sticky submit bar below 960 px (on Home it appears only after the submission block has scrolled away). See [sitemap-and-navigation.md](sitemap-and-navigation.md).
+Shared on every page (not repeated below): header with the seal, mark, navigation and language links, footer, sticky submit bar below 960 px (on Home it appears only after the submission block has scrolled away). See [sitemap-and-navigation.md](sitemap-and-navigation.md).
 
 **One primary button per view.** On every page the only filled button in the main content is the submission link (or, on Attend, the registration link). Everything else is a secondary button or a text link.
 
@@ -28,14 +28,14 @@ Job: get an author from "what is this?" to the submit link in one screen, and gi
 | # | Section | Content | Why |
 |---|---|---|---|
 | 1 | Hero (title side + submission block) | H1: the conference title «الإنسانية في عصر الذكاء الاصطناعي» / "Humanity in the Age of Artificial Intelligence", with the official subtitle «تحوّلات المعرفة وتحديات المسؤولية» / "Transformations of Knowledge and Challenges of Responsibility" on its own line inside the same heading, same heading colour, smaller size. No two-tone accent words. Under it, one sentence in body colour at body size: the organizing faculties and branch, "refereed international conference", and the patronage of the IUL President (v4 hero and §intro first paragraph). Facts as a DefinitionList: Date / Venue / Fees / Paper languages. No eyebrow, no icons. | A first-time visitor learns what, when and where in one screen and reaches the submission. |
-| 2 | Submission block (navy) | Status sentence "Abstract submission is open until 12 January 2027 (Beirut time)." Days left: at most a small "(N days left)" in body size, computed in the browser (kept on 26 Nov 2026 because it is real and helps the reader; open question 2 in the [audit](../design/anti-slop-audit-2026-11-26.md)). **Primary button "Submit an abstract (Microsoft Forms)"** (the name in parentheses follows `submission.system`, so it reads "Microsoft CMT" once CMT is live), domain line "Opens the official conference form on forms.cloud.microsoft" (domain from config), text link "Read the full call for papers". No pill, no big number, no shadow. | The site's main goal. The domain line is mandatory (threat model T2). |
+| 2 | Submission block (navy) | Status sentence "Abstract submission is open until 12 January 2027 (Beirut time)." Days left: at most a small "(N days left)" in body size, computed in the browser (kept on 26 Nov 2026 because it is real and helps the reader; open question 2 in the [audit](../design/anti-slop-audit-2026-11-26.md)). **Primary button "Submit an abstract" / «تقديم ملخص»**, linking to the active system's URL from config; then the text link "Read the full call for papers". Nothing under the button explains where it goes (V21). No pill, no big number, no shadow. | The site's main goal. |
 | 3 | Central question | Plain h2 «الإشكالية المركزية» / "Central question" only if the heading outline needs one. The question set large as a Naskh / Plex Serif quote (v4 §problem), then the organizers sentence (v4 §intro first paragraph, shortened to the 4 units) in body colour. No eyebrow. | The conference's thesis is what makes an author decide to write for it. |
 | 4 | Themes | H2 «محاور المؤتمر» / "Themes", no count. One line: the sub-topics are indicative; choose the closest theme when you submit (v4 notice). ThemeList: each theme's official ordinal and title (v4 wording: «المحور الأول: …» / "Theme 1: …"), full sub-topics in a `<details>`. | Authors must choose one theme when they submit, so they need all 6 with their sub-topics. |
 | 5 | Key dates | H2 «المواعيد الأساسية» / "Key dates". DatesTable with the 5 milestones (v4 §dates); the next milestone's row in bold with the word "next". Under it, the publication notice as a plain paragraph with the key clause in bold ("Acceptance of an abstract … is not final acceptance for publication", v4 §fees, plus the ISBN proceedings), and one sentence on abstract length (250–350 words, 3–5 keywords) linking to the call. | Authors plan around deadlines, and the dates are the steps, so the old "How to take part" row merges here. |
 | 6 | Attending | H2 «الحضور والمشاركة» / "Attending". 2 short paragraphs: in person at the Wardaniyeh campus (link "Venue and travel"); remote via Zoom only for researchers based outside Lebanon (link "Remote participation rules" to Venue `#remote`). Underlined text links, no arrows. No cards, and no to-be-announced items for registration or partners (V14). | Tells attendees and researchers abroad whether and how they can take part. |
 | 7 | Footer | Shared footer. | Contact and full site map on every page. |
 
-Phone order (below 960 px): H1 with the subtitle, then the submission block, then the organizers sentence, then the facts. The first phone screen therefore holds the deadline, the direct form button and its domain, and the sticky bar stays hidden until the block has scrolled away, so a phone never shows two submit objects at once. Decided 26 Nov 2026.
+Phone order (below 960 px): H1 with the subtitle, then the submission block, then the organizers sentence, then the facts. The first phone screen therefore holds the deadline and the direct form button, and the sticky bar stays hidden until the block has scrolled away, so a phone never shows two submit objects at once. Decided 26 Nov 2026.
 
 Not on Home, deliberately: committee table (one link from About), CMT acknowledgement (Submit page), Al-Mutanabbi verse (Call for papers), the objectives list (Call for papers), registration and partners (their own pages, V14), any step row or timeline (the DatesTable is the steps).
 
@@ -51,7 +51,7 @@ Job: the complete, printable call. Long-form reading page; side column on deskto
 6. **Participation conditions** (v4 §conditions) as LegalArticles: the legal number opens each item as its own text, «المادة الأولى.» / "Article 1." inline, not a label above. **Why:** these are the rules an abstract is judged against, and the law faculty cites them by article.
 7. **Abstract requirements** (v4 §abstract, 6 items) + the sentence about full-paper instructions arriving with acceptance. **Why:** an abstract that misses one requirement is rejected before review.
 8. **Fees, review and publication** (v4 §fees) with the publication notice as a plain paragraph, key clause in bold. **Why:** authors need to know it is free and that acceptance is not publication before they commit.
-9. CTA block: the submit button + domain line + text link to Submit for step-by-step help. No arrows. **Why:** a reader who has finished the call is ready to act.
+9. CTA block: the submit button and a text link to the Submit page. No arrows, no caption under the button. **Why:** a reader who has finished the call is ready to act.
 10. Last updated. **Why:** shows the call is current.
 
 Side column (desktop ≥ 960 px): sticky compact submission block + "On this page" anchor list. **Why:** on a long page the deadline and the way back to each section stay in reach.
@@ -64,14 +64,15 @@ Job: remove every doubt between "I want to submit" and pressing submit on Micros
 1. H1 "التقديم / Submit your abstract". **Why:** names the task.
 2. Status = the submission block (open/closed). **Why:** the first thing a submitter checks is whether submission is still open.
 3. "Before you start": a plain bulleted list, no tick icons (v4 §abstract): 250–350 words; problem, aim, method, results; 3–5 keywords; data for every author (name, rank, specialization, affiliation, country, email, phone, theme); corresponding author for joint papers; Times New Roman 14 (AR) / 12 (FR, EN) if attaching a file. **Why:** having every item ready avoids a half-filled form.
-4. Steps as a plain `<ol>` (order matters here):
-   - **While Microsoft Forms is the channel:** open the form, fill all fields, submit, keep the confirmation screen.
+4. Steps (a plain `<ol>` for CMT, where order matters):
+   - **While Microsoft Forms is the channel:** no step list (opening, filling and sending a form needs no instructions, V21); one sentence instead: "Keep a screenshot of the confirmation screen."
    - **Once CMT is live** (v4 §cmt-requirements "How to submit"): create or sign in to a Microsoft CMT account; open the conference page on CMT; choose *Create New Submission*; enter title, abstract, authors and theme; upload, review, submit before the deadline.
-   The content file holds both step lists; a single config flag (`submission.system: forms | cmt`) selects which one is shown, together with the link. **Why:** first-time CMT users need the exact sequence.
-5. "Where your data goes" note: "The form is run by Microsoft for IUL. This website does not see or store what you enter." Links to Microsoft's privacy statement. **Why:** authors are entering personal data on a third-party site and should know who holds it.
-6. Full-paper section: the to-be-announced paragraph until 25 Jan 2027 ("Guidelines are sent with the acceptance notice and published here"). **Why:** accepted authors look here next.
-7. CMT acknowledgement (required by Microsoft when CMT is used): the English sentence from v4 §cmt-requirements, shown on both language versions (Microsoft's wording, `lang="en"` inside the Arabic page). Hidden while the system is Forms. **Why:** a condition of using CMT.
-8. Help: contact email as a `mailto:` link. **Why:** a stuck submitter needs a person.
+   The content file holds both; a single config flag (`submission.system: forms | cmt`) selects which one is shown, together with the link. **Why:** first-time CMT users need the exact sequence, and Forms users need only the one step that isn't obvious.
+5. "Where your data goes" note: "The form is run by Microsoft for IUL. This website does not see or store what you enter." Links to Microsoft's privacy statement. **Why:** authors are entering personal data on a third-party site and should know who holds it. Kept under V21 because this is the page about submission, where the rule allows behaviour people need explained.
+6. Security note (threat model T2): "This website never asks for a password. Submit only through the form linked on this page, on forms.cloud.microsoft, and ignore emails that ask you to submit anywhere else." The address is derived from the active submission URL, so it reads cmt3.research.microsoft.com once CMT is live. **Why:** phishing emails aimed at authors are common, and this page is where an author checks before submitting. Kept under V21 for the same reason as the note above.
+7. Full-paper section: the to-be-announced paragraph until 25 Jan 2027 ("Guidelines are sent with the acceptance notice and published here"). **Why:** accepted authors look here next.
+8. CMT acknowledgement (required by Microsoft when CMT is used): the English sentence from v4 §cmt-requirements, shown on both language versions (Microsoft's wording, `lang="en"` inside the Arabic page). Hidden while the system is Forms. **Why:** a condition of using CMT.
+9. Help: a "Contact" heading and the email as a `mailto:` link, with no sentence introducing it. **Why:** a stuck submitter needs a person.
 
 ## Key dates `/ar/dates/`, `/en/dates/`
 
@@ -99,7 +100,7 @@ Launch: the to-be-announced paragraph: "Keynote speakers are announced once conf
 
 ## Partners and journals `/ar/partners/`, `/en/partners/` (to be announced)
 
-Launch: v4 §partnerships bullets 2–4 as text + the to-be-announced paragraph. **Why:** authors want to know where accepted papers can be published. Filled: logo grid (SVG, monochrome navy, equal optical size, linked to the partner's site with the domain shown on hover/focus) and a journals list (name, publisher, ISSN, free or supported publication).
+Launch: v4 §partnerships bullets 2–4 as text + the to-be-announced paragraph. **Why:** authors want to know where accepted papers can be published. Filled: logo grid (SVG, monochrome navy, equal optical size, each linked to the partner's site; the `alt` names the partner, and nothing appears on hover) and a journals list (name, publisher, ISSN, free or supported publication).
 
 ## Venue and travel `/ar/venue/`, `/en/venue/`
 
@@ -114,16 +115,16 @@ Launch: v4 §partnerships bullets 2–4 as text + the to-be-announced paragraph.
 1. H1 "التسجيل للحضور / Register to attend". **Why:** names the task.
 2. Who registers here: people attending without presenting. Authors do not register separately; their submission is their registration. **Why:** stops authors from registering twice.
 3. Attendance is free. **Why:** the first question a would-be attendee has.
-4. Launch state: the to-be-announced paragraph "Registration opens once the organizers confirm the form. Write to us with questions." plus the contact email. When O7 is ready: primary button to the organizers' Microsoft Form + domain line + "What happens next" (confirmation email, QR badge at the door; wording from the organizers). **Why:** the page's one action, available as soon as it is real.
+4. Launch state: the to-be-announced paragraph "Registration opens once the organizers confirm the form." plus the contact email as a `mailto:` link. When O7 is ready: primary button "Register to attend" / «سجّل للحضور» to the organizers' Microsoft Form, with no caption under it, and a short "On the day" paragraph after it (confirmation email, QR badge at the door; wording from the organizers). **Why:** the page's one action, available as soon as it is real; the badge facts are what an attendee needs at the door, so they belong on this page (V21 allows it) but not on the button.
 5. Privacy line as on Submit. **Why:** registrants enter personal data on a third-party form.
 
 ## Contact `/ar/contact/`, `/en/contact/`
 
-Email `conferences@iul.edu.lb` as a `mailto:` link (no copy button, V19). No phone line until a number is approved (V18). Postal address of IUL. Response expectation ("We reply within 3 working days") only if the organizers commit to it. No contact form (the site collects no data). **Why:** authors and attendees with a question need a person, and an address on the `iul.edu.lb` domain helps show the site is genuine.
+Email `conferences@iul.edu.lb` as a `mailto:` link, with no sentence introducing it (no copy button, V19; no "please use this address", V21). No phone line until a number is approved (V18). Postal address of IUL. Response expectation ("We reply within 3 working days") only if the organizers commit to it. No contact form (the site collects no data). **Why:** authors and attendees with a question need a person, and an address on the `iul.edu.lb` domain helps show the site is genuine.
 
 ## Appel à communications `/fr/` (French)
 
-One page, `lang="fr" dir="ltr"`, Latin typography (IBM Plex Sans + IBM Plex Serif, per [design-system.md §3](../design/design-system.md)). Sections: title and dates; short invitation; the central question; 6 themes with full sub-topics; conditions; abstract requirements; key dates; submit button + domain line; contact. The same components and rules as the Arabic and English pages. Header shows only the logo, "Version française de l'appel à communications", and links to العربية and English. Text from the organizers (PRD O2); until it arrives, the page is not published (a missing page is better than machine translation for a scholarly call). **Why:** French is one of the 3 paper languages, and francophone authors read the call in French.
+One page, `lang="fr" dir="ltr"`, Latin typography (IBM Plex Sans + IBM Plex Serif, per [design-system.md §3](../design/design-system.md)). Sections: title and dates; short invitation; the central question; 6 themes with full sub-topics; conditions; abstract requirements; key dates; submit button; contact. The same components and rules as the Arabic and English pages. Header shows only the seal, the logo and links to العربية and English; the H1 "Appel à communications" says what the page is, so no line in the header repeats it (V21). Text from the organizers (PRD O2); until it arrives, the page is not published (a missing page is better than machine translation for a scholarly call). **Why:** French is one of the 3 paper languages, and francophone authors read the call in French.
 
 ## 404
 
