@@ -212,6 +212,23 @@ describe('urls', () => {
     expect(rulesOf(inHead(`<meta http-equiv="refresh" content="${content}">`))).toEqual(['external-host']);
   });
 
+  // Browsers strip leading C0 control characters (U+0000 to U+001F) before parsing a URL, so a
+  // control character in front of `//host` still leaves the site.
+  const CONTROL_PREFIXES = [
+    ['an escaped U+0001', '&#1;'],
+    ['a literal U+001F', '\u001F'],
+  ];
+
+  it.each(CONTROL_PREFIXES)('external-host and external-rel fail on a link prefixed with %s', (_, prefix) => {
+    expect(rulesOf(inBody(`<a href="${prefix}//evil.example/x">x</a>`))).toEqual(['external-host', 'external-rel']);
+  });
+
+  it.each(CONTROL_PREFIXES)('external-host fails on a meta refresh prefixed with %s', (_, prefix) => {
+    expect(rulesOf(inHead(`<meta http-equiv="refresh" content="0; url=${prefix}//evil.example/">`))).toEqual([
+      'external-host',
+    ]);
+  });
+
   it('accepts a relative meta refresh', () => {
     expect(check(inHead('<meta http-equiv="refresh" content="0; url=ar/">'))).toEqual([]);
   });
