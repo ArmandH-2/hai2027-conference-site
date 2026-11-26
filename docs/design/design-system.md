@@ -48,6 +48,8 @@ Navy carries text and structure, `--action` is the one colour for everything cli
 | `--action` | `#0B7166` | Buttons, links, current-page underline | The only colour that means "act". Logo teal darkened to pass AA for small text | 5.6:1; white on it 5.9:1 |
 | `--action-hover` | `#0F2A47` | Hover/pressed action | Moves toward ink, stays AA | white on it 14.6:1 |
 | `--action-on-navy` | `#4FC3B3` | Primary button on navy | | 6.8:1 on navy; navy text on it 6.8:1 |
+| `--on-navy` | `#FFFFFF` (dark: `#FFFFFF`) | Text on navy surfaces (submission block, footer) | Named so no component hard-codes white | 14.6:1 on `#0F2A47`; 14.3:1 on the dark block `#132B47` |
+| `--on-action` | `#FFFFFF` (dark: `#0B1726`) | Text on `--action` (filled buttons) | The dark theme's action colour is light, so its text flips to dark | 5.9:1 on `#0B7166`; dark: 8.4:1 on `#4FC3B3` |
 | `--gold` | `#C9A24A` | The sun-dot inside the mark, nothing else | The mark's "human core". The SVG carries it as supplied; no CSS rule outside the logo uses it | decorative only, never text |
 | `--gold-on-navy` | `#D9B866` | The sun-dot when the mark sits on navy or the dark theme | Same rule | decorative only, never text |
 | `--line` | `#DCE3E8` | Hairlines, table rules, the bordered notice box | Decorative; meaning never depends on it | n/a |
@@ -72,7 +74,7 @@ Semantic colours (success/error) are not needed: the site has no forms. Status i
 
 Decided 26 Nov 2026 (open question 1 in the [audit](anti-slop-audit-2026-11-26.md)): IBM Plex replaces Noto Kufi Arabic and Inter. The logo lockups keep their outlined lettering; on screen the header uses the letter-free mark plus live text, so no page mixes the two. Share cards are generated in Plex.
 
-All three families are open source (SIL OFL), actively maintained (IBM for Plex, Google for Noto), and available on Fontsource for self-hosting ([ADR 0004](../architecture/adr/0004-font-hosting.md)).
+All four families (Plex Sans Arabic, Plex Sans, Plex Serif, Noto Naskh Arabic) are open source (SIL OFL), actively maintained (IBM for Plex, Google for Noto), and available on Fontsource for self-hosting ([ADR 0004](../architecture/adr/0004-font-hosting.md)).
 
 Scale (ratio 1.25, root 16 px), 6 sizes per script:
 

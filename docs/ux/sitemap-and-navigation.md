@@ -58,7 +58,7 @@ Why this shape:
 
 ## Header (every page)
 
-The IUL seal, the conference mark and the live title, the language links at the header's end, and the navigation. The language links show at every width, so a visitor in the wrong language can switch from the first screen; below 480 px only the other site language shows (English on Arabic pages, العربية on English pages) and Français moves into the menu.
+The IUL seal, the conference mark and the live title, the language links at the header's end, and the navigation. The language links show at every width, beside the Menu control on narrow screens, so a visitor in the wrong language can switch from the first screen. The live title shows from 768 px.
 
 There is no "official website" strip (removed 26 Nov 2026, [rulebook V21](../design/anti-slop-rules.md)). A cloned site copies such a sentence word for word, so it tells a visitor nothing the browser's address bar doesn't. Why that is acceptable for security: [threat model T2](../architecture/threat-model.md).
 
@@ -75,12 +75,14 @@ There is no "official website" strip (removed 26 Nov 2026, [rulebook V21](../des
 1. About line: full conference title, IUL, dates.
 2. Full site map (all pages, both groups): this is also the no-JS navigation.
 3. Contact: the heading "Contact" / «تواصل» and `conferences@iul.edu.lb` as a `mailto:` link. No sentence introducing the address (V21), no copy button (V19), and no phone line until a number is approved (V18). Same position on every page (WCAG 2.2 *Consistent Help*).
-4. Legal line: "© 2027 Islamic University of Lebanon". The site's privacy facts are recorded in the [architecture overview](../architecture/overview.md), not narrated in the footer (V21).
+4. Arabic footer only: the tagline «معرفة تتجدّد… وإنسانية تقود» (design-system §1).
+5. Legal line: "© 2027 Islamic University of Lebanon". The site's privacy facts are recorded in the [architecture overview](../architecture/overview.md), not narrated in the footer (V21).
 
 ## Persistent "dates + submit" element
 
 Taken from CSNet's always-visible important-dates box, adapted:
 - **Home, desktop:** the navy submission block in the hero (status sentence with the deadline and, at most, a small days-left note; submit button; link to the full call).
 - **Inner pages, desktop ≥ 960 px:** a compact version of the same block in a side column on *Call for papers*, *Submit* and *Dates*. Other pages rely on the Submit item in the navigation.
-- **All pages, below 960 px:** a sticky bottom bar with the next deadline and the submit button. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*). On Home the bar stays hidden while the submission block is on screen or still below it (a small script; without JavaScript the bar always shows).
+- **Where each submit control goes:** The sticky bar and the nav's Submit item go to the Submit page; the submission block's button goes straight to the form.
+- **All pages, below 960 px:** a sticky bottom bar with the next deadline and a link to the Submit page. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*). On Home the bar stays hidden while the submission block is on screen or still below it (a small script; without JavaScript the bar always shows).
 - The element always describes the **next** milestone: before 12 Jan it is the abstract deadline; after 25 Jan it becomes the full-paper deadline (accepted authors only); after 1 Mar it becomes "See the program".

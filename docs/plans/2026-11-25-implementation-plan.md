@@ -8,7 +8,7 @@
 
 **Tech stack:** Astro 7.4, TypeScript strict, Tailwind CSS 4.3 on native HTML (no component library), `@tabler/icons` 3.53, Fontsource 5.3 files through the Astro Fonts API, pnpm 10, Node 24 LTS; Vitest 5, Playwright 1.65, `@axe-core/playwright` 4.14, `@lhci/cli` 0.16, linkinator 8, cheerio.
 
-**Spec:** [`docs/product/prd.md`](../product/prd.md), [`docs/ux/`](../ux/), [`docs/design/design-system.md`](../design/design-system.md), [`docs/architecture/`](../architecture/). Binding for all UI and copy: [`docs/design/anti-slop-rules.md`](../design/anti-slop-rules.md). Content source of truth: the organizers' v4 draft (`Artifcats/drafts/v4-latest-2026-11-24.html`, outside the repo). Visual reference: the revised mocks once approved; the 25 Nov mocks in [`docs/design/mocks/`](../design/mocks/) are superseded ([audit](../design/anti-slop-audit-2026-11-26.md)).
+**Spec:** [`docs/product/prd.md`](../product/prd.md), [`docs/ux/`](../ux/), [`docs/design/design-system.md`](../design/design-system.md), [`docs/architecture/`](../architecture/). Binding for all UI and copy: [`docs/design/anti-slop-rules.md`](../design/anti-slop-rules.md). Content source of truth: the organizers' v4 draft (`Artifcats/drafts/v4-latest-2026-11-24.html`, outside the repo). Visual reference: the mocks approved on 26 Nov 2026, `docs/design/mocks/home-{ar,en}-1280.jpg` and `home-{ar,en}-360.jpg`, with [`mocks/REPORT.md`](../design/mocks/REPORT.md) (they replaced the 25 Nov mocks, which failed the [audit](../design/anti-slop-audit-2026-11-26.md)).
 
 ## Decisions taken before execution (owner, 25 Nov 2026)
 
@@ -120,7 +120,7 @@ Why one catch-all route: the page list exists once (`PAGES`), and the navigation
 
 - [ ] **Step 1:** write `package.json` by hand (no starter template, so nothing arrives that we didn't choose): `"type": "module"`, `"packageManager": "pnpm@10.34.6"`, `"engines": {"node": ">=24"}`, scripts `dev`, `build` = `astro check && astro build && node scripts/check-dist.ts`, `preview`, `test` = `vitest run`, `e2e` = `playwright test`. Install exact versions (`pnpm add -E`): astro, @astrojs/check, typescript, tailwindcss, @tailwindcss/vite, @tabler/icons, @fontsource/noto-kufi-arabic, @fontsource-variable/noto-naskh-arabic, @fontsource-variable/inter, @fontsource/source-serif-4; dev: vitest, @playwright/test, @axe-core/playwright, @lhci/cli, linkinator, cheerio, lefthook.
 - [ ] **Step 2:** `pnpm-workspace.yaml`: `minimumReleaseAge: 4320` (three days: most malicious package versions are caught and pulled within hours to days), `onlyBuiltDependencies: [esbuild, sharp, lefthook]`.
-- [ ] **Step 3:** `astro.config.mjs` with the global-constraint values, `site: 'https://iul.edu.lb'`, `i18n: { locales: ['ar','en'], defaultLocale: 'ar', routing: { prefixDefaultLocale: false } }`, `vite.plugins: [tailwindcss()]`. `tsconfig.json` extends `astro/tsconfigs/strictest`.
+- [ ] **Step 3:** `astro.config.mjs` with the global-constraint values, `site: 'https://iul.edu.lb'`, `i18n: { locales: ['ar','en'], defaultLocale: 'ar', routing: { prefixDefaultLocale: false } }` (superseded by Task 1.4b: `prefixDefaultLocale: true`), `vite.plugins: [tailwindcss()]`. `tsconfig.json` extends `astro/tsconfigs/strictest`.
 - [ ] **Step 4:** `.gitattributes` = `* text=auto eol=lf` plus binary types; renormalize once (`git add --renormalize .`). `.node-version` = `24`.
 - [ ] **Step 5:** Verify: `pnpm build` (check-dist stubbed to exit 0 until Task 1.7) writes `dist/index.html`; `pnpm preview` serves it at `http://localhost:4321/conferences/hai2027/`.
 - [ ] **Step 6:** Commit `build: scaffold Astro static site with pnpm and strict TypeScript`.
@@ -207,7 +207,7 @@ expect(panelState(new Date('2027-03-20T08:00:00Z'), m)).toBe('past');
 
 **Interfaces (produces):**
 - `type SiteLocale = 'ar' | 'en'`; `PAGES = ['home','call-for-papers','submit','dates','program','keynotes','committees','partners','venue','attend','contact'] as const`; `type PageId = typeof PAGES[number]`.
-- `pagePath(locale: SiteLocale, page: PageId, hash?: string): string` → `pagePath('ar','home')` = `/conferences/hai2027/`, `pagePath('en','dates')` = `/conferences/hai2027/en/dates/`, `pagePath('en','venue','remote')` = `/conferences/hai2027/en/venue/#remote`. Reads the base from `import.meta.env.BASE_URL`, so a new `base` needs no code change.
+- `pagePath(locale: SiteLocale, page: PageId, hash?: string): string` → `pagePath('ar','home')` = `/conferences/hai2027/` (superseded by Task 1.4b: now `/conferences/hai2027/ar/`), `pagePath('en','dates')` = `/conferences/hai2027/en/dates/`, `pagePath('en','venue','remote')` = `/conferences/hai2027/en/venue/#remote`. Reads the base from `import.meta.env.BASE_URL`, so a new `base` needs no code change.
 - `FR_PATH = '/conferences/hai2027/fr/'` and `FR_PUBLISHED = false` (flipped when O2 arrives).
 - `staticPaths(): { params: { path: string | undefined }; props: { locale: SiteLocale; page: PageId } }[]` for `getStaticPaths`.
 
@@ -289,7 +289,7 @@ Covers: skip link, language names, the language-suggestion link ("Read this page
 
 **Files:** `src/components/layout/{LanguageLinks,SkipLink}.astro`, `tests/e2e/language.spec.ts`.
 
-- No official strip (rulebook V21; threat model T2). Language links sit at the header's end at every width (below 480 px only the other site language; Français moves into the menu). Language links: Arabic pages show `English · Français`, English pages `العربية · Français`; each link has `lang` and `hreflang`; the Français link renders only when `FR_PUBLISHED`. Switching keeps the page (`pagePath(other, page)`).
+- No official strip (rulebook V21; threat model T2). Language links sit at the header's end at every width, beside the Menu control on narrow screens. Language links: Arabic pages show `English · Français`, English pages `العربية · Français`; each link has `lang` and `hreflang`; the Français link renders only when `FR_PUBLISHED`. Switching keeps the page (`pagePath(other, page)`).
 - Language suggestion (Arabic pages only, ADR 0002 amendment): `src/scripts/lang-suggest.ts` shows one plain link "Read this page in English" (`lang="en"`) to the `/en/` twin, with a text dismiss button, only when `navigator.languages` puts English before Arabic. External script, no storage, inside the JS budget, no icon or banner styling. e2e: an Arabic page with browser locale `en-US` shows it and dismiss hides it; with `ar-LB` nothing shows; English pages never show it; with JavaScript off nothing shows.
 - [ ] e2e: from `/ar/dates/` the English link goes to `/en/dates/` and back; on `/en/` no font request URL contains `arabic` (review focus 4).
 - [ ] Commit `feat(layout): add language links, language suggestion and skip link`.
@@ -298,7 +298,7 @@ Covers: skip link, language names, the language-suggestion link ("Read this page
 
 **Files:** `src/components/layout/{SiteHeader,MainNav,MobileMenu}.astro`, `src/scripts/{disclosure,menu}.ts`, `public/brand/{iul-seal.*,hai2027-mark.svg}`, `tests/e2e/navigation.spec.ts`.
 
-- Header: IUL seal (raster as supplied, until O3 brings a vector; explicit `width`/`height`, `alt` "Islamic University of Lebanon" in the page language), then the 2.3 KB mark (copied from the logo kit, unmodified) plus the live short name from 480 px, and the language links at the header's end; desktop (≥ 1140 px) shows the seven nav items; there is no separate header submit button (owner decision, 26 Nov 2026): the nav's Submit item is the header's only submit entry. The seal is clipped to its disc in CSS (design-system §1).
+- Header: IUL seal (raster as supplied, until O3 brings a vector; explicit `width`/`height`, `alt` "Islamic University of Lebanon" in the page language), then the 2.3 KB mark (copied from the logo kit, unmodified) plus the live title from 768 px, and the language links at the header's end; desktop (≥ 1140 px) shows the seven nav items; there is no separate header submit button (owner decision, 26 Nov 2026): the nav's Submit item is the header's only submit entry. The seal is clipped to its disc in CSS (design-system §1).
 - Disclosure menus (About, Attend): `<button aria-expanded aria-controls>`, toggle on click/Enter/Space, Esc closes and returns focus; no hover-open. `aria-current="page"` with a 2 px `--action` underline.
 - Below 1140 px: "Menu / القائمة" button opens a native `<dialog>` via `showModal()`; without JS the button is a link to `#site-map`.
 - [ ] e2e (Chromium and WebKit): Tab reaches the About button, Enter expands, Esc collapses with focus on the button; at 360 px the dialog opens, traps focus, Esc closes, focus returns to the menu button; current page has `aria-current`.
@@ -347,7 +347,7 @@ Covers: skip link, language names, the language-suggestion link ("Read this page
 **Files:** `src/components/{DefinitionList,ThemeList,DatesTable,Notice,TbaParagraph,LastUpdated}.astro`.
 
 - `DefinitionList` `{ items: { term, value }[] }`: a `<dl>` for the hero facts (Date / Venue / Fees / Paper languages), no icons.
-- `ThemeList` `{ themes, locale }`: a `<ul>` of native `<details>`, 2 columns from 768 px; each summary is the official ordinal and title from v4 («المحور الأول: …» / "Theme 1: …"), each body the full sub-topic list; forced open in print.
+- `ThemeList` `{ themes, locale }`: a `<ul>` of native `<details>`, one column at every width; each summary is the official ordinal and title from v4 («المحور الأول: …» / "Theme 1: …"), each body the full sub-topic list; forced open in print.
 - `DatesTable` `{ dates, locale }`: a `<table>` with `<th scope="col">` Date / What happens and `<time>` cells; the next milestone's row bold with the visible word "next", from `daysUntil` at build plus `data-show-*` hooks for the client.
 - `Notice` `{ bordered?: boolean }`: a plain paragraph (key clause in `<strong>`), or a full 1 px `--line` box with 8 px radius when `bordered`; no side stripe, no tint. `TbaParagraph` `{ what, when?: string }`: one plain paragraph with the date or "once confirmed", then the contact email as a `mailto:` link; no card, pill or dashed border. `LastUpdated` (`updated` date via `formatDate`).
 - [ ] Commit `feat(components): add definition list, theme list, dates table, notice and to-be-announced paragraph`.
@@ -361,7 +361,7 @@ Covers: skip link, language names, the language-suggestion link ("Read this page
 
 ### Task 3.4: verify Home
 
-- [ ] Screenshots at the four widths × AR/EN × two engines against the revised Home mocks once approved (the 25 Nov `home-*.jpg` files are superseded); fix differences that aren't deliberate.
+- [ ] Screenshots at the four widths × AR/EN × two engines against the approved mocks `docs/design/mocks/home-{ar,en}-1280.jpg` and `home-{ar,en}-360.jpg`; fix differences that aren't deliberate.
 - [ ] Rulebook §5 checks on Home (rulebook pass with zero hits, zoom-out, logo-swap, value inventory, side-by-side with 2 reference sites); results in the PR description.
 - [ ] Chrome DevTools MCP Lighthouse (mobile) on `/ar/` and `/en/`: budgets met, LCP ≤ 2.5 s; axe zero; `/impeccable critique` and `/impeccable audit` on Home, fix what matters.
 - [ ] `/code-review`, `/security-review`; PR "Milestone 3: Home"; report with screenshots; merge on OK.
