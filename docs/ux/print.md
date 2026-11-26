@@ -5,7 +5,7 @@ Academics print calls for papers, annotate them and pin them on department board
 ## Rules (`@media print`, one stylesheet section)
 
 - **Page:** `@page { size: A4; margin: 18mm 16mm; }`. Black text on white; no background colours or shadows (they waste toner and many printers drop them anyway).
-- **Hide:** official strip, navigation, language links, sticky submit bar, the side column (compact submission block), "On this page" list.
+- **Hide:** navigation, language links, sticky submit bar, the side column (compact submission block), "On this page" list.
 - **Keep and reformat:**
   - A print header: logo mark (navy, 18 mm wide), conference title, dates and venue.
   - The full content of all 6 themes (`<details>` are forced open).

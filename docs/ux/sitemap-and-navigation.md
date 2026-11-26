@@ -43,7 +43,7 @@ Seven items, two of them disclosure menus. Order is the order an author needs th
 | 6 | الحضور ▾ | Attend ▾ | Register to attend · Venue and travel · Remote participation (`/venue/#remote`) |
 | 7 | تواصل | Contact | `/contact/` |
 
-Plus, always reachable: the **Submit** item in the navigation (the header's only submit entry, decided 26 Nov 2026), the **sticky submit bar** below 960 px (on Home only once the submission block has scrolled away), and the **language links** in the official strip.
+Plus, always reachable: the **Submit** item in the navigation (the header's only submit entry, decided 26 Nov 2026), the **sticky submit bar** below 960 px (on Home only once the submission block has scrolled away), and the **language links** in the header.
 
 Why this shape:
 - CSNet's eight flat items work in English; Arabic labels run wider than their English twins, so eight flat items overflow before 1140 px. Grouping the three "who is involved" pages under *About* and the three "being there" pages under *Attend* keeps seven top-level targets.
@@ -56,9 +56,11 @@ Why this shape:
 - **Current page:** `aria-current="page"` and a 2 px underline in `--action`, the same colour as every link. Gold stays inside the logo ([anti-slop rules](../design/anti-slop-rules.md) §3).
 - **No JavaScript:** desktop disclosure lists render expanded under their headings in the footer sitemap; the menu button links to the footer sitemap (`#site-map`). Nothing is unreachable without JS.
 
-## Official strip (top of every page)
+## Header (every page)
 
-A thin band above the header: the sentence "Official conference website on the Islamic University of Lebanon domain **iul.edu.lb**" and the language links. It tells visitors which domain to trust before they reach any submit button ([threat model T2](../architecture/threat-model.md)). Pattern taken from the UAE government design system. No shield or other icon: the sentence does the job, and an icon beside a fact is ornament (rulebook V9). Below 480 px it is one short line: "Official site on **iul.edu.lb**" / «الموقع الرسمي على iul.edu.lb», with the language links on the same line.
+The IUL seal, the conference mark and the live title, the language links at the header's end, and the navigation. The language links show at every width, so a visitor in the wrong language can switch from the first screen; below 480 px only the other site language shows (English on Arabic pages, العربية on English pages) and Français moves into the menu.
+
+There is no "official website" strip (removed 26 Nov 2026, [rulebook V21](../design/anti-slop-rules.md)). A cloned site copies such a sentence word for word, so it tells a visitor nothing the browser's address bar doesn't. Why that is acceptable for security: [threat model T2](../architecture/threat-model.md).
 
 ## Language switch
 
@@ -66,19 +68,19 @@ A thin band above the header: the sentence "Official conference website on the I
 - Switching keeps the visitor on the same page (`/ar/dates/` ↔ `/en/dates/`). The French link always goes to `/fr/`.
 - No automatic redirect by browser language: a Lebanese reader with an English-language phone may still want Arabic, redirects break shared links, and Google's multilingual guidance advises against them.
 - **The site root.** `/conferences/hai2027/` is a minimal page that sends visitors to `/ar/`: `<meta http-equiv="refresh" content="0; url=ar/">`, a canonical link to `/ar/`, `noindex`, and a plain bilingual link for anyone whose browser ignores the refresh. It carries the same CSP as every page and needs no server configuration. If IUL IT can configure a server redirect (PRD O1), a 301 from `/` to `/ar/` replaces it.
-- **One quiet suggestion, Arabic pages only.** When the browser's preferred languages (`navigator.languages`) put English before Arabic, Arabic pages show one line of plain text under the official strip: "This page is also available in English" (`lang="en"`), linking to the twin `/en/` page, with a text button to dismiss it. No banner, card, pill or icon (rulebook V1–V9). English pages show no suggestion. The dismissal is not remembered: the site stores nothing in the browser, so the line can reappear on the next page. Without JavaScript nothing shows; the language links in the strip are always there.
+- **One quiet suggestion, Arabic pages only.** When the browser's preferred languages (`navigator.languages`) put English before Arabic, Arabic pages show one plain link under the header, "Read this page in English" (`lang="en"`), to the twin `/en/` page, with a text button to dismiss it. The link names the action instead of describing the site (V21). No banner, card, pill or icon (rulebook V1–V9). English pages show no suggestion. The dismissal is not remembered: the site stores nothing in the browser, so the line can reappear on the next page. Without JavaScript nothing shows; the language links in the header are always there.
 
 ## Footer (every page)
 
 1. About line: full conference title, IUL, dates.
 2. Full site map (all pages, both groups): this is also the no-JS navigation.
-3. Contact: `conferences@iul.edu.lb` as a `mailto:` link. No copy button (rulebook V19) and no phone line until a number is approved (V18). Same position on every page (WCAG 2.2 *Consistent Help*).
-4. Legal line: "© 2027 Islamic University of Lebanon. This site collects no personal data and sets no cookies."
+3. Contact: the heading "Contact" / «تواصل» and `conferences@iul.edu.lb` as a `mailto:` link. No sentence introducing the address (V21), no copy button (V19), and no phone line until a number is approved (V18). Same position on every page (WCAG 2.2 *Consistent Help*).
+4. Legal line: "© 2027 Islamic University of Lebanon". The site's privacy facts are recorded in the [architecture overview](../architecture/overview.md), not narrated in the footer (V21).
 
 ## Persistent "dates + submit" element
 
 Taken from CSNet's always-visible important-dates box, adapted:
-- **Home, desktop:** the navy submission block in the hero (status sentence with the deadline and, at most, a small days-left note; submit button; destination domain; link to the full call).
+- **Home, desktop:** the navy submission block in the hero (status sentence with the deadline and, at most, a small days-left note; submit button; link to the full call).
 - **Inner pages, desktop ≥ 960 px:** a compact version of the same block in a side column on *Call for papers*, *Submit* and *Dates*. Other pages rely on the Submit item in the navigation.
 - **All pages, below 960 px:** a sticky bottom bar with the next deadline and the submit button. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*). On Home the bar stays hidden while the submission block is on screen or still below it (a small script; without JavaScript the bar always shows).
 - The element always describes the **next** milestone: before 12 Jan it is the abstract deadline; after 25 Jan it becomes the full-paper deadline (accepted authors only); after 1 Mar it becomes "See the program".

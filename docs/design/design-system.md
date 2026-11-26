@@ -15,11 +15,12 @@ Precedence when this document is silent: the rulebook, then the logo kit (`hai20
 Decision (approved by B2, 25 Nov 2026): the conference is an **endorsed sub-brand** of the Islamic University of Lebanon. It keeps its own identity, and the university's ownership is visible on every page.
 
 - **Own identity:** the "Quill & Circuit" logo kit was approved by the organizers. Its navy and teal set the site palette, its gold stays inside the mark, and its typography lives on in the lockups used for print and social media (the site itself sets text in IBM Plex, §3). A conference with its own mark is easier to recognise in calls, share cards and printed material than one dressed only in the university's look.
-- **University endorsement, in four places:**
+- **University endorsement, in three places:**
   1. The IUL seal comes **first** in the header, before the conference mark.
-  2. The official strip on every page names the `iul.edu.lb` domain.
-  3. The footer carries the university's name and copyright.
-  4. The site is served from `iul.edu.lb/conferences/hai2027/`.
+  2. The footer carries the university's name and copyright.
+  3. The site is served from `iul.edu.lb/conferences/hai2027/`, which the browser's address bar shows on every page.
+
+  An "official website" strip was dropped on 26 Nov 2026 (rulebook V21): a clone copies such a sentence word for word, so it proves nothing. The address bar and the organizers' announcements carry that job ([threat model T2](../architecture/threat-model.md)).
 - **Colour kinship, not identity:** the conference navy (`#0F2A47`) is in the same blue family as the IUL seal's blue but is not the same colour. The two sit side by side without clashing, and the conference does not pretend to be the university's main site.
 - **Seal usage:** the seal is used as supplied, never recoloured, cropped or redrawn. If IUL has brand guidelines for the seal (clear space, minimum size, approved colour versions), the header and footer must follow them (PRD O10).
 - **Seal on dark backgrounds (interim, 26 Nov 2026):** the supplied JPEG has a white square background, so the header clips it to its own disc in CSS (`clip-path: circle(46% at 50% 49.4%)`, measured on the 447 px source so no white ring shows at 1x or 2x). The image file itself is not changed. The official vector or transparent file replaces it when IUL supplies it (PRD O3, O10).
@@ -40,7 +41,7 @@ Navy carries text and structure, `--action` is the one colour for everything cli
 |---|---|---|---|---|
 | `--paper` | `#FAF8F3` | Page background | Slightly warm white: reads like paper, less glare than pure white for long reading | n/a |
 | `--surface` | `#FFFFFF` | Header, open disclosure menu, menu dialog | Lifts the floating parts off paper | n/a |
-| `--tint` | `#F1F4F6` | Official strip, hover background | Navy-biased neutral | n/a |
+| `--tint` | `#F1F4F6` | Hover background | Navy-biased neutral | n/a |
 | `--ink` | `#17242E` | Body text | Softer than black, less halation | 14.9:1 |
 | `--heading` / `--navy` | `#0F2A47` | Headings, submission block, footer | Logo ink | 13.7:1 (14.6 on white) |
 | `--muted` | `#5B6B78` | Metadata a reader can skip ("Last updated") | Rulebook V16: never for anything the reader needs | 5.2:1 |
@@ -117,8 +118,8 @@ Base: native HTML elements styled with our tokens through Tailwind, and no compo
 | Component | Built from | States / variants | Notes |
 |---|---|---|---|
 | Button | `<a>` for links, `<button>` for actions, our classes | primary (action), secondary (outline), on-navy (action-on-navy); hover, pressed, focus | Min height 48 px; one primary per view; no arrows |
-| ExternalAction | Button + caption | n/a | Always shows "Opens … on **{domain}**"; domain derived from the URL, not typed by hand |
-| SubmissionBlock | ours | open, closed, next milestone; full (Home) and compact (side column, sticky bar) | The page's one bold object. Navy, 8 px radius, no shadow. Contents in order: one status sentence (with at most a small "(N days left)" in body size), the primary button, the domain line, one text link. No pill, no display number. |
+| ExternalAction | Button | n/a | A plain button link to an external system. No caption under it (V21). At build it asserts the URL's hostname is on the allowlist, so a wrong link fails the build |
+| SubmissionBlock | ours | open, closed, next milestone; full (Home) and compact (side column, sticky bar) | The page's one bold object. Navy, 8 px radius, no shadow. Contents in order: one status sentence (with at most a small "(N days left)" in body size), the primary button "Submit an abstract" / «تقديم ملخص», one text link. No pill, no display number, no caption under the button. |
 | DefinitionList | ours (`<dl>`) | n/a | Hero facts: Date, Venue, Fees, Paper languages. Term in the display face, value in body colour at body size. No icons. |
 | DatesTable | native `<table>` | next milestone | A real `<table>`: columns Date and What happens, `<th scope="col">`, each date in `<time datetime>`. The next milestone's row is bold and carries the visible word "next" («التالي») so the state does not rest on weight alone. Computed at build, updated by the schedule script. |
 | ThemeList | ours (`<ul>` of native `<details>`) | closed, open | The 6 themes in one column at every width. Summary: the official ordinal and title (v4 wording, «المحور الأول: …» / "Theme 1: …"). Body: the full sub-topic list. Forced open in print. |
@@ -128,11 +129,11 @@ Base: native HTML elements styled with our tokens through Tailwind, and no compo
 | Table | native `<table>` | n/a | DatesTable, Program, committee on desktop |
 | Mobile menu | native `<dialog>`, full-height panel | n/a | Focus trap and Esc from the platform |
 | Disclosure nav | APG disclosure pattern (our component) | collapsed, expanded | No hover-open |
-| SiteHeader, OfficialStrip, LanguageLinks, SiteFooter | ours | current page | Current page: 2 px `--action` underline plus `aria-current` |
+| SiteHeader, LanguageLinks, SiteFooter | ours | current page | Current page: 2 px `--action` underline plus `aria-current`. The language links sit in the header |
 | LegalArticles | ours (`<ol>`, list markers off) | n/a | The legal number is the item's own opening text, inline: «المادة الأولى.» / "Article 1." Not a label above the item. |
 | Verse | ours (`<figure>`) | n/a | Al-Mutanabbi on Call for papers |
 
-Removed on 26 Nov 2026 (rulebook V1 to V7, V19): Status pill, Card, Notice with a side stripe, ThemeCard, Steps, Timeline, CopyText.
+Removed on 26 Nov 2026 (rulebook V1 to V7, V19): Status pill, Card, Notice with a side stripe, ThemeCard, Steps, Timeline, CopyText. Removed later the same day (V21): OfficialStrip and the domain caption under external buttons.
 
 ## 7. Imagery and illustration
 

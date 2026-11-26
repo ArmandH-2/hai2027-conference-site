@@ -38,6 +38,7 @@ For every element (section, label, icon, colour, border, animation, sentence), w
 | V18 | Fake or unsourced content: numbers, testimonials, partner logos, "trusted by", placeholder names, lorem ipsum, invented phone numbers | Nothing until it's real and approved. An empty section is better than a made-up one. |
 | V19 | Cute affordances nobody asked for (a "Copy" button beside the email address, tooltips explaining obvious things) | A plain `mailto:` link. |
 | V20 | Mono font, all-caps labels or wide letter-spacing as a "technical" or "premium" costume | None. Our readers are humanities and law academics. |
+| V21 | **Narrating the interface or the site.** Saying what a control does when its label already says it ("Opens the form on…", "Click to…", "This button…", "Below you'll find…"); describing the site's own behaviour or nature in visible copy ("This site collects no personal data…", "Official website on…"); adding instructions to a self-evident action ("Please use the email address:") | The label names the action, and the action speaks for itself. Behaviour that people genuinely need explained goes on the page that is about it (the privacy notice, the submission guide), not on the control. |
 
 ## 3. Consistency limits (inconsistency reads as generated)
 
@@ -56,16 +57,17 @@ Every piece of English copy goes through the `humanizer` skill before merge. On 
 1. **No em dashes** (—). Use a comma, colon, full stop or parentheses. Same in Arabic.
 2. **Digits, not words** for counts and dates: "6 themes", not "Six conference themes". Better still: don't put counts in headings at all ("Themes").
 3. **Plain, specific headings** in sentence case: "Themes", "Key dates", "Submit an abstract", "Conditions". No slogans, no clever titles.
-4. **Buttons name the action and, for external systems, the destination**: "Submit an abstract (Microsoft Forms)". Never "Get started", "Learn more", "Explore", "Discover".
+4. **Buttons name the action**: "Submit an abstract". Never "Get started", "Learn more", "Explore", "Discover".
 5. **Banned words and shapes:** seamless, unlock, empower, leverage, journey, explore, discover, delve, landscape, pivotal, vibrant, cutting-edge, innovative, prestigious, distinguished, "not just X but Y", "whether you're X or Y", groups of three adjectives, rhetorical questions, "We are excited/proud to…".
 6. **No restating what the eye already sees** and no signposting ("Below you will find…", "In this section…").
 7. **Official text wins.** Conditions, themes, dates and committee names are quoted from the organizers' approved documents, not paraphrased. The English translation of official text is checked against the Arabic line by line.
 8. **Arabic:** formal Modern Standard Arabic as in the official call. No machine-sounding filler (for example «في ظل التطور المتسارع», «لا يخفى على أحد», «تجدر الإشارة إلى»). Any Arabic sentence not taken from an official document is reviewed by a native speaker on the web team before merge.
 9. **No hedging, no hype.** It reads like a university announcement, not a product launch.
+10. **No narrating the interface** (UX-writing guides call it redundant or self-evident help text). Don't tell people what a link or button will do, how the site behaves, or how to use an obvious control; they click and see. Explanations people need live on the page about that subject (V21).
 
 ## 5. Checks before any design or page is approved
 
-1. **Rulebook pass:** go through sections 2–4 item by item against the screenshot. List every hit. Zero hits to pass.
+1. **Rulebook pass:** go through sections 2–4 item by item against the screenshot. List every hit. Zero hits to pass. Read every line of visible copy for V21 (narrating the interface) on its own: it doesn't show up as a shape, so a visual scan misses it. Every reviewer prompt checks V21.
 2. **Impeccable:** detector hook clean, then `/impeccable critique` and `audit` on the page.
 3. **Humanizer** on all English copy; native-speaker read of all new Arabic copy.
 4. **Zoom-out test:** view the page at 25 %. If every section is the same grey block, the hierarchy is flat; fix it.
@@ -85,4 +87,7 @@ Every piece of English copy goes through the `humanizer` skill before merge. On 
 - [925 Studios: AI slop web design guide](https://www.925studios.co/blog/ai-slop-web-design-guide)
 - [Studio Maydit: vibe coded vs designed](https://studiomaydit.com/blog/vibe-coded-website-vs-designed)
 - [Noqode: 10 signs your design was made by AI](https://www.noqode.fr/en/blog/design-ia-generique)
+- [NSW Digital: content style guide, microcopy](https://www.digital.nsw.gov.au/delivery/digital-service-toolkit/resources/writing-content/content-style-guide/microcopy)
+- [Nielsen Norman Group: the 3 Cs of microcopy](https://www.nngroup.com/articles/3-cs-microcopy/)
+- [Smashing Magazine: how to improve microcopy, UX writing tips for non-UX writers](https://smashingmagazine.com/2024/06/how-improve-microcopy-ux-writing-tips-non-ux-writers)
 - Impeccable 4.11 craft floor ("eyebrow above a heading: a ban, not a default") and the humanizer skill (Wikipedia's "Signs of AI writing").
