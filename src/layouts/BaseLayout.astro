@@ -38,13 +38,9 @@ const alternates = twin
   : [];
 
 // Preview and temporary hosts must never be indexed (threat model T12).
-// The root page is never indexed either: the Arabic home is the page to find.
-const robots =
-  import.meta.env.PUBLIC_PREVIEW === '1'
-    ? 'noindex, nofollow'
-    : page === 'root'
-      ? 'noindex'
-      : 'index, follow';
+// The root page stays indexable: its canonical already sends search engines to the Arabic home, and a
+// noindex next to that canonical is a conflicting signal that may be carried over to the home itself.
+const robots = import.meta.env.PUBLIC_PREVIEW === '1' ? 'noindex, nofollow' : 'index, follow';
 ---
 
 <html lang={locale} dir={dir}>
