@@ -76,6 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      SITE_ORIGIN: http://localhost:4321/
       SITE_URL: http://localhost:4321/conferences/hai2027/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -91,12 +92,13 @@ jobs:
         run: |
           pnpm preview > "$RUNNER_TEMP/preview.log" 2>&1 &
           curl --silent --fail --retry 30 --retry-connrefused --retry-delay 1 --output /dev/null "$SITE_URL"
-      # Every built page is a starting point, so pages no link reaches yet are checked too. External hosts are
-      # skipped: the built-site guard already holds them to the allowlist, and their uptime is not ours to gate on.
+      # Every built page is a starting point, so pages no link reaches yet are checked too. Only other origins are
+      # skipped (the built-site guard holds them to the allowlist, and their uptime is not ours to gate on); a link
+      # that drops the base path stays on this origin and fails, because the preview server 404s outside the base.
       - name: Check internal links
         run: |
           mapfile -t pages < <(cd dist && find . -name index.html -printf '%P\n' | sed -e 's|index\.html$||' -e "s|^|$SITE_URL|" | sort)
-          pnpm exec linkinator "${pages[@]}" --recurse --check-css --check-fragments --redirects error --skip "^(?!$SITE_URL)"
+          pnpm exec linkinator "${pages[@]}" --recurse --check-css --check-fragments --redirects error --skip "^(?!$SITE_ORIGIN)"
 
   security:
     runs-on: ubuntu-latest
