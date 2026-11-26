@@ -1,0 +1,12 @@
+# Git hooks. `pnpm install` installs them through the lefthook package's postinstall, which skips itself in CI.
+pre-commit:
+  jobs:
+    # A fast local net for secrets in staged changes; the CI security job scanning the full history is the real gate.
+    # Single quotes only: on Windows lefthook wraps the script in double quotes for sh -c.
+    - name: gitleaks
+      run: |
+        if command -v gitleaks >/dev/null 2>&1; then
+          gitleaks git --pre-commit --staged --redact --no-banner --verbose
+        else
+          echo 'warning: gitleaks is not installed, so staged changes were not scanned for secrets'
+        fi
