@@ -48,8 +48,12 @@ const SRCSET_ATTRS = ['srcset', 'imagesrcset'];
 const URL_IN_TEXT = /[a-z][a-z\d+.-]*:\/\/[^\s"'<>]+/gi;
 const REFRESH_CONTENT = /^\s*[\d.]*\s*[;,]?\s*(?:url\s*=\s*)?(.*)$/is;
 
-/** Links that load nothing, so they may sit before the CSP meta (Astro writes them first). */
-const LINK_RELS_BEFORE_CSP = new Set(['canonical', 'alternate']);
+/**
+ * Links that may sit before the CSP meta (Astro writes the meta last in <head>).
+ * canonical and alternate load nothing. icon loads a same-origin favicon: the browser fetches it
+ * after parsing the head, and the meta policy still governs it (checked in Chrome: img-src 'none' blocks it).
+ */
+const LINK_RELS_BEFORE_CSP = new Set(['canonical', 'alternate', 'icon']);
 
 export function checkHtml(file: string, html: string, allowed: readonly string[]): Violation[] {
   // Parse as a JavaScript-enabled browser does. <noscript> is banned outright (rule noscript):
