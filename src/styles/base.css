@@ -187,6 +187,11 @@
     color: var(--navy);
   }
 
+  /* This button always sits on navy, so its ring takes the on-navy colour even where no .surface-navy wraps it. */
+  .btn--on-navy:focus-visible {
+    outline-color: var(--action-on-navy);
+  }
+
   /* §4 motion: colour feedback and a 1 px press, only for visitors who have not asked for reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
     .btn {

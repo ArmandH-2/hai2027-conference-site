@@ -1,9 +1,10 @@
+import { milestones } from './dates';
 import { links } from './links';
 
 export const site = {
   submission: { system: 'forms' as 'forms' | 'cmt' },
-  /** The two conference days; the footer shows them until the dates content file replaces this. */
-  conference: { start: '2027-03-18', end: '2027-03-19' },
+  /** The two conference days. */
+  conference: { start: milestones.conferenceStart, end: milestones.conferenceEnd },
   contactEmail: 'conferences@iul.edu.lb',
   phone: null as string | null,
   registrationOpen: false,
