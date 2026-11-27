@@ -1,0 +1,3 @@
+/* rounded-full: a pill, which the rulebook bans. */
+:root { --r-control: 4px; --r-surface: 8px; }
+.rounded-full { border-radius: calc(infinity * 1px); }

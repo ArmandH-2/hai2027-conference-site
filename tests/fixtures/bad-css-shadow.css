@@ -1,0 +1,3 @@
+/* A shadow on in-page content (Tailwind shadow-[…] output). */
+:root { --shadow-float: 0 1px 2px #0f2a470f, 0 2px 8px #0f2a470d; }
+.card { --tw-shadow: 0 4px 12px #0003; box-shadow: var(--tw-shadow); }
