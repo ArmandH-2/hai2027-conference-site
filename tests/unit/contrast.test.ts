@@ -31,11 +31,21 @@ const PAIRS: ReadonlyArray<readonly [string, string, number, string]> = [
   ['--action-on-navy', '--navy', 4.5, 'links on navy'],
   ['--navy', '--action-on-navy', 4.5, 'on-navy button label'],
   ['--focus', '--paper', 3, 'focus outline (non-text, WCAG 1.4.11)'],
+  ['--ink', '--surface', 4.5, 'text in the header and open menus'],
+  ['--action', '--surface', 4.5, 'navigation links in the header and open menus'],
+  ['--focus', '--surface', 3, 'focus outline in the header and open menus'],
 ];
 
 const themes = parseThemes(TOKENS_CSS);
 
 describe('tokens.css', () => {
+  // Shorter or longer forms (#FFF, #FFFFFF80) would slip past the contrast pairs, which read #RRGGBB only.
+  it('writes every hex colour token as #RRGGBB', () => {
+    const hexes = [...TOKENS_CSS.matchAll(/(--[\w-]+)\s*:\s*(#[^\s;]*)/g)].map(([, name, hex]) => `${name}: ${hex}`);
+    expect(hexes.length).toBeGreaterThan(0);
+    expect(hexes.filter((token) => !/#[0-9a-f]{6}$/i.test(token))).toEqual([]);
+  });
+
   it('the dark theme only overrides tokens the light theme defines', () => {
     const unknown = [...themes.darkOverrides.keys()].filter((name) => !themes.light.has(name));
     expect(unknown).toEqual([]);
