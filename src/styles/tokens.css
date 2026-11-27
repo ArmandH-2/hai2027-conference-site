@@ -78,11 +78,12 @@
   }
 }
 
-/* §3 per-script roles. Families are interim system stacks; the self-hosted IBM Plex and Noto Naskh
-   families replace them here and nowhere else. */
+/* §3 per-script roles. The families are the self-hosted faces in fonts.css; each is followed by its
+   metric-matched fallback face, then the generic family. IBM Plex Sans follows the Arabic faces because their
+   files hold only Arabic: it draws the digits, Latin fragments and spaces on Arabic pages. */
 :lang(ar) {
-  --font-display: system-ui, sans-serif;
-  --font-reading: serif;
+  --font-display: "IBM Plex Sans Arabic", "IBM Plex Sans", "IBM Plex Sans Arabic fallback", "IBM Plex Sans fallback", system-ui, sans-serif;
+  --font-reading: "Noto Naskh Arabic", "IBM Plex Sans", "Noto Naskh Arabic fallback", "IBM Plex Sans fallback", serif;
   --fs-h3: 1.1875rem;
   --fs-body: 1.1875rem;
   --lh-display: 1.45;
@@ -99,8 +100,8 @@
 
 :lang(en),
 :lang(fr) {
-  --font-display: system-ui, sans-serif;
-  --font-reading: ui-serif, serif;
+  --font-display: "IBM Plex Sans", "IBM Plex Sans fallback", system-ui, sans-serif;
+  --font-reading: "IBM Plex Serif", "IBM Plex Serif fallback", ui-serif, serif;
   --fs-h3: 1.25rem;
   --fs-body: 1.125rem;
   --lh-display: 1.1;
@@ -112,4 +113,10 @@
   --fw-small: 500;
   --tracking-display: -0.01em;
   --tracking-h2: -0.005em;
+}
+
+/* §3: Latin fragments on an Arabic page (a paper title, a name) are set in IBM Plex Sans, so an Arabic page
+   never downloads IBM Plex Serif. */
+:root:lang(ar) :is(:lang(en), :lang(fr)) {
+  --font-reading: var(--font-display);
 }
