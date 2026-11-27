@@ -1,6 +1,6 @@
 # ADR 0004: Self-hosted fonts
 
-- Status: Accepted; amended 2026-11-26 (families and budgets, see the amendment)
+- Status: Accepted; amended 2026-11-26 (families and budgets) and 2026-11-27 (how the fonts ship, no preload), see the amendments
 - Date: 2026-11-25
 
 ## Context
@@ -43,3 +43,16 @@ Families now, measured from Fontsource 5.3 WOFF2 files:
 | English / French | IBM Plex Sans variable (Latin), IBM Plex Serif 400, 600, italic 400 (Latin; French accents are in the Latin subset) | 106.7 KB |
 
 The rule in the Consequences above now reads: if a font change pushes a page past its budget, CI fails and we drop a weight before anything else.
+
+## Amendment, 2026-11-27: how the fonts ship, and no preload
+
+1. **`@font-face` in the bundled stylesheet, not Astro's `<Font>` component.** `src/styles/fonts.css` declares the seven faces above (and no others), each with its package's `unicode-range` and `font-display: swap`. Its `url()`s point at the Fontsource files, so Vite fingerprints them and serves them from the site's own origin. `<Font>` writes an inline `<style>` and its preloads into `<head>` before Astro's CSP meta, where a meta policy does not reach them (threat model T5).
+2. **No preload.** Checked in Chrome 158, headless and headed: a `<link rel="preload" as="font">` placed before a meta CSP of `font-src 'none'` was still fetched, while the same link after the meta was blocked. Astro writes its CSP meta last in `<head>`, so any preload in the layout would bypass the policy. The built-site guard keeps rejecting it (rule `csp-order`). The cost is small: the fonts are found once the stylesheet is parsed, and `font-display: swap` paints text in the fallback face meanwhile.
+3. **Metric-matched fallback faces.** Each face is followed by a fallback face over a local font: Arial or Arial Bold for the sans faces, Times New Roman (bold, italic) for the serif ones, bold from weight 600. `size-adjust` scales the local font to the web font's average advance width, and `ascent-override`, `descent-override` and `line-gap-override` give it the web font's vertical metrics: Capsize's method, as Astro's font fallbacks use it. The averages are taken over sample sentences in each script, from the font files themselves with `fontkitten`; the local fonts' averages were measured once from Windows 11's files and are constants in the generator. `scripts/build-fonts-css.ts` writes `fonts.css`, and a unit test fails while the committed file differs from what the installed packages produce. Two limits: fontkitten cannot read a non-default weight from a WOFF2 variable font, so Plex Sans 600–700 takes its widths from Plex Sans Arabic's static Latin 700 cut (the same Latin design) and Naskh is measured at 400 only; and fontkitten does not shape Arabic, so Arabic is averaged over isolated letter forms. Rendered in Chrome on Windows, the fallback's line width is within 1 % of the web font's for the Latin faces at the weights the design uses (2.7 % for Plex Sans 500), +3 % for Plex Sans Arabic, −1.8 % for Naskh 400 and −4.1 % for Naskh 600; the unadjusted generic families were off by up to 15.5 %. Android has neither Arial nor Times New Roman, so there `local()` fails and the generic family shows unadjusted.
+4. **Measured sizes.** Sizes in KiB (1,024 bytes), as Lighthouse and `lighthouserc.cjs` count them; the 2026-11-26 table above is in kB (1,000 bytes).
+
+| Page | Worst case: every file of the page's script | Shipped on 27 Nov 2026 (Lighthouse transfer, placeholder pages) | Budget |
+|---|---|---|---|
+| Arabic | 224.3 KiB (Plex Sans Arabic 600: 44.6, 700: 43.2, Noto Naskh Arabic: 91.8, Plex Sans: 44.6) | 89.9 KiB (Plex Sans Arabic 600, Plex Sans) | 240 KiB |
+| English / French | 104.2 KiB (Plex Sans: 44.6, Plex Serif 400: 19.1, 600: 20.0, italic 400: 20.4) | 64.4 KiB (Plex Sans, Plex Serif 400) | 120 KiB |
+| English call for papers (with the Arabic verse in Naskh) | 196.0 KiB | 64.4 KiB (the verse is not on the page yet) | 240 KiB |
