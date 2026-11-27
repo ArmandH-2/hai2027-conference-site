@@ -1,0 +1,37 @@
+---
+import { milestones } from '../../config/dates';
+import { t } from '../../i18n';
+import { pagePath } from '../../lib/routes';
+import { isShown } from '../../lib/schedule';
+import LocalDate from '../LocalDate.astro';
+
+interface Props {
+  locale: 'ar' | 'en';
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+// The bar exists to get abstracts in, so it leaves once the deadline has passed (the schedule script keeps this
+// current in the browser). Its link goes to the Submit page; only the submission block links straight to the form.
+const until = milestones.abstractDeadline;
+---
+
+<aside
+  class="submit-bar surface-navy"
+  aria-label={ui.submit.reminderLabel}
+  data-submit-bar
+  data-show-until={until}
+  hidden={!isShown(new Date(), null, until)}
+>
+  <div class="submit-bar__inner wrap">
+    <p class="submit-bar__deadline">
+      <span>{ui.panel.open}</span>
+      <LocalDate locale={locale} iso={until} />
+    </p>
+    <a class="btn btn--on-navy" href={pagePath(locale, 'submit')}>{ui.submit.action}</a>
+  </div>
+</aside>
+
+<script>
+  import '../../scripts/submit-bar';
+</script>
