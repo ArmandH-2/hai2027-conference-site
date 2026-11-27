@@ -19,6 +19,7 @@ export const NAV: readonly Item[] = [
 ];
 
 export interface NavLink {
+  page: PageId;
   label: string;
   href: string;
   /** True only for the link to the page being shown; a link to a section of it (#remote) is not the page. */
@@ -31,6 +32,7 @@ export type NavItem =
 
 function link(ui: UiStrings, locale: SiteLocale, current: PageId, { page, hash }: Entry): NavLink {
   return {
+    page,
     label: hash ? ui.nav[hash] : ui.nav.links[page],
     href: pagePath(locale, page, hash),
     current: !hash && page === current,
