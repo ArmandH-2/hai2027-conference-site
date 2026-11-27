@@ -1,0 +1,11 @@
+---
+import { t } from '../../i18n';
+
+interface Props {
+  locale: 'ar' | 'en';
+}
+
+const { locale } = Astro.props;
+---
+
+<a class="skip-link" href="#main">{t(locale).skip.toContent}</a>

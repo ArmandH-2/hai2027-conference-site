@@ -8,6 +8,7 @@ export const ar = {
     en: 'English',
     fr: 'Français',
     suggestEnglish: 'Read this page in English',
+    dismissSuggestion: 'إخفاء',
   },
   nav: {
     label: 'الرئيسية',

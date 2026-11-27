@@ -17,6 +17,8 @@ export interface UiStrings {
     fr: string;
     /** Shown on Arabic pages only, written in English on purpose (lang="en" on the link). */
     suggestEnglish: string;
+    /** Text of the button that hides the suggestion. */
+    dismissSuggestion: string;
   };
   nav: {
     label: string;

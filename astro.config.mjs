@@ -38,5 +38,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // Never inline a bundled script into the page: script-src is 'self' only, with no hash to maintain.
+    build: { assetsInlineLimit: 0 },
   },
 });
