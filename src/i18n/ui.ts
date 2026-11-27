@@ -10,6 +10,12 @@ export type Plural = { other: string } & Partial<Record<Intl.LDMLPluralRule, str
  */
 export interface UiStrings {
   skip: { toContent: string };
+  brand: {
+    /** The conference title, shown beside the mark from 768 px and always part of the home link's name. */
+    title: string;
+    /** Alt text of the IUL seal. */
+    sealAlt: string;
+  };
   lang: {
     groupLabel: string;
     ar: string;
@@ -27,7 +33,7 @@ export interface UiStrings {
     links: Record<PageId, string>;
     remote: string;
   };
-  menu: { open: string };
+  menu: { open: string; close: string };
   /** Full page titles, used by the footer sitemap and as page headings. */
   pages: Record<PageId, string>;
   footer: {

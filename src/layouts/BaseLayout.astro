@@ -1,7 +1,7 @@
 ---
 import { FR_PATH, FR_PUBLISHED, pagePath, type PageId } from '../lib/routes';
-import LanguageLinks from '../components/layout/LanguageLinks.astro';
 import LanguageSuggestion from '../components/layout/LanguageSuggestion.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
 import '../styles/global.css';
 
@@ -64,14 +64,7 @@ const robots = import.meta.env.PUBLIC_PREVIEW === '1' ? 'noindex, nofollow' : 'i
   </head>
   <body>
     <SkipLink locale={locale === 'fr' ? 'en' : locale} />
-    {/* Placeholder header: the full header (brand, navigation, menu) replaces it. */}
-    {
-      twin && (
-        <header class="site-header">
-          <LanguageLinks locale={locale} page={twin} />
-        </header>
-      )
-    }
+    {twin && <SiteHeader locale={locale} page={twin} />}
     {locale === 'ar' && twin && <LanguageSuggestion page={twin} />}
     <slot />
   </body>
