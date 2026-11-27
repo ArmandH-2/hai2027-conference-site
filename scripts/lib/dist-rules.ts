@@ -59,6 +59,8 @@ const REFRESH_CONTENT = /^\s*[\d.]*\s*[;,]?\s*(?:url\s*=\s*)?(.*)$/is;
  * Links that may sit before the CSP meta (Astro writes the meta last in <head>).
  * canonical and alternate load nothing. icon loads a same-origin favicon: the browser fetches it
  * after parsing the head, and the meta policy still governs it (checked in Chrome: img-src 'none' blocks it).
+ * preload stays out on purpose: Chrome fetches a font preload placed before the meta even under
+ * font-src 'none' (ADR 0004, 2026-11-27 amendment).
  */
 const LINK_RELS_BEFORE_CSP = new Set(['canonical', 'alternate', 'icon']);
 
