@@ -13,6 +13,8 @@ export interface UiStrings {
   brand: {
     /** The conference title, shown beside the mark from 768 px and always part of the home link's name. */
     title: string;
+    /** The official subtitle; the full title is the title, a colon, then this. */
+    subtitle: string;
     /** Alt text of the IUL seal. */
     sealAlt: string;
   };
@@ -37,7 +39,7 @@ export interface UiStrings {
   /** Full page titles, used by the footer sitemap and as page headings. */
   pages: Record<PageId, string>;
   footer: {
-    /** {title} is the conference title, {dates} the formatted dates. */
+    /** {title} is the full conference title with its subtitle, {dates} the formatted dates. */
     aboutTitle: string;
     aboutPlace: string;
     siteMap: string;

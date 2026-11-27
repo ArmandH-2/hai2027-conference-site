@@ -4,6 +4,7 @@ export const en = {
   skip: { toContent: 'Skip to content' },
   brand: {
     title: 'Humanity in the Age of Artificial Intelligence',
+    subtitle: 'Transformations of Knowledge and Challenges of Responsibility',
     sealAlt: 'Islamic University of Lebanon',
   },
   lang: {
