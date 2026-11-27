@@ -1,0 +1,30 @@
+/* A stylesheet that keeps every limit, shaped like the site's build (Tailwind preflight, tokens, layers). */
+@layer base {
+  [hidden]:where(:not([hidden=until-found])) { display: none !important; }
+  button { border-radius: 0; box-shadow: none; line-height: inherit; }
+}
+:root {
+  --space-3: 12px;
+  --space-6: 24px;
+  --r-control: 4px;
+  --r-surface: 8px;
+  --shadow-float: 0 1px 2px #0f2a470f, 0 2px 8px #0f2a470d;
+}
+:lang(ar) { --lh-body: 1.9; }
+:lang(en) { --lh-body: 1.6; }
+@layer base {
+  body { line-height: var(--lh-body); margin: 0; }
+  th { text-align: start; padding-inline-end: var(--space-3); border-block-end: 1px solid; }
+}
+@layer components {
+  .btn { border-radius: var(--r-control); line-height: 1.3; padding: var(--space-3) var(--space-6); }
+  .notice { border-radius: 8px; margin: 0 var(--space-3) 0 var(--space-3); }
+  .menu { border-radius: var(--r-surface) var(--r-surface) 0 0; box-shadow: var(--shadow-float); inset-inline-start: 0; inset: 0 auto; }
+  .dialog { box-shadow: 0 1px 2px #0f2a470f, 0 2px 8px #0f2a470d; text-align: center; float: inline-start; }
+}
+@layer utilities {
+  .rounded-control { border-radius: var(--r-control); }
+  .ms-auto { margin-inline-start: auto; }
+  .start-0 { inset-inline-start: 0; }
+  .bg-paper { background-color: var(--paper); }
+}

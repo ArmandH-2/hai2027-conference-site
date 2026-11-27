@@ -1,0 +1,2 @@
+/* Tailwind bg-linear-to-r output. */
+.bg-linear-to-r { --tw-gradient-position: to right in oklab; background-image: linear-gradient(var(--tw-gradient-position), #0f2a47, #0b7166); }
