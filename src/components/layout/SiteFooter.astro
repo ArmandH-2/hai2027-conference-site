@@ -1,0 +1,89 @@
+---
+import { t } from '../../i18n';
+import { site } from '../../config/site';
+import { formatDateRange } from '../../lib/dates';
+import { navItems } from '../../lib/navigation';
+import { FR_PATH, FR_PUBLISHED, pagePath, type PageId } from '../../lib/routes';
+
+interface Props {
+  locale: 'ar' | 'en' | 'fr';
+  /** The page being shown, or null on pages that are not one of the site's pages (404, French). */
+  page: PageId | null;
+}
+
+const { locale, page } = Astro.props;
+// The French page has no strings of its own yet, so its footer speaks English.
+const uiLocale = locale === 'fr' ? 'en' : locale;
+const ui = t(uiLocale);
+const items = navItems(ui, uiLocale, page ?? 'home');
+const current = (isCurrent: boolean) => (page !== null && isCurrent ? 'page' : undefined);
+
+// Home is not in the navigation list (the brand links to it), but the site map names every page.
+const home = { label: ui.nav.links.home, href: pagePath(uiLocale, 'home'), current: page === 'home' };
+const mainLinks = [home, ...items.flatMap((item) => (item.kind === 'link' ? [item] : []))];
+const groups = items.flatMap((item) => (item.kind === 'group' ? [item] : []));
+
+const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');
+const dates = formatDateRange(uiLocale, site.conference.start, site.conference.end);
+---
+
+<footer class="site-footer surface-navy">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <p class="site-footer__title">{ui.footer.aboutTitle.replace('{title}', ui.brand.title)}</p>
+        <p>{beforeDates}<time datetime={site.conference.start}>{dates}</time>{afterDates}</p>
+        {locale === 'ar' && <p>{ui.footer.tagline}</p>}
+      </div>
+      <nav id="site-map" class="site-footer__map" aria-label={ui.footer.siteMap}>
+        <h2>{ui.footer.siteMap}</h2>
+        <ul>
+          {
+            mainLinks.map((link) => (
+              <li>
+                <a href={link.href} aria-current={current(link.current)}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          {
+            FR_PUBLISHED && (
+              <li>
+                <a href={FR_PATH} lang="fr" hreflang="fr">
+                  {ui.footer.frenchCall}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+        {
+          groups.map((group) => (
+            <>
+              <h3>{group.label}</h3>
+              <ul>
+                {group.links.map((link) => (
+                  <li>
+                    <a href={link.href} aria-current={current(link.current)}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))
+        }
+      </nav>
+      <div class="site-footer__contact">
+        <h2>{ui.footer.contact}</h2>
+        <p>
+          <a href={`mailto:${site.contactEmail}`}><bdi lang="en" dir="ltr">{site.contactEmail}</bdi></a>
+        </p>
+        {site.phone && <p><a href={`tel:${site.phone}`}><bdi lang="en" dir="ltr">{site.phone}</bdi></a></p>}
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p>{ui.footer.copyright}</p>
+    </div>
+  </div>
+</footer>

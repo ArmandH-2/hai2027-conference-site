@@ -51,6 +51,7 @@ export const ar = {
     aboutPlace: 'الجامعة الإسلامية في لبنان، الوردانية، {dates}',
     siteMap: 'خريطة الموقع',
     contact: 'تواصل',
+    tagline: 'معرفة تتجدّد… وإنسانية تقود',
     copyright: '© 2027 الجامعة الإسلامية في لبنان',
     frenchCall: 'Appel à communications',
   },
