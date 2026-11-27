@@ -1,5 +1,6 @@
-/* Submission: the submission block, the page's one bold object (design-system §6 SubmissionBlock). It takes its
-   navy, text and link colours from .surface-navy. */
+/* Submission: the submission block, the page's one bold object (design-system §6 SubmissionBlock), and the sticky
+   submit bar below 960 px (docs/ux/sitemap-and-navigation.md, docs/ux/responsive.md). Both take their navy, text
+   and link colours from .surface-navy. */
 
 @layer components {
   .submission {
@@ -41,7 +42,70 @@
     justify-self: start;
   }
 
-  .submission time {
+  .submission time,
+  .submit-bar time {
     white-space: nowrap;
+  }
+
+  /* The bar's height is reserved at the end of the page, so it never hides a focused element (WCAG 2.4.11). */
+  html {
+    scroll-padding-block-end: calc(var(--sticky-bar-size) + env(safe-area-inset-bottom));
+
+    @variant laptop {
+      scroll-padding-block-end: 0;
+    }
+  }
+
+  /* The last element of the body, so at the very end of the page it rests below the footer instead of over it. */
+  .submit-bar {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    padding-block-end: env(safe-area-inset-bottom);
+    border-block-start: 1px solid var(--line-strong);
+
+    @variant laptop {
+      display: none;
+    }
+  }
+
+  /* Set by the bar script while the page's submission block is on screen or still below it. */
+  .submit-bar[data-block-ahead] {
+    display: none;
+  }
+
+  .submit-bar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-block-size: var(--sticky-bar-size);
+    padding-block: var(--space-2);
+  }
+
+  .submit-bar__deadline {
+    font-family: var(--font-display);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+
+  .submit-bar__deadline span {
+    display: block;
+    font-weight: 600;
+  }
+
+  .submit-bar .btn {
+    flex: none;
+  }
+
+  /* Landscape phones: the button alone, so the bar does not take a third of a short screen. */
+  @media (orientation: landscape) and (height < 500px) {
+    .submit-bar__deadline {
+      display: none;
+    }
+
+    .submit-bar__inner {
+      justify-content: flex-end;
+    }
   }
 }

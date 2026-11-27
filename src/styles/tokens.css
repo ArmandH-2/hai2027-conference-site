@@ -38,6 +38,9 @@
   /* §4 grid: content max width */
   --content-max: 1200px;
 
+  /* §4 sticky submit bar below 960 px (docs/ux/responsive.md), before the safe-area inset */
+  --sticky-bar-size: 64px;
+
   /* §4 radii: exactly two */
   --r-control: 4px;
   --r-surface: 8px;
