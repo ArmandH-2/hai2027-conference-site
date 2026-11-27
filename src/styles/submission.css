@@ -1,0 +1,47 @@
+/* Submission: the submission block, the page's one bold object (design-system §6 SubmissionBlock). It takes its
+   navy, text and link colours from .surface-navy. */
+
+@layer components {
+  .submission {
+    padding: var(--space-6);
+    border-radius: var(--r-surface);
+
+    @variant desktop {
+      padding: var(--space-8);
+    }
+  }
+
+  .submission__state {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .submission__status {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+  }
+
+  /* "(N days left)": a quiet line in body size, never a display number (rulebook V5). */
+  .submission__days {
+    display: block;
+    margin-block-start: var(--space-2);
+    font-family: var(--font-reading);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    font-weight: 400;
+  }
+
+  .submission .btn {
+    margin-block-start: var(--space-2);
+  }
+
+  .submission a:not(.btn) {
+    justify-self: start;
+  }
+
+  .submission time {
+    white-space: nowrap;
+  }
+}
