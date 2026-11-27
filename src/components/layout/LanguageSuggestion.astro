@@ -1,0 +1,21 @@
+---
+import { t } from '../../i18n';
+import { pagePath, type PageId } from '../../lib/routes';
+
+interface Props {
+  page: PageId;
+}
+
+const { page } = Astro.props;
+const { lang } = t('ar');
+---
+
+<!-- Hidden until the script finds an English-first browser, so without JavaScript nothing shows. -->
+<p class="language-suggestion" data-language-suggestion hidden>
+  <a href={pagePath('en', page)} lang="en" dir="ltr">{lang.suggestEnglish}</a>
+  <button type="button" data-dismiss>{lang.dismissSuggestion}</button>
+</p>
+
+<script>
+  import '../../scripts/lang-suggest';
+</script>
