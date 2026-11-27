@@ -9,7 +9,7 @@ Arabic is the default language and is written right to left (RTL). English and F
 
 ## Mirroring: logical CSS only
 
-- Use logical properties everywhere: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `border-inline-start`, `text-align: start`. Physical `left`/`right` are banned in components (a lint rule in CI flags them). Tailwind v4's `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*` utilities generate logical properties.
+- Use logical properties everywhere: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `border-inline-start`, `text-align: start`. Physical `left`/`right` are banned: the built-site guard (rule `css-physical`) fails the build on any physical left/right property, `left`/`right` value, or four-value shorthand whose left and right differ. Tailwind v4's `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*` utilities generate logical properties.
 - Flex and grid follow the direction automatically; no `rtl:` overrides needed for layout.
 - **What mirrors:** layout, navigation order, the column order of the DatesTable and the ThemeList, list bullets and indents.
 - **What never mirrors:** the logo and the IUL seal, numbers, clocks, media play icons, the Latin text inside an Arabic page, phone numbers, email addresses, URLs, check marks.

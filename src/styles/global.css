@@ -10,7 +10,8 @@
    design-system values. Every themed namespace that would let an off-system value in is reset first
    (palette, spacing multiplier, radii, shadows, type sizes, weights, tracking, leading, easing, animation,
    blur), then refilled from the tokens (rulebook §3). A reset cannot remove utilities Tailwind hard-codes
-   (`rounded-full`, gradients, physical `left-*`) or arbitrary values (`p-[13px]`); those need a lint.
+   (`rounded-full`, gradients, physical `left-*`, `leading-<n>`) or arbitrary values (`p-[13px]`); the built-site
+   guard (scripts/lib/css-rules.ts) fails the build on those.
    `inline` makes utilities use var(--paper) directly, so they follow the dark theme. */
 @theme inline {
   --color-*: initial;

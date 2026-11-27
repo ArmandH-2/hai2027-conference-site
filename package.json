@@ -30,6 +30,7 @@
     "impeccable": "4.11.0",
     "lefthook": "2.2.2",
     "linkinator": "8.1.0",
+    "postcss": "8.5.33",
     "vitest": "5.1.1"
   }
 }

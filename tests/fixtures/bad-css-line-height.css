@@ -1,0 +1,3 @@
+/* Tailwind leading-6: a line height in px from the spacing scale, bypassing the per-script tokens. */
+:root { --space-6: 24px; }
+.leading-6 { --tw-leading: var(--space-6); line-height: var(--space-6); }

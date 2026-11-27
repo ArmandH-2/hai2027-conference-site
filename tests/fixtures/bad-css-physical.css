@@ -1,0 +1,3 @@
+/* Tailwind left-0 and ml-4: physical sides, which do not mirror in Arabic. */
+.left-0 { left: 0; }
+.ml-4 { margin-left: 16px; }
