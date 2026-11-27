@@ -1,7 +1,14 @@
 ---
 import { t } from '../../i18n';
 import { pagePath, type PageId } from '../../lib/routes';
-// A URL, not a bundled module: the script must run as a classic, parser-blocking script (see the file).
+// lang-suggest.js shows the line when the browser prefers English to Arabic. Nothing is stored: the line may come
+// back on the next page, by design (docs/ux/sitemap-and-navigation.md).
+// It is imported as a URL, not bundled as a module, because it must run as a classic script placed right after
+// the line: the parser waits for it, so the line is shown before anything below the header is laid out and
+// revealing it moves nothing (CLS budget, docs/ux/performance-budget.md). Its code is one block, so its names stay
+// out of the page's global scope.
+// A `?url` asset is copied as written (Vite does not minify it), so the file holds code only and its
+// explanation lives here.
 import scriptUrl from '../../scripts/lang-suggest.js?url';
 
 interface Props {
