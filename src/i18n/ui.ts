@@ -1,0 +1,66 @@
+import type { PageId } from '../lib/routes';
+import type { PanelState } from '../lib/schedule';
+
+/** One string per plural category, with `{n}` for the count. `other` is the fallback every language needs. */
+export type Plural = { other: string } & Partial<Record<Intl.LDMLPluralRule, string>>;
+
+/**
+ * Every fixed UI string, once per locale. Placeholders in braces ({date}, {domain}, {n}) are filled by components;
+ * dates themselves come from the content files, never from here.
+ */
+export interface UiStrings {
+  skip: { toContent: string };
+  lang: {
+    groupLabel: string;
+    ar: string;
+    en: string;
+    fr: string;
+    /** Shown on Arabic pages only, written in English on purpose (lang="en" on the link). */
+    suggestEnglish: string;
+  };
+  nav: {
+    label: string;
+    groups: { about: string; attend: string };
+    /** Short labels for the navigation bar and menu. */
+    links: Record<PageId, string>;
+    remote: string;
+  };
+  menu: { open: string };
+  /** Full page titles, used by the footer sitemap and as page headings. */
+  pages: Record<PageId, string>;
+  footer: {
+    /** {title} is the conference title, {dates} the formatted dates. */
+    aboutTitle: string;
+    aboutPlace: string;
+    siteMap: string;
+    contact: string;
+    copyright: string;
+    frenchCall: string;
+  };
+  submit: {
+    action: string;
+    readCall: string;
+    reminderLabel: string;
+    /** {domain} is the host of the active submission system. */
+    securityNote: string;
+  };
+  /** Status sentence per state. {date} is the milestone date; `awaiting-decision` also takes {decision}. */
+  status: Record<PanelState, string>;
+  /** Label of the next milestone per state, shown beside its date in the sticky bar. */
+  panel: Record<PanelState, string>;
+  dates: {
+    columns: { date: string; event: string };
+    next: string;
+    daysLeft: Plural;
+    lastDay: string;
+  };
+  tba: {
+    /** {date} is the publication date. */
+    program: string;
+    keynotes: string;
+    fullPaper: string;
+    registration: string;
+  };
+  /** {date} is the date of the content file. */
+  updated: { label: string };
+}
