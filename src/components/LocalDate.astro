@@ -11,6 +11,9 @@ interface Props {
 const { locale, iso, end } = Astro.props;
 // Formatted at build time, so the browser never needs the month names.
 const text = end ? formatDateRange(locale, iso, end) : formatDate(locale, iso);
+// A Latin range ("18–19 March 2027") may break after its dash; keep it on one line. The Arabic range
+// ("18 و19 آذار") has no dash and wraps like ordinary words.
+const nowrap = end !== undefined && locale !== 'ar';
 ---
 
-<time datetime={iso}>{text}</time>
+<time datetime={iso} class:list={[nowrap && 'whitespace-nowrap']}>{text}</time>
