@@ -58,11 +58,12 @@ test.describe('English suggestion on Arabic pages', () => {
       await page.goto(`${BASE}/ar/dates/`);
       const link = page.getByRole('link', { name: 'Read this page in English' });
       await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute('lang', 'en');
-      await expect(link).toHaveAttribute('dir', 'ltr');
+      await expect(link.locator('xpath=..')).toHaveAttribute('lang', 'en');
+      await expect(link.locator('xpath=..')).toHaveAttribute('dir', 'ltr');
       await expect(link).toHaveAttribute('href', `${BASE}/en/dates/`);
-      await page.getByRole('button', { name: 'إخفاء' }).click();
+      await page.getByRole('button', { name: 'Hide' }).click();
       await expect(link).toBeHidden();
+      await expect(page.locator('#main')).toBeFocused();
     });
 
     for (const route of ENGLISH_ROUTES) {
@@ -76,7 +77,7 @@ test.describe('English suggestion on Arabic pages', () => {
     for (const route of ARABIC_ROUTES) {
       test(`stores nothing on ${route}`, async ({ page, context }) => {
         await page.goto(route);
-        await page.getByRole('button', { name: 'إخفاء' }).click();
+        await page.getByRole('button', { name: 'Hide' }).click();
         expect(await context.cookies()).toEqual([]);
         expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
       });

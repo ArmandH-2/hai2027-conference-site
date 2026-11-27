@@ -7,12 +7,12 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const { lang } = t('ar');
+const { lang } = t('en');
 ---
 
 <!-- Hidden until the script finds an English-first browser, so without JavaScript nothing shows. -->
-<p class="language-suggestion" data-language-suggestion hidden>
-  <a href={pagePath('en', page)} lang="en" dir="ltr">{lang.suggestEnglish}</a>
+<p class="language-suggestion" lang="en" dir="ltr" data-language-suggestion hidden>
+  <a href={pagePath('en', page)}>{lang.suggestEnglish}</a>
   <button type="button" data-dismiss>{lang.dismissSuggestion}</button>
 </p>
 
