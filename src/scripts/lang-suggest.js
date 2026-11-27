@@ -1,4 +1,3 @@
-// @ts-check
 {
   const suggestion = document.querySelector('[data-language-suggestion]');
   const preferred = navigator.languages.find((tag) => /^(en|ar)\b/i.test(tag));
