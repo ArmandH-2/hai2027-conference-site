@@ -52,8 +52,8 @@ Why this shape:
 ### Behaviour
 
 - **Desktop (≥ 1140 px):** horizontal nav. Disclosure menus follow the WAI-ARIA *Disclosure Navigation Menu* pattern: a `<button aria-expanded>` toggles a list of links. They open on click or Enter/Space, not on hover (hover menus fail older users with unsteady pointers). Esc closes and returns focus to the button.
-- **Below 1140 px:** a "Menu / القائمة" button opens a full-height panel (native `<dialog>` with `showModal()`, which gives focus trapping and Esc for free). The panel lists all pages flat, grouped under the two headings, plus the language links.
-- **Current page:** `aria-current="page"` and a 2 px underline in `--action`, the same colour as every link. Gold stays inside the logo ([anti-slop rules](../design/anti-slop-rules.md) §3).
+- **Below 1140 px:** a "Menu / القائمة" button opens a full-height panel (native `<dialog>` with `showModal()`, which gives focus trapping and Esc for free). The panel lists all pages: Home and the five direct items first, then the pages of each group under its heading (the footer site map's order), plus the language links. A visible Close button, Esc and a click on the backdrop close it; focus returns to the Menu button.
+- **Current page:** `aria-current="page"` and a 2 px underline in `--action`, the same colour as every link. Gold stays inside the logo ([anti-slop rules](../design/anti-slop-rules.md) §3). When the current page sits inside a disclosure group (About, Attend), the group's button carries the same underline, so the visitor sees where they are while the list is closed.
 - **No JavaScript:** desktop disclosure lists render expanded under their headings in the footer sitemap; the menu button links to the footer sitemap (`#site-map`). Nothing is unreachable without JS.
 
 ## Header (every page)
