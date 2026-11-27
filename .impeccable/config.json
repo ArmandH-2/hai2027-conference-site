@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-25T23:01:55.023Z",
         "reason": "Controller decision: intentional bad-HTML test fixture for the built-site guard (Task 1.7), never shipped"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "tests/unit/css-rules.test.ts"
+        ],
+        "createdAt": "2026-11-27T14:57:06.279Z",
+        "reason": "Controller decision: test case proving the CSS lint rejects gradient text; never shipped"
       }
     ]
   }
