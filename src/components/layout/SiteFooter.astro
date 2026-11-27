@@ -18,9 +18,13 @@ const ui = t(uiLocale);
 const items = navItems(ui, uiLocale, page ?? 'home');
 const current = (isCurrent: boolean) => (page !== null && isCurrent ? 'page' : undefined);
 
-// Home is not in the navigation list (the brand links to it), but the site map names every page.
-const home = { label: ui.nav.links.home, href: pagePath(uiLocale, 'home'), current: page === 'home' };
-const mainLinks = [home, ...items.flatMap((item) => (item.kind === 'link' ? [item] : []))];
+// Home is not in the navigation list (the brand links to it), but the site map names every page, by its page
+// title ("Key dates") rather than the shorter navigation label ("Dates").
+const home = { page: 'home' as const, href: pagePath(uiLocale, 'home'), current: page === 'home' };
+const mainLinks = [home, ...items.flatMap((item) => (item.kind === 'link' ? [item] : []))].map((link) => ({
+  ...link,
+  label: ui.pages[link.page],
+}));
 const groups = items.flatMap((item) => (item.kind === 'group' ? [item] : []));
 
 const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');

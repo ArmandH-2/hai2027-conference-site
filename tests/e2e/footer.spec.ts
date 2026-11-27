@@ -25,6 +25,9 @@ for (const route of CONTENT_ROUTES) {
     for (const target of PAGES) {
       await expect(map.locator(`a[href="${BASE}${pagePath(isArabic ? 'ar' : 'en', target)}"]`).first()).toBeAttached();
     }
+    // It names pages by their titles ("Key dates"), not the header's shorter labels ("Dates").
+    const locale = isArabic ? 'ar' : 'en';
+    await expect(map.locator(`a[href="${BASE}${pagePath(locale, 'dates')}"]`)).toHaveText(t(locale).pages.dates);
     await expect(map.locator(`a[href^="${BASE}/${isArabic ? 'en' : 'ar'}/"]`)).toHaveCount(0);
     await expect(map.locator('a[aria-current="page"]')).toHaveCount(1);
     await expect(map.locator('a[aria-current="page"]')).toHaveAttribute('href', route);
