@@ -1,0 +1,66 @@
+/* The site's one stylesheet, imported once by BaseLayout. Astro bundles it into an external file,
+   which the CSP (style-src 'self') allows without hashes.
+   Tailwind scans only src/ for class names: left to itself it reads the whole repo, and words in the
+   docs and tests would turn into shipped utilities. */
+@import "tailwindcss" source("../");
+@import "./tokens.css";
+@import "./base.css";
+
+/* Tailwind utilities read the tokens, so `bg-paper`, `text-ink`, `rounded-control` or `p-6` mean the
+   design-system values. Each namespace is reset first: Tailwind's default palette, radii, shadows, type
+   sizes and free spacing multiplier would let off-system values in (rulebook §3).
+   `inline` makes utilities use var(--paper) directly, so they follow the dark theme. */
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-navy: var(--navy);
+  --color-muted: var(--muted);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-on-navy: var(--action-on-navy);
+  --color-on-navy: var(--on-navy);
+  --color-on-action: var(--on-action);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-focus: var(--focus);
+  /* Gold is left out on purpose: it lives only inside the logo SVG, never in a CSS rule. */
+
+  --spacing-*: initial;
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  --spacing-24: var(--space-24);
+
+  --radius-*: initial;
+  --radius-control: var(--r-control);
+  --radius-surface: var(--r-surface);
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+
+  --font-*: initial;
+  --font-sans: var(--font-display);
+  --font-serif: var(--font-reading);
+
+  --text-*: initial;
+  --text-display: var(--fs-display);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-lead: var(--fs-lead);
+  --text-body: var(--fs-body);
+  --text-small: var(--fs-small);
+
+  --ease-*: initial;
+  --ease-standard: var(--ease);
+}
