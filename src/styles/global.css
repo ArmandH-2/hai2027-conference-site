@@ -6,6 +6,7 @@
 @import "./fonts.css";
 @import "./tokens.css";
 @import "./base.css";
+@import "./layout.css";
 
 /* Tailwind utilities read the tokens, so `bg-paper`, `text-ink`, `rounded-control` or `p-6` mean the
    design-system values. Every themed namespace that would let an off-system value in is reset first
@@ -76,6 +77,13 @@
   --font-weight-bold: 700;
   --tracking-*: initial;
   --leading-*: initial;
+
+  /* The named breakpoints of docs/ux/responsive.md, and no others: `tablet:` means 768 px everywhere. */
+  --breakpoint-*: initial;
+  --breakpoint-phablet: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 960px;
+  --breakpoint-desktop: 1140px;
 
   /* No motion or blur presets: decorative animation (V11) and glass effects (V10) are banned. */
   --animate-*: initial;

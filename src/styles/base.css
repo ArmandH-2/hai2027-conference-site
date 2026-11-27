@@ -117,61 +117,6 @@
     transform: none;
   }
 
-  /* Placeholder header layout: the language links sit at the end side at every width. */
-  .site-header {
-    display: flex;
-    justify-content: flex-end;
-    padding-inline: var(--space-4);
-    background-color: var(--surface);
-    border-block-end: 1px solid var(--line);
-  }
-
-  .language-links ul {
-    display: flex;
-    gap: var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .language-links a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--control-min-size);
-    font-family: var(--font-display);
-    font-size: var(--fs-small);
-    line-height: var(--lh-small);
-    font-weight: 600;
-  }
-
-  /* On a Latin page «العربية» is the only Arabic text: system fonts draw it, so the page downloads no Arabic font. */
-  :root:not(:lang(ar)) .language-links a:lang(ar) {
-    font-family: system-ui, sans-serif;
-  }
-
-  .language-suggestion {
-    margin: 0;
-    padding: var(--space-2) var(--space-4);
-    font-family: var(--font-display);
-    font-size: var(--fs-small);
-    line-height: var(--lh-small);
-  }
-
-  .language-suggestion[hidden] {
-    display: none;
-  }
-
-  .language-suggestion button {
-    min-block-size: var(--control-min-size);
-    padding-inline: var(--space-4);
-    background: none;
-    border: 0;
-    color: var(--action);
-    font: inherit;
-    text-decoration-line: underline;
-    cursor: pointer;
-  }
-
   /* Navy surfaces (submission block, footer): text, links and focus switch to their on-navy colours. */
   .surface-navy {
     background-color: var(--navy);

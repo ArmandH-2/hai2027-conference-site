@@ -1,0 +1,373 @@
+/* Page frame: content width, the site header with its navigation and menu dialog, the language links and the
+   English suggestion (design-system §1, §4, §6; docs/ux/sitemap-and-navigation.md). Breakpoint variants
+   (`@variant tablet`) come from the --breakpoint-* values in global.css, the one place they are set. */
+
+@layer components {
+  /* §4 grid: 1200 px content, 16 px gutters on phones, 32 px from 768 px. */
+  .wrap {
+    inline-size: min(100% - 2 * var(--space-4), var(--content-max));
+    margin-inline: auto;
+
+    @variant tablet {
+      inline-size: min(100% - 2 * var(--space-8), var(--content-max));
+    }
+  }
+
+  .site-header {
+    background-color: var(--surface);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+
+    @variant tablet {
+      gap: var(--space-4);
+    }
+  }
+
+  /* Seal, mark and title form one link to the Home page. */
+  .brand {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--heading);
+    text-decoration-line: none;
+  }
+
+  .brand:hover {
+    color: var(--heading);
+  }
+
+  /* §1: the supplied JPEG has a white square around the seal; clip it to its own disc (centre and radius measured
+     on the 447 px source, just inside the anti-aliased edge so no white ring shows). The pixels are not altered. */
+  .brand__seal {
+    flex: none;
+    inline-size: var(--space-12);
+    block-size: var(--space-12);
+    clip-path: circle(46% at 50% 49.4%);
+  }
+
+  .brand__mark {
+    flex: none;
+  }
+
+  .brand__mark svg {
+    display: block;
+    inline-size: var(--space-16);
+    block-size: var(--space-12);
+  }
+
+  /* The navy ink would vanish on the dark surface, so the dark theme shows the kit's white file instead. */
+  .brand__mark--dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .brand__mark--light {
+      display: none;
+    }
+
+    .brand__mark--dark {
+      display: block;
+    }
+  }
+
+  /* Below 768 px the title is visually hidden but stays in the home link's accessible name. */
+  .brand__name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    max-inline-size: 18em;
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: 700;
+
+    @variant tablet {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    @variant tablet {
+      gap: var(--space-4);
+    }
+  }
+
+  .language-links ul {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @variant tablet {
+      gap: var(--space-4);
+    }
+  }
+
+  .language-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--control-min-size);
+    font-family: var(--font-display);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    font-weight: 600;
+  }
+
+  /* On a Latin page «العربية» is the only Arabic text: system fonts draw it, so the page downloads no Arabic font. */
+  :root:not(:lang(ar)) .language-links a:lang(ar) {
+    font-family: system-ui, sans-serif;
+  }
+
+  /* The Menu control (link without JavaScript, button with it) and the dialog's Close button. */
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--control-min-size);
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--heading);
+    font-family: var(--font-display);
+    font-size: var(--fs-small);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+    text-decoration-line: none;
+    cursor: pointer;
+
+    @variant tablet {
+      font-size: var(--fs-body);
+    }
+  }
+
+  .menu-button:hover {
+    color: var(--action);
+  }
+
+  /* From 1140 px the full navigation replaces the Menu control. */
+  .site-header__actions > .menu-button {
+    @variant desktop {
+      display: none;
+    }
+  }
+
+  .main-nav {
+    display: none;
+
+    @variant desktop {
+      display: block;
+      border-block-start: 1px solid var(--line);
+    }
+  }
+
+  .main-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main-nav__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-block-size: var(--control-min-size);
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--heading);
+    font-family: var(--font-display);
+    font-size: var(--fs-body);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+    text-decoration-line: none;
+    cursor: pointer;
+  }
+
+  .main-nav__item:hover {
+    color: var(--action);
+  }
+
+  .main-nav__item[aria-expanded="true"] .main-nav__chevron {
+    transform: rotate(180deg);
+  }
+
+  .main-nav__group {
+    position: relative;
+  }
+
+  /* §4: the open disclosure list floats above the page, so it is a surface with the one shadow. */
+  .main-nav__menu {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: calc(-1 * var(--space-4));
+    z-index: 1;
+    min-inline-size: max-content;
+    margin: 0;
+    padding-block: var(--space-2);
+    list-style: none;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-surface);
+    box-shadow: var(--shadow-float);
+  }
+
+  .main-nav__menu a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--control-min-size);
+    padding-inline: var(--space-4);
+    color: var(--heading);
+    font-family: var(--font-display);
+    font-size: var(--fs-body);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+    text-decoration-line: none;
+  }
+
+  .main-nav__menu a:hover {
+    background-color: var(--tint);
+    color: var(--action);
+  }
+
+  /* Current page: aria-current plus a 2 px --action underline (design-system §2). A group whose list holds the
+     current page underlines its button too, so the current place shows while the list is closed. */
+  :is(.main-nav, .menu-dialog) [aria-current="page"],
+  .main-nav__item[data-current] {
+    text-decoration-line: underline;
+    text-decoration-color: var(--action);
+    text-decoration-thickness: 2px;
+  }
+
+  .main-nav :is([aria-current="page"], [data-current]) {
+    text-underline-offset: 0.45em;
+  }
+
+  /* §6 Mobile menu: a full-height panel at the inline end, where the Menu control sits. */
+  .menu-dialog {
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100%;
+    max-block-size: none;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    background-color: var(--surface);
+    color: var(--ink);
+    overscroll-behavior: contain;
+
+    /* From 480 px the panel leaves part of the page in view; 26rem holds the longest label on one line. */
+    @variant phablet {
+      inline-size: min(100%, 26rem);
+      border-start-start-radius: var(--r-surface);
+      border-end-start-radius: var(--r-surface);
+    }
+  }
+
+  .menu-dialog[open] {
+    box-shadow: var(--shadow-float);
+  }
+
+  .menu-dialog__panel {
+    display: grid;
+    align-content: start;
+    gap: var(--space-6);
+    box-sizing: border-box;
+    min-block-size: 100%;
+    padding: var(--space-4);
+  }
+
+  .menu-dialog__close {
+    justify-self: end;
+  }
+
+  .menu-dialog nav {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .menu-dialog__group {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .menu-dialog__group h2 {
+    margin: 0;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+  }
+
+  .menu-dialog__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu-dialog__list a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--control-min-size);
+    font-family: var(--font-display);
+    font-size: var(--fs-body);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+  }
+
+  /* §4 motion: open menus fade in, only for visitors who have not asked for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .main-nav__menu,
+    .menu-dialog[open] {
+      transition: opacity var(--duration-menu) var(--ease);
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Arabic pages only. The line stays in the flow under the header; lang-suggest.js reveals it before the
+     content below is laid out, so nothing moves. */
+  .language-suggestion {
+    margin-block: 0;
+    padding-block: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+
+  .language-suggestion button {
+    min-block-size: var(--control-min-size);
+    padding-inline: var(--space-4);
+    background: none;
+    border: 0;
+    color: var(--action);
+    font: inherit;
+    text-decoration-line: underline;
+    cursor: pointer;
+  }
+}
