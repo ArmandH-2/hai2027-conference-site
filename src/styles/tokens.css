@@ -1,0 +1,112 @@
+/* Design tokens: design-system.md §2 (colour), §3 (type scale), §4 (space, shape, depth, motion).
+   Every value the site's CSS uses comes from here; tests/unit/contrast.test.ts reads the colours from this file. */
+
+:root {
+  /* Native controls and scrollbars follow the visitor's theme. */
+  color-scheme: light dark;
+
+  /* §2 colour, light theme */
+  --paper: #FAF8F3;
+  --surface: #FFFFFF;
+  --tint: #F1F4F6;
+  --ink: #17242E;
+  --heading: #0F2A47;
+  --navy: #0F2A47;
+  --muted: #5B6B78;
+  --action: #0B7166;
+  --action-hover: #0F2A47;
+  --action-on-navy: #4FC3B3;
+  --on-navy: #FFFFFF;
+  --on-action: #FFFFFF;
+  --gold: #C9A24A;
+  --gold-on-navy: #D9B866;
+  --line: #DCE3E8;
+  --line-strong: #B9C4CC;
+  --focus: #0B7166;
+
+  /* §4 spacing: 4 px base. The number is the multiple of 4 px, as in Tailwind (space-6 = 24 px). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* §4 radii: exactly two */
+  --r-control: 4px;
+  --r-surface: 8px;
+
+  /* §4 elevation: the one shadow, only for layers that float above the page (open menu, dialog).
+     Navy #0F2A47 at 6% and 5%. Plain rgb(): color-mix() would make the minifier add a solid-navy fallback. */
+  --shadow-float: 0 1px 2px rgb(15 42 71 / 6%), 0 2px 8px rgb(15 42 71 / 5%);
+
+  /* §4 motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --duration-feedback: 180ms;
+  --duration-menu: 120ms;
+
+  /* §6 controls: buttons and other standalone targets */
+  --control-min-size: 48px;
+
+  /* §3 type scale (ratio 1.25, root 16 px). H3 and body differ per script, below. */
+  --fs-display: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem);
+  --fs-h2: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  --fs-lead: clamp(1.4rem, 1.1rem + 1.3vw, 2.05rem);
+  --fs-small: 0.875rem;
+  --lh-small: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0B1726;
+    --surface: #10213A;
+    --tint: #0E1D31;
+    --ink: #E3E9EE;
+    --heading: #F2F5F8;
+    /* The submission block stays navy so it is still the one distinct object. */
+    --navy: #132B47;
+    --muted: #A3B1BD;
+    --action: #4FC3B3;
+    --action-hover: #F2F5F8;
+    --on-action: #0B1726;
+    --gold: #D9B866;
+    --line: #22364F;
+    --line-strong: #3A5270;
+    --focus: #4FC3B3;
+  }
+}
+
+/* §3 per-script roles. Families are interim system stacks; the self-hosted IBM Plex and Noto Naskh
+   families replace them here and nowhere else. */
+:lang(ar) {
+  --font-display: system-ui, sans-serif;
+  --font-reading: serif;
+  --fs-h3: 1.1875rem;
+  --fs-body: 1.1875rem;
+  --lh-display: 1.45;
+  --lh-h2: 1.5;
+  --lh-h3: 1.55;
+  --lh-lead: 1.85;
+  --lh-body: 1.9;
+  /* No letter-spacing on Arabic: it breaks the joins between letters. */
+  --tracking-display: 0;
+  --tracking-h2: 0;
+}
+
+:lang(en),
+:lang(fr) {
+  --font-display: system-ui, sans-serif;
+  --font-reading: ui-serif, serif;
+  --fs-h3: 1.25rem;
+  --fs-body: 1.125rem;
+  --lh-display: 1.1;
+  --lh-h2: 1.2;
+  --lh-h3: 1.3;
+  --lh-lead: 1.45;
+  --lh-body: 1.6;
+  --tracking-display: -0.01em;
+  --tracking-h2: -0.005em;
+}

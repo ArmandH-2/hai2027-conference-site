@@ -1,0 +1,46 @@
+---
+// Action icons only (design-system §5, rulebook V9): each sits beside a visible text label, so it is
+// hidden from assistive technology. Inlined at build from the pinned @tabler/icons package.
+import chevronDown from '@tabler/icons/outline/chevron-down.svg?raw';
+import fileDownload from '@tabler/icons/outline/file-download.svg?raw';
+import menu2 from '@tabler/icons/outline/menu-2.svg?raw';
+import printer from '@tabler/icons/outline/printer.svg?raw';
+import x from '@tabler/icons/outline/x.svg?raw';
+
+// The one list of allowed icons: adding a name here is a design-system §5 change.
+const ICONS = {
+  'menu-2': menu2,
+  'chevron-down': chevronDown,
+  x,
+  printer,
+  'file-download': fileDownload,
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+// Keep Tabler's paths and set every <svg> attribute here, so size, stroke and colour follow §5.
+const paths = /<svg[^>]*>([\s\S]*)<\/svg>/.exec(ICONS[name])?.[1];
+if (paths === undefined) throw new Error(`Icon: @tabler/icons file for "${name}" has no <svg> element`);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="1.25em"
+  height="1.25em"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+  set:html={paths}
+/>
