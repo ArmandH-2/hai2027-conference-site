@@ -39,4 +39,4 @@ The font and Home budgets were raised on 25 and 26 Nov 2026 (from 180, 100 and 2
 
 ## Enforcement
 
-Lighthouse CI runs on every pull request against the built site with a `budget.json` holding the numbers above; a PR that breaks a budget fails. Re-measure on a real 360 px Android over a mobile-data connection before launch.
+Lighthouse CI runs on every pull request against the built site, served by `pnpm preview`. The numbers above are asserted in `lighthouserc.cjs` with `assertMatrix`: `resource-summary` size and count assertions per URL pattern (Lighthouse 13 has no budget-file audit, so a separate budget file would not be enforced). The assertions cover JavaScript, CSS, HTML (30 KB) and images (250 KB) on every page, fonts by locale (240 KB on Arabic pages and the English call for papers, 120 KB on other English pages), the Home total (300 KB), at most 15 requests and no third-party requests. They run on Home, call for papers and Submit in both locales, alongside the score and metric thresholds in the table above. A pull request that breaks one fails the `lighthouse` job. Re-measure on a real 360 px Android over a mobile-data connection before launch.

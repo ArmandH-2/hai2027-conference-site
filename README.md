@@ -6,7 +6,21 @@ The site presents the conference and sends authors to the official submission sy
 
 ## Status
 
-Design blueprint. No production code yet. The implementation follows the documents below.
+Milestone 1 (foundation) is built: a static Astro site with Arabic under `/ar/`, English under `/en/` and a root redirect; the base layout with the Content Security Policy and page metadata; the link allowlist; date, plural and schedule logic; the built-site guard that checks every page after each build; browser, accessibility and privacy tests; Lighthouse budgets; and CI. The pages are placeholders. The visual layer (design tokens, fonts, components) and the real pages follow from milestone 2; see the [implementation plan](docs/plans/2026-11-25-implementation-plan.md).
+
+## Develop
+
+Requirements: Node 24 and pnpm 10.34.6.
+
+| Command | What it does |
+|---|---|
+| `pnpm install` | Installs the locked dependencies and the git hooks |
+| `pnpm test` | Unit tests (Vitest) |
+| `pnpm build` | Type-checks, builds to `dist/` and runs the built-site guard |
+| `pnpm e2e` | Browser tests in Chromium and WebKit; run `pnpm build` first. On the first run, `pnpm exec playwright install chromium webkit` |
+| `pnpm exec lhci autorun` | Lighthouse budgets against the built site; needs Chrome installed |
+
+The pre-commit hook runs gitleaks on staged changes when gitleaks is installed.
 
 ## Where things are
 
