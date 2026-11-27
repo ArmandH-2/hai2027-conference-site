@@ -374,7 +374,7 @@
   /* Footer (docs/ux/sitemap-and-navigation.md, "Footer"). From 768 px the three site-map columns are a subgrid
      of the footer grid, so their headings share one row (one baseline) and their lists line up below. */
   .site-footer {
-    padding-block: var(--space-8) var(--space-6);
+    padding-block: var(--space-16) var(--space-8);
   }
 
   .site-footer h2,
@@ -387,7 +387,7 @@
 
   .site-footer__grid {
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-12);
 
     @variant tablet {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -459,7 +459,7 @@
   }
 
   .site-footer__legal {
-    margin-block-start: var(--space-8);
+    margin-block-start: var(--space-12);
     padding-block-start: var(--space-6);
     border-block-start: 1px solid var(--line-strong);
     font-family: var(--font-display);
