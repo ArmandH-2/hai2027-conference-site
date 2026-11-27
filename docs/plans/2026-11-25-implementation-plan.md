@@ -36,6 +36,7 @@ The owner asked for maximum professionalism and nothing that looks AI-made. UI t
 - **4.3:** DatesTable instead of a timeline.
 - **6.3:** contact is a `mailto:` link only.
 - **V21, narrating the interface (owner, later on 26 Nov):** no caption under external buttons, no "(Microsoft Forms)" in the submit label (it is "Submit an abstract" / «تقديم ملخص»), no official strip, no footer privacy sentence, no sentence introducing the contact email. Affects Tasks 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 4.1 and 4.2, edited in place. The Submit page keeps its security note and "Where your data goes" because that page is about submission. Why on-page domain statements are no defence: threat model T2.
+- **Milestone 1 scope:** Task 1.5 and the font step of Task 1.6 moved to the start of milestone 2, because they depend on the revised design system. Milestone 1 ships without a visual layer.
 - **Also:** fonts are IBM Plex (decided 26 Nov): Arabic pages ≈ 230 KB worst case (Plex Sans Arabic 600 + 700, Naskh variable, Plex Sans Latin), Latin pages 106.7 KB, both inside P1's raised budgets. Task 1.6 installs these instead of the Task 1.1 font packages. Task 7.1 drops the gold rule from the share card (gold stays inside the mark).
 
 ## Global constraints
@@ -77,7 +78,7 @@ Also covered: French "1er" for the first day of a month (`1er mars 2027`, Task 1
 ```
 astro.config.mjs            base, i18n, CSP, fonts, Tailwind plugin
 pnpm-workspace.yaml         minimumReleaseAge, onlyBuiltDependencies
-vitest.config.ts · playwright.config.ts · lighthouserc.cjs · budget.json · lefthook.yml
+vitest.config.ts · playwright.config.ts · lighthouserc.cjs · budget.json (not built: replaced by resource-summary assertions in lighthouserc.cjs) · lefthook.yml
 .github/workflows/ci.yml · codeql.yml · .github/dependabot.yml
 scripts/
   check-dist.ts             post-build guard (CLI), uses lib/dist-rules.ts
@@ -257,12 +258,12 @@ expect(panelState(new Date('2027-03-20T08:00:00Z'), m)).toBe('past');
 
 ### Task 1.8: browser tests and budgets
 
-**Files:** create `playwright.config.ts`, `tests/e2e/{a11y,privacy}.spec.ts`, `tests/e2e/routes.ts`, `lighthouserc.cjs`, `budget.json`.
+**Files:** create `playwright.config.ts`, `tests/e2e/{a11y,privacy}.spec.ts`, `tests/e2e/routes.ts`, `lighthouserc.cjs`, `budget.json`. *(Built differently: Lighthouse 13 has no budget-file audit, so `budget.json` was never created. The budgets are `resource-summary` assertions in `lighthouserc.cjs`.)*
 
 - [ ] **Step 1:** `playwright.config.ts`: `webServer` = `pnpm preview` on port 4321, `baseURL` `http://localhost:4321`, projects `chromium` and `webkit`. `tests/e2e/routes.ts` exports every URL from `staticPaths()`.
 - [ ] **Step 2:** `a11y.spec.ts`: for every route, light and dark (`colorScheme`), `AxeBuilder` with tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa` → `violations` equals `[]`.
 - [ ] **Step 3:** `privacy.spec.ts`: for every route, every request URL starts with the preview origin; `context.cookies()` is empty; `localStorage.length` is 0.
-- [ ] **Step 4:** `budget.json` with the global-constraint numbers (`resourceSizes` script 10, stylesheet 25, font 240 on Arabic paths and `/en/call-for-papers/` / 120 on other `/en/*`, total 300 on Home; `resourceCounts` total 15, third-party 0). `lighthouserc.cjs`: `staticDistDir: 'dist'` cannot serve under a base, so `startServerCommand: 'pnpm preview'`, URLs = Home, call for papers and Submit in both locales; assertions: performance ≥ 0.95, accessibility, best-practices and seo = 1, LCP ≤ 2500, CLS ≤ 0.05, TBT ≤ 100.
+- [ ] **Step 4:** *(Replaced by `resource-summary` size and count assertions in `lighthouserc.cjs`; no `budget.json` exists.)* `budget.json` with the global-constraint numbers (`resourceSizes` script 10, stylesheet 25, font 240 on Arabic paths and `/en/call-for-papers/` / 120 on other `/en/*`, total 300 on Home; `resourceCounts` total 15, third-party 0). `lighthouserc.cjs`: `staticDistDir: 'dist'` cannot serve under a base, so `startServerCommand: 'pnpm preview'`, URLs = Home, call for papers and Submit in both locales; assertions: performance ≥ 0.95, accessibility, best-practices and seo = 1, LCP ≤ 2500, CLS ≤ 0.05, TBT ≤ 100.
 - [ ] **Step 5:** run `pnpm e2e` and `pnpm dlx @lhci/cli@0.16.1 autorun` locally: pass on the placeholder pages. Commit `test(e2e): add axe, privacy and Lighthouse budget checks`.
 
 ### Task 1.9: CI and repository safety
