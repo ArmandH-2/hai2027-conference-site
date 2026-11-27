@@ -22,7 +22,7 @@ describe('primary navigation', () => {
     const attend = items.find((item) => item.kind === 'group' && item.label === ar.nav.groups.attend);
     expect(attend).toMatchObject({ current: true });
     const current = items.flatMap((item) => (item.kind === 'link' ? [item] : item.links)).filter((l) => l.current);
-    expect(current).toEqual([{ label: ar.nav.links.venue, href: pagePath('ar', 'venue'), current: true }]);
+    expect(current).toEqual([{ page: 'venue', label: ar.nav.links.venue, href: pagePath('ar', 'venue'), current: true }]);
     expect(items.some((item) => item.kind === 'group' && item.label === ar.nav.groups.about && item.current)).toBe(false);
   });
 });
