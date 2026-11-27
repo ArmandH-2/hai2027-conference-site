@@ -38,8 +38,11 @@ const DROP_SHADOW = /\bdrop-shadow\(/i;
 const PX = /\dpx\b/i;
 /** The line height in the `font` shorthand follows a slash: `16px/20px serif`. */
 const FONT_LINE_HEIGHT_PX = /\/\s*\S*\dpx\b/i;
-/** Caps how many combinations var() resolution explores, so a pathological sheet can't blow up the check. */
-const MAX_RESOLUTIONS = 64;
+/**
+ * Caps how many combinations var() resolution explores, so a pathological sheet can't blow up the check.
+ * Going past it throws instead of checking a subset: a value left unchecked must fail the build, not pass it.
+ */
+const MAX_RESOLUTIONS = 256;
 
 export function checkCss(file: string, css: string): Violation[] {
   const root = postcss.parse(css, { from: file });
@@ -157,8 +160,10 @@ function resolve(value: string, definitions: Definitions, seen: ReadonlySet<stri
   const results = new Set<string>();
   for (const replacement of replacements) {
     for (const suffix of suffixes) {
-      if (results.size >= MAX_RESOLUTIONS) return [...results];
       results.add(prefix + replacement + suffix);
+      if (results.size > MAX_RESOLUTIONS) {
+        throw new Error(`css-rules: "${value}" has more than ${MAX_RESOLUTIONS} possible values through var()`);
+      }
     }
   }
   return [...results];
