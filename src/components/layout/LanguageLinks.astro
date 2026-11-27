@@ -1,0 +1,36 @@
+---
+import { t } from '../../i18n';
+import { FR_PATH, FR_PUBLISHED, pagePath, type PageId } from '../../lib/routes';
+
+interface Props {
+  locale: 'ar' | 'en' | 'fr';
+  /** The page whose twins are linked. */
+  page: PageId;
+}
+
+const { locale, page } = Astro.props;
+// The French page has no strings of its own yet; the names below are the same in every locale.
+const ui = t(locale === 'fr' ? 'en' : locale);
+
+// Each language is named in itself, so the visitor can find it without reading the current one.
+const links = [
+  ...(['ar', 'en'] as const)
+    .filter((other) => other !== locale)
+    .map((other) => ({ lang: other, name: ui.lang[other], href: pagePath(other, page) })),
+  ...(FR_PUBLISHED && locale !== 'fr' ? [{ lang: 'fr' as const, name: ui.lang.fr, href: FR_PATH }] : []),
+];
+---
+
+<nav class="language-links" aria-label={ui.lang.groupLabel}>
+  <ul>
+    {
+      links.map(({ lang, name, href }) => (
+        <li>
+          <a href={href} lang={lang} hreflang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+            {name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
