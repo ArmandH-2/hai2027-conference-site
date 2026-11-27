@@ -35,6 +35,9 @@
   --space-16: 64px;
   --space-24: 96px;
 
+  /* §4 grid: content max width */
+  --content-max: 1200px;
+
   /* §4 radii: exactly two */
   --r-control: 4px;
   --r-surface: 8px;

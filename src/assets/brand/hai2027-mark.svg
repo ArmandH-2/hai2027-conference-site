@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 751" width="1000" height="751"><g transform="translate(-81.93 -186.61) scale(2.2758)"><mask id="qv1" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><path d="M244 318 Q202 214 158 112" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M213 248 L176 236" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M196 206 L156 186" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M180 168 L150 146" stroke="#000" stroke-width="5" stroke-linecap="round"/></mask>
+<path d="M248.00 326.00 Q98 262 146.00 92.00 Q246 176 248.00 326.00 Z" fill="#0F2A47" mask="url(#qv1)"/>
+<path d="M276.00 354.46 L276.00 252.00 L318.00 210.00 L318.00 157.16" fill="none" stroke="#0E8C7F" stroke-width="12" stroke-linejoin="round"/>
+<circle cx="318" cy="150" r="8.16" fill="none" stroke="#0E8C7F" stroke-width="6.0"/>
+<path d="M300.00 343.56 L300.00 272.00 L352.00 220.00 L352.00 119.16" fill="none" stroke="#0E8C7F" stroke-width="12" stroke-linejoin="round"/>
+<circle cx="352" cy="112" r="8.16" fill="none" stroke="#0E8C7F" stroke-width="6.0"/>
+<path d="M324.00 335.36 L324.00 292.00 L384.00 232.00 L384.00 179.16" fill="none" stroke="#0E8C7F" stroke-width="12" stroke-linejoin="round"/>
+<circle cx="384" cy="172" r="8.16" fill="none" stroke="#0E8C7F" stroke-width="6.0"/>
+<path d="M348.00 328.81 L348.00 312.00 L414.00 246.00 L414.00 233.16" fill="none" stroke="#0E8C7F" stroke-width="12" stroke-linejoin="round"/>
+<circle cx="414" cy="226" r="8.16" fill="none" stroke="#0E8C7F" stroke-width="6.0"/>
+<circle cx="252" cy="158" r="30" fill="#C9A24A"/>
+<path d="M256.00 352.00 C308.00 318.00 392.00 300.00 468.00 302.00 Q480.00 315.00 462.00 324.00 C390.00 328.00 308.00 342.00 256.00 372.00 Z" fill="#0F2A47"/><path d="M256.00 352.00 C204.00 318.00 120.00 300.00 44.00 302.00 Q32.00 315.00 50.00 324.00 C122.00 328.00 204.00 342.00 256.00 372.00 Z" fill="#0F2A47"/>
+<path d="M58 344 C130 342 206 356 256 386 C306 356 382 342 454 344" fill="none" stroke="#C9A24A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 366 C134 366 206 378 256 404 C306 378 378 366 448 366" fill="none" stroke="#0F2A47" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

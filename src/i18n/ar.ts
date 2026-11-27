@@ -2,6 +2,10 @@ import type { UiStrings } from './ui';
 
 export const ar = {
   skip: { toContent: 'تخطَّ إلى المحتوى' },
+  brand: {
+    title: 'الإنسانية في عصر الذكاء الاصطناعي',
+    sealAlt: 'الجامعة الإسلامية في لبنان',
+  },
   lang: {
     groupLabel: 'اللغات',
     ar: 'العربية',
@@ -11,7 +15,7 @@ export const ar = {
     dismissSuggestion: 'إخفاء',
   },
   nav: {
-    label: 'الرئيسية',
+    label: 'التنقل الرئيسي',
     groups: { about: 'عن المؤتمر', attend: 'الحضور' },
     links: {
       home: 'الرئيسية',
@@ -28,7 +32,7 @@ export const ar = {
     },
     remote: 'المشاركة عن بُعد',
   },
-  menu: { open: 'القائمة' },
+  menu: { open: 'القائمة', close: 'إغلاق' },
   pages: {
     home: 'الرئيسية',
     'call-for-papers': 'دعوة للمشاركة',

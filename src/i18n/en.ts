@@ -2,6 +2,10 @@ import type { UiStrings } from './ui';
 
 export const en = {
   skip: { toContent: 'Skip to content' },
+  brand: {
+    title: 'Humanity in the Age of Artificial Intelligence',
+    sealAlt: 'Islamic University of Lebanon',
+  },
   lang: {
     groupLabel: 'Languages',
     ar: 'العربية',
@@ -28,7 +32,7 @@ export const en = {
     },
     remote: 'Remote participation',
   },
-  menu: { open: 'Menu' },
+  menu: { open: 'Menu', close: 'Close' },
   pages: {
     home: 'Home',
     'call-for-papers': 'Call for papers',
