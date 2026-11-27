@@ -144,6 +144,11 @@
     font-weight: 600;
   }
 
+  /* On a Latin page «العربية» is the only Arabic text: system fonts draw it, so the page downloads no Arabic font. */
+  :root:not(:lang(ar)) .language-links a:lang(ar) {
+    font-family: system-ui, sans-serif;
+  }
+
   .language-suggestion {
     margin: 0;
     padding: var(--space-2) var(--space-4);

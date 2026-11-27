@@ -3,6 +3,7 @@
    Tailwind scans only src/ for class names: left to itself it reads the whole repo, and words in the
    docs and tests would turn into shipped utilities. */
 @import "tailwindcss" source("../");
+@import "./fonts.css";
 @import "./tokens.css";
 @import "./base.css";
 

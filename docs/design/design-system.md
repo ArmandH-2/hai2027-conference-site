@@ -76,6 +76,8 @@ Decided 26 Nov 2026 (open question 1 in the [audit](anti-slop-audit-2026-11-26.m
 
 All four families (Plex Sans Arabic, Plex Sans, Plex Serif, Noto Naskh Arabic) are open source (SIL OFL), actively maintained (IBM for Plex, Google for Noto), and available on Fontsource for self-hosting ([ADR 0004](../architecture/adr/0004-font-hosting.md)).
 
+Font stacks (`--font-display`, `--font-reading` in the `:lang()` blocks of `tokens.css`): the web font, then its metric-matched fallback face (Arial or Times New Roman resized to the web font's width, see ADR 0004), then the generic family. The Arabic files hold only Arabic letters, so IBM Plex Sans follows both Arabic faces and draws the digits, Latin fragments and word spaces on Arabic pages; a Latin fragment tagged `lang="en"` or `lang="fr"` on an Arabic page also reads in Plex Sans, never Plex Serif. On Latin pages the «العربية» language link is set in the system font, so one word does not download Plex Sans Arabic.
+
 Scale (ratio 1.25, root 16 px), 6 sizes per script:
 
 | Step | Size | Arabic use | Latin use |
