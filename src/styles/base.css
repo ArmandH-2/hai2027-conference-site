@@ -1,0 +1,180 @@
+/* Element defaults and the shared button styles (design-system §3, §4, §6), all on tokens.css.
+   Layered so Tailwind utilities, which sit in the later `utilities` layer, can still override them. */
+
+@layer base {
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-reading);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--heading);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tracking-h2);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--action);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--action-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* §3: numerals are tabular, so dates and figures line up. */
+  time,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    padding-block-end: var(--space-3);
+    text-align: start;
+    font-family: var(--font-display);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    font-weight: 600;
+    color: var(--heading);
+    border-block-end: 1px solid var(--line-strong);
+  }
+
+  td {
+    padding-block: var(--space-3);
+    vertical-align: baseline;
+    border-block-end: 1px solid var(--line);
+  }
+
+  :where(th, td):not(:last-child) {
+    padding-inline-end: var(--space-4);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition: color var(--duration-feedback) var(--ease);
+    }
+  }
+}
+
+@layer components {
+  /* Navy surfaces (submission block, footer): text, links and focus switch to their on-navy colours. */
+  .surface-navy {
+    background-color: var(--navy);
+    color: var(--on-navy);
+  }
+
+  .surface-navy a:not(.btn) {
+    color: var(--action-on-navy);
+  }
+
+  .surface-navy a:not(.btn):hover {
+    color: var(--on-navy);
+  }
+
+  .surface-navy :focus-visible {
+    outline-color: var(--action-on-navy);
+  }
+
+  /* §6 Button: <a class="btn"> for links, <button class="btn"> for actions. One primary per view. */
+  .btn {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 var(--space-2);
+    min-block-size: var(--control-min-size);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-6);
+    border: 1px solid transparent;
+    border-radius: var(--r-control);
+    font-family: var(--font-display);
+    font-size: var(--fs-body);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+    text-align: center;
+    text-decoration-line: none;
+    cursor: pointer;
+  }
+
+  .btn--primary {
+    background-color: var(--action);
+    color: var(--on-action);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--action-hover);
+    color: var(--on-action);
+  }
+
+  .btn--secondary {
+    background-color: transparent;
+    color: var(--action);
+    border-color: var(--line-strong);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--tint);
+    color: var(--action-hover);
+  }
+
+  .btn--on-navy {
+    background-color: var(--action-on-navy);
+    color: var(--navy);
+  }
+
+  .btn--on-navy:hover {
+    background-color: var(--on-navy);
+    color: var(--navy);
+  }
+
+  /* §4 motion: colour feedback and a 1 px press, only for visitors who have not asked for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .btn {
+      transition-property: background-color, color, border-color;
+      transition-duration: var(--duration-feedback);
+      transition-timing-function: var(--ease);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+  }
+}
