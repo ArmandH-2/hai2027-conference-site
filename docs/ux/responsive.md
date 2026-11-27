@@ -12,6 +12,8 @@ Mobile-first CSS: base styles target a 360 px phone; breakpoints add layout. Mea
 | `laptop` | 960 px | Hero becomes two columns (title side 1.55fr, submission block 1fr). Sticky bar disappears; the compact submission block appears in a side column on Call for papers, Submit and Dates. |
 | `desktop` | 1140 px | Full horizontal navigation; its Submit item is the header's only submit entry. |
 
+These are the only breakpoints Tailwind knows (`phablet:`, `tablet:`, `laptop:`, `desktop:`, and `@variant` in CSS), set in `src/styles/global.css`.
+
 Content max width 1200 px. Reading text max about 65 characters (set as `42ch` for Arabic Naskh: Naskh's `ch` unit is narrow, and 42ch renders about 62 to 65 Arabic characters per line, measured in the mocks).
 
 ## Rules
