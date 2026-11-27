@@ -179,6 +179,62 @@ describe('custom properties', () => {
     // Nine properties with two values each: 512 combinations, past the cap of 256.
     const names = Array.from({ length: 9 }, (_, i) => `--v${i}`);
     const css = `:root { ${names.map((n) => `${n}: 1`).join('; ')} } .y { ${names.map((n) => `${n}: 2`).join('; ')} }`;
-    expect(() => check(`${css} .x { filter: ${names.map((n) => `var(${n})`).join(' ')} }`)).toThrow(/more than 256/);
+    expect(() => check(`${css} .x { box-shadow: ${names.map((n) => `var(${n})`).join(' ')} }`)).toThrow(/more than 256/);
+  });
+
+  it('reads `initial` as unset, so the fallback applies', () => {
+    expect(check(withRule('* { --a: initial } .x { margin: 0 var(--a, 4px) 0 4px }'))).toEqual([]);
+  });
+
+  it("finds a drop-shadow in Tailwind's filter chain, however many filter utilities there are", () => {
+    // Tailwind's chain: nine properties, each reset to initial and given values by utilities.
+    const names = ['blur', 'brightness', 'contrast', 'grayscale', 'hue-rotate', 'invert', 'saturate', 'sepia', 'drop-shadow'];
+    const reset = `* { ${names.map((n) => `--tw-${n}: initial`).join('; ')} }`;
+    const utilities = names.slice(0, -1).flatMap((n) => [`.a-${n} { --tw-${n}: ${n}(1) }`, `.b-${n} { --tw-${n}: ${n}(0) }`]);
+    const chain = `.f { filter: ${names.map((n) => `var(--tw-${n},)`).join(' ')} }`;
+    expect(check(withRule(`${reset} ${utilities.join(' ')} ${chain}`))).toEqual([]);
+    const dropShadow = '.d { --tw-drop-shadow: drop-shadow(0 1px 1px #000) }';
+    expect(rulesOf(withRule(`${reset} ${utilities.join(' ')} ${dropShadow} ${chain}`))).toEqual(['css-shadow']);
+  });
+
+  it('gives a property used twice in one value the same value both times', () => {
+    // Per-script spacing, mirrored: on any one element both sides get the same --g.
+    expect(check(withRule(':lang(ar) { --g: 8px } :lang(en) { --g: 12px } .x { margin: 0 var(--g) 0 var(--g) }'))).toEqual(
+      [],
+    );
+    expect(rulesOf(withRule(':lang(ar) { --g: 8px } .x { margin: 0 var(--g) 0 var(--h, 4px) }'))).toEqual([
+      'css-physical',
+    ]);
+  });
+
+  it('only resolves the properties a rule reads', () => {
+    // Tailwind's translate utilities, 17 of them: 289 combinations, but no rule reads translate.
+    const utilities = Array.from({ length: 17 }, (_, i) => `.a${i} { --tw-translate-x: ${i}px; --tw-translate-y: ${i}px }`);
+    expect(check(withRule(`${utilities.join(' ')} .t { translate: var(--tw-translate-x) var(--tw-translate-y) }`))).toEqual(
+      [],
+    );
+  });
+});
+
+describe('design tokens outside :root', () => {
+  it('does not let a utility widen the radius tokens', () => {
+    const violations = check(withRule('.\\[--r-surface\\:9999px\\] { --r-surface: 9999px } .pill { border-radius: 9999px }'));
+    expect(violations.map((v) => [v.rule, v.detail])).toEqual([
+      ['css-radius', '.\\[--r-surface\\:9999px\\] { --r-surface: 9999px }'],
+      ['css-radius', '.pill { border-radius: 9999px }'],
+    ]);
+  });
+
+  it('does not let a utility widen the shadow token', () => {
+    const violations = check(withRule('.y { --shadow-float: 0 8px 24px #0008 } .card { box-shadow: 0 8px 24px #0008 }'));
+    expect(violations.map((v) => [v.rule, v.detail])).toEqual([
+      ['css-shadow', '.y { --shadow-float: 0 8px 24px #0008 }'],
+      ['css-shadow', '.card { box-shadow: 0 8px 24px #0008 }'],
+    ]);
+  });
+
+  it('reads the tokens from :root in both themes', () => {
+    const dark = '@media (prefers-color-scheme: dark) { :root { --r-surface: 8px; --shadow-float: 0 1px 2px #0003 } }';
+    expect(check(withRule(`${dark} .x { box-shadow: 0 1px 2px #0003 }`))).toEqual([]);
   });
 });
