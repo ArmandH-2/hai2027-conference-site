@@ -7,5 +7,6 @@ if (suggestion && preferred && /^en/i.test(preferred)) {
   suggestion.hidden = false;
   suggestion.querySelector('[data-dismiss]')?.addEventListener('click', () => {
     suggestion.hidden = true;
+    document.getElementById('main')?.focus();
   });
 }
