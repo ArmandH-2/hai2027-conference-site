@@ -95,6 +95,15 @@ test.describe('desktop navigation (1280 px)', () => {
 test.describe('menu dialog (360 px)', () => {
   test.use({ viewport: { width: 360, height: 800 } });
 
+  test('closes when a link inside it is followed, even a same-page anchor', async ({ page }) => {
+    await page.goto(`${BASE}/en/venue/`);
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Menu' });
+    await dialog.getByRole('link', { name: 'Remote participation' }).click();
+    await expect(page).toHaveURL(/\/en\/venue\/#remote$/);
+    await expect(dialog).toBeHidden();
+  });
+
   test('opens, keeps focus inside, closes on Esc and returns focus to the Menu button', async ({ page }) => {
     await page.goto(`${BASE}/en/dates/`);
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
