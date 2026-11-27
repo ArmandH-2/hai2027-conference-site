@@ -56,11 +56,16 @@
     }
   }
 
-  /* The last element of the body, so at the very end of the page it rests below the footer instead of over it. */
+  /* The last element of the body, so at the very end of the page it rests below the footer instead of over it.
+     Its height is exactly the reserve above, border included, so the two cannot drift apart. */
   .submit-bar {
     position: sticky;
     inset-block-end: 0;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    block-size: calc(var(--sticky-bar-size) + env(safe-area-inset-bottom));
     padding-block-end: env(safe-area-inset-bottom);
     border-block-start: 1px solid var(--line-strong);
 
@@ -78,8 +83,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
-    min-block-size: var(--sticky-bar-size);
+    gap: var(--space-2);
+    flex: 1;
     padding-block: var(--space-2);
   }
 
@@ -94,8 +99,15 @@
     font-weight: 600;
   }
 
+  /* One line in small type with tighter padding: the label and the button then share a 320 px row, and the bar
+     keeps the same height in both languages. */
   .submit-bar .btn {
     flex: none;
+    padding-block: 0;
+    padding-inline: var(--space-3);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    white-space: nowrap;
   }
 
   /* Landscape phones: the button alone, so the bar does not take a third of a short screen. */
