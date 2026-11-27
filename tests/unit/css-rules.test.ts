@@ -174,4 +174,11 @@ describe('custom properties', () => {
   it('survives a reference cycle', () => {
     expect(rulesOf(':root { --a: var(--b); --b: var(--a) } .x { line-height: var(--a) }')).toEqual([]);
   });
+
+  it('throws rather than check only some of a value with too many combinations', () => {
+    // Nine properties with two values each: 512 combinations, past the cap of 256.
+    const names = Array.from({ length: 9 }, (_, i) => `--v${i}`);
+    const css = `:root { ${names.map((n) => `${n}: 1`).join('; ')} } .y { ${names.map((n) => `${n}: 2`).join('; ')} }`;
+    expect(() => check(`${css} .x { filter: ${names.map((n) => `var(${n})`).join(' ')} }`)).toThrow(/more than 256/);
+  });
 });
