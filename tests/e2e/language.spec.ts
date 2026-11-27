@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { CONTENT_ROUTES } from './routes.ts';
 
 const BASE = '/conferences/hai2027';
@@ -82,6 +82,54 @@ test.describe('English suggestion on Arabic pages', () => {
         expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
       });
     }
+  });
+
+  test.describe('language list set by hand', () => {
+    /** Replaces navigator.languages before any page script runs. */
+    const preferLanguages = (page: Page, languages: string[]) =>
+      page.addInitScript((list) => {
+        Object.defineProperty(Navigator.prototype, 'languages', { get: () => list });
+      }, languages);
+
+    test('English ahead of Arabic, after another language, shows it', async ({ page }) => {
+      await preferLanguages(page, ['fr-FR', 'en-US', 'ar']);
+      await page.goto(`${BASE}/ar/dates/`);
+      await expect(page.getByRole('link', { name: 'Read this page in English' })).toBeVisible();
+    });
+
+    test('an empty list shows nothing', async ({ page }) => {
+      await preferLanguages(page, []);
+      await page.goto(`${BASE}/ar/dates/`);
+      await page.waitForLoadState('networkidle');
+      await expect(page.getByRole('link', { name: 'Read this page in English' })).toBeHidden();
+    });
+
+    test('appearing moves nothing on the page', async ({ page, browserName }) => {
+      test.skip(browserName === 'webkit', 'WebKit has no Layout Instability API');
+      await page.setViewportSize({ width: 360, height: 800 });
+      await preferLanguages(page, ['en-US', 'ar']);
+      // A slow script, as on a phone network: a page that paints its content before the script runs would shift.
+      await page.route('**/lang-suggest.*.js', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await route.continue();
+      });
+      await page.addInitScript(() => {
+        const win = window as typeof window & { layoutShift: number };
+        win.layoutShift = 0;
+        new PerformanceObserver((list) => {
+          for (const entry of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
+            if (!entry.hadRecentInput) win.layoutShift += entry.value;
+          }
+        }).observe({ type: 'layout-shift', buffered: true });
+      });
+      await page.goto(`${BASE}/ar/dates/`);
+      await expect(page.getByRole('link', { name: 'Read this page in English' })).toBeVisible();
+      await page.waitForLoadState('networkidle');
+      const shift = await page.evaluate(() => (window as typeof window & { layoutShift: number }).layoutShift);
+      // Revealing the line after the content had painted measured about 0.01 with only a heading below the header,
+      // so next to nothing is allowed.
+      expect(shift).toBeLessThan(0.001);
+    });
   });
 
   test.describe('Arabic-first browser', () => {
