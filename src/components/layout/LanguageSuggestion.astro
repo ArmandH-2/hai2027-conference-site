@@ -1,6 +1,8 @@
 ---
 import { t } from '../../i18n';
 import { pagePath, type PageId } from '../../lib/routes';
+// A URL, not a bundled module: the script must run as a classic, parser-blocking script (see the file).
+import scriptUrl from '../../scripts/lang-suggest.js?url';
 
 interface Props {
   page: PageId;
@@ -10,12 +12,9 @@ const { page } = Astro.props;
 const { lang } = t('en');
 ---
 
-<!-- Hidden until the script finds an English-first browser, so without JavaScript nothing shows. -->
-<p class="language-suggestion" lang="en" dir="ltr" data-language-suggestion hidden>
+{/* Hidden until the script finds an English-first browser, so without JavaScript nothing shows. */}
+<p class="language-suggestion wrap" lang="en" dir="ltr" data-language-suggestion hidden>
   <a href={pagePath('en', page)}>{lang.suggestEnglish}</a>
   <button type="button" data-dismiss>{lang.dismissSuggestion}</button>
 </p>
-
-<script>
-  import '../../scripts/lang-suggest';
-</script>
+<script is:inline src={scriptUrl}></script>
