@@ -1,37 +1,7 @@
 // WCAG 2.2 contrast for every text pair the design system puts together (design-system.md §2).
 // The colours are read from src/styles/tokens.css itself, so the stylesheet stays the one source of truth.
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-
-type Theme = ReadonlyMap<string, string>;
-
-const TOKENS_CSS = readFileSync(new URL('../../src/styles/tokens.css', import.meta.url), 'utf8').replace(
-  /\/\*[\s\S]*?\*\//g,
-  '',
-);
-
-const DARK_BLOCK = /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}\s*\}/;
-
-/** `--name: #RRGGBB;` declarations in one rule body. Other tokens (sizes, radii) are skipped. */
-function hexTokens(body: string): Map<string, string> {
-  const tokens = new Map<string, string>();
-  for (const [, name, hex] of body.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-f]{6})\s*;/gi)) {
-    if (name && hex) tokens.set(name, hex);
-  }
-  return tokens;
-}
-
-function parseThemes(css: string): { light: Theme; dark: Theme; darkOverrides: Theme } {
-  const darkBody = DARK_BLOCK.exec(css)?.[1];
-  // The light block is the top-level :root rule, read once the dark block (which nests its own :root) is removed.
-  const lightBody = /:root\s*\{([^}]*)\}/.exec(css.replace(DARK_BLOCK, ''))?.[1];
-  if (lightBody === undefined) throw new Error('tokens.css: no top-level :root block');
-  if (darkBody === undefined) throw new Error('tokens.css: no :root block under @media (prefers-color-scheme: dark)');
-  const light = hexTokens(lightBody);
-  const darkOverrides = hexTokens(darkBody);
-  // A token the dark theme does not set keeps its light value, as it does in the browser.
-  return { light, dark: new Map([...light, ...darkOverrides]), darkOverrides };
-}
+import { parseThemes, TOKENS_CSS } from '../lib/tokens';
 
 /** WCAG 2.2 relative luminance of an sRGB colour. */
 function luminance(hex: string): number {

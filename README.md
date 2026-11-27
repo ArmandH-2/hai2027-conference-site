@@ -17,7 +17,7 @@ Requirements: Node 24 and pnpm 10.34.6.
 | `pnpm install` | Installs the locked dependencies and the git hooks |
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm build` | Type-checks, builds to `dist/` and runs the built-site guard |
-| `pnpm e2e` | Browser tests in Chromium and WebKit; run `pnpm build` first. On the first run, `pnpm exec playwright install chromium webkit` |
+| `pnpm e2e` | Browser tests in Chromium and WebKit against the built site over HTTPS (a throwaway certificate per run); run `pnpm build` first. On the first run, `pnpm exec playwright install chromium webkit` |
 | `pnpm exec lhci autorun` | Lighthouse budgets against the built site; needs Chrome installed |
 
 The pre-commit hook runs gitleaks on staged changes when gitleaks is installed.
