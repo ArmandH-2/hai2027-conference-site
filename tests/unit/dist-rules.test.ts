@@ -138,6 +138,8 @@ describe('csp-order', () => {
     ['a style', '<style>main{margin-block:0}</style>'],
     ['a base', '<base href="/conferences/hai2027/">'],
     ['an alternate stylesheet', '<link rel="alternate stylesheet" href="/conferences/hai2027/_astro/b.css">'],
+    // A later meta CSP does not govern it: Chrome fetched it under font-src 'none' (ADR 0004).
+    ['a same-origin font preload', '<link rel="preload" as="font" type="font/woff2" crossorigin href="/conferences/hai2027/_astro/f.woff2">'],
   ])('fails when %s precedes the CSP meta', (_, element) => {
     const html = edit('<meta http-equiv="content-security-policy"', `${element}\n<meta http-equiv="content-security-policy"`);
     expect(rulesOf(html)).toEqual(['csp-order']);
