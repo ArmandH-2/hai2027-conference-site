@@ -14,7 +14,10 @@ module.exports = {
       startServerCommand: 'pnpm preview',
       startServerReadyPattern: 'watching for file changes|Local',
       url: urls,
-      numberOfRuns: 1,
+      // 3 runs per URL: a single run on a shared CI runner can report main-thread
+      // blocking from runner noise (237 ms TBT on a page with no JavaScript, first CI run).
+      // Assertions then judge the best of the 3 runs (LHCI's default aggregation).
+      numberOfRuns: 3,
     },
     assert: {
       // Each entry applies to the URLs its pattern matches (a regular expression on the full URL); all that match apply.
