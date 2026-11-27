@@ -370,4 +370,100 @@
     text-decoration-line: underline;
     cursor: pointer;
   }
+
+  /* Footer (docs/ux/sitemap-and-navigation.md, "Footer"). From 768 px the three site-map columns are a subgrid
+     of the footer grid, so their headings share one row (one baseline) and their lists line up below. */
+  .site-footer {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .site-footer h2,
+  .site-footer h3 {
+    color: var(--on-navy);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-8);
+
+    @variant tablet {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--space-6);
+    }
+
+    @variant desktop {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+  }
+
+  .site-footer__about,
+  .site-footer__contact,
+  .site-footer__map {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .site-footer__about,
+  .site-footer__contact {
+    @variant tablet {
+      grid-column: 1 / -1;
+    }
+
+    @variant desktop {
+      grid-column: auto;
+    }
+  }
+
+  .site-footer__map {
+    @variant tablet {
+      grid-column: span 3;
+      grid-template-columns: subgrid;
+      grid-template-rows: auto auto;
+      grid-auto-flow: column;
+    }
+  }
+
+  .site-footer__title {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+  }
+
+  .site-footer__map ul {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    list-style: none;
+  }
+
+  .site-footer__map a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: var(--lh-h3);
+  }
+
+  /* Stacked on phones a group heading needs room above it; in columns it sits level with the others. */
+  .site-footer__map h3 {
+    padding-block-start: var(--space-4);
+
+    @variant tablet {
+      padding-block-start: 0;
+    }
+  }
+
+  .site-footer__legal {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--line-strong);
+    font-family: var(--font-display);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
 }

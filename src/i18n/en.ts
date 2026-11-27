@@ -51,6 +51,7 @@ export const en = {
     aboutPlace: 'Islamic University of Lebanon, Wardaniyeh, {dates}',
     siteMap: 'Site map',
     contact: 'Contact',
+    tagline: 'Knowledge renewed, humanity leading',
     copyright: '© 2027 Islamic University of Lebanon',
     frenchCall: 'Appel à communications',
   },

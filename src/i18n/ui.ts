@@ -42,6 +42,8 @@ export interface UiStrings {
     aboutPlace: string;
     siteMap: string;
     contact: string;
+    /** The conference's Arabic tagline. Rendered on Arabic pages only; the English value exists for key parity. */
+    tagline: string;
     copyright: string;
     frenchCall: string;
   };
