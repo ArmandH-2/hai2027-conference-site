@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { site } from '../../src/config/site.ts';
+import { t } from '../../src/i18n/index.ts';
 import { PAGES, pagePath } from '../../src/lib/routes.ts';
 import { CONTENT_ROUTES } from './routes.ts';
 
@@ -27,6 +28,10 @@ for (const route of CONTENT_ROUTES) {
     await expect(map.locator(`a[href^="${BASE}/${isArabic ? 'en' : 'ar'}/"]`)).toHaveCount(0);
     await expect(map.locator('a[aria-current="page"]')).toHaveCount(1);
     await expect(map.locator('a[aria-current="page"]')).toHaveAttribute('href', route);
+
+    // The about block names the conference by its full title, subtitle included.
+    const brand = t(isArabic ? 'ar' : 'en').brand;
+    await expect(footer.locator('.site-footer__title')).toContainText(`${brand.title}: ${brand.subtitle}`);
 
     // The tagline belongs to the Arabic site only.
     await expect(footer.getByText(TAGLINE)).toHaveCount(isArabic ? 1 : 0);
