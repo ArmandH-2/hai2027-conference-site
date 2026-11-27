@@ -58,7 +58,7 @@ Navy carries text and structure, `--action` is the one colour for everything cli
 
 **Current page in the navigation:** `aria-current="page"` plus a 2 px underline in `--action`. It is the same colour as every other link, so no new colour enters the header.
 
-**Dark theme** (follows `prefers-color-scheme`; no toggle on the site): paper `#0B1726`, surface `#10213A`, tint `#0E1D31`, ink `#E3E9EE`, heading `#F2F5F8`, muted `#A3B1BD`, action `#4FC3B3` with text `#0B1726`, gold (mark only) `#D9B866`, line `#22364F`, line-strong `#3A5270`, focus `#4FC3B3`. The submission block stays navy (`#132B47`) so it is still the one distinct object. All dark pairs ≥ 4.5:1 for text.
+**Dark theme** (follows `prefers-color-scheme`; no toggle on the site): paper `#0B1726`, surface `#10213A`, tint `#0E1D31`, ink `#E3E9EE`, heading `#F2F5F8`, muted `#A3B1BD`, action `#4FC3B3` with text `#0B1726`, action hover `#F2F5F8` (16.5:1 on paper, 15.5:1 on tint; `#0B1726` text on it 16.5:1), gold (mark only) `#D9B866`, line `#22364F`, line-strong `#3A5270`, focus `#4FC3B3`. The submission block stays navy (`#132B47`) so it is still the one distinct object; `--on-navy` and `--action-on-navy` keep their light values on it. All dark pairs ≥ 4.5:1 for text.
 
 Change from the kit's `hai2027-brand-tokens.css`: brand colours unchanged; added paper, surface, tint and the dark theme, and moved focus from gold to teal-700. Removed on 26 Nov 2026 because their only jobs were patterns the rulebook bans: `--gold-text` (eyebrows, step numbers, theme ordinals), `--teal-wash` (the "open" pill), `--gold-wash` (notices and the "to be announced" pill) and `--teal` (fact icons, decorative linework and bullets).
 
@@ -85,7 +85,9 @@ Scale (ratio 1.25, root 16 px), 6 sizes per script:
 | H3 | 1.1875–1.25rem | Plex Sans Arabic 600 / lh 1.55 | Plex Sans 600 / lh 1.3 |
 | Lead / quote | `clamp(1.4rem, 1.1rem + 1.3vw, 2.05rem)` | Naskh 600 / lh 1.85 | Plex Serif italic 400 / lh 1.45 |
 | Body | AR 1.1875rem (19 px) / EN 1.125rem (18 px) | Naskh 400 / lh 1.9 | Plex Serif 400 / lh 1.6 |
-| Small | 0.875rem | Plex Sans Arabic 600 | Plex Sans 500 |
+| Small | 0.875rem | Plex Sans Arabic 600 / lh 1.8 | Plex Sans 500 / lh 1.5 |
+
+Line heights and the small-text weight are set per script (`--lh-*`, `--fw-small` in the `:lang()` blocks of `tokens.css`). Arabic gets about 0.3 more line height than Latin at every step because its letters reach further above and below the line and carry vowel marks there; small text keeps that gap (1.8 against 1.5), so a table header in Arabic is not cramped. Its weight follows the Small row: 600 in Arabic, 500 in Latin.
 
 Rules: at most 7 sizes per script, all from this scale; headings `text-wrap: balance`; reading width ≤ 65 characters; no letter-spacing on Arabic; no Arabic italic; no all-caps and no wide letter-spacing anywhere (rulebook V20).
 
