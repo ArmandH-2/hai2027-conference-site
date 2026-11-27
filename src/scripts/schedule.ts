@@ -17,8 +17,9 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-panel-state]')) {
 for (const el of document.querySelectorAll<HTMLElement>('[data-days-until]')) {
   const days = daysUntil(now, el.dataset.daysUntil ?? '');
   if (days < 0) continue;
+  if (!el.dataset.forms) throw new Error('A [data-days-until] element needs a data-forms attribute (the plural forms).');
   // The deadline day reads "Today is the last day…" rather than "0 days left".
-  el.textContent = `(${days === 0 ? el.dataset.lastDay : pluralForm(locale, days, JSON.parse(el.dataset.forms ?? '{}'))})`;
+  el.textContent = `(${days === 0 ? el.dataset.lastDay : pluralForm(locale, days, JSON.parse(el.dataset.forms))})`;
   el.hidden = false;
 }
 
