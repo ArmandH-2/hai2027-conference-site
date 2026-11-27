@@ -58,7 +58,7 @@ export interface UiStrings {
   };
   /** Status sentence per state. {date} is the milestone date; `awaiting-decision` also takes {decision}. */
   status: Record<PanelState, string>;
-  /** Label of the next milestone per state, shown beside its date in the sticky bar. */
+  /** Label of the next milestone per state. Only `open` is shown today (the sticky bar); `program` is a link; the rest are for the Dates page (milestone 3). */
   panel: Record<PanelState, string>;
   dates: {
     columns: { date: string; event: string };
