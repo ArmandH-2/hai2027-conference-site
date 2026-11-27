@@ -7,8 +7,10 @@
 @import "./base.css";
 
 /* Tailwind utilities read the tokens, so `bg-paper`, `text-ink`, `rounded-control` or `p-6` mean the
-   design-system values. Each namespace is reset first: Tailwind's default palette, radii, shadows, type
-   sizes and free spacing multiplier would let off-system values in (rulebook §3).
+   design-system values. Every themed namespace that would let an off-system value in is reset first
+   (palette, spacing multiplier, radii, shadows, type sizes, weights, tracking, leading, easing, animation,
+   blur), then refilled from the tokens (rulebook §3). A reset cannot remove utilities Tailwind hard-codes
+   (`rounded-full`, gradients, physical `left-*`) or arbitrary values (`p-[13px]`); those need a lint.
    `inline` makes utilities use var(--paper) directly, so they follow the dark theme. */
 @theme inline {
   --color-*: initial;
@@ -63,4 +65,17 @@
 
   --ease-*: initial;
   --ease-standard: var(--ease);
+
+  /* §3 weights only. Tracking and leading stay on the per-script tokens in base.css. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --tracking-*: initial;
+  --leading-*: initial;
+
+  /* No motion or blur presets: decorative animation (V11) and glass effects (V10) are banned. */
+  --animate-*: initial;
+  --blur-*: initial;
 }
