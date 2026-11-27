@@ -1,0 +1,71 @@
+---
+import { milestones } from '../config/dates';
+import { submissionUrl } from '../config/site';
+import { t } from '../i18n';
+import { pagePath } from '../lib/routes';
+import { panelState, type PanelState } from '../lib/schedule';
+import ExternalAction from './ExternalAction.astro';
+import LocalDate from './LocalDate.astro';
+
+interface Props {
+  locale: 'ar' | 'en';
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+
+// The milestone each state's {date} names; `awaiting-decision` also names the decision day as {decision}.
+const dateOf: Record<PanelState, { iso: string; end?: string }> = {
+  open: { iso: milestones.abstractDeadline },
+  'awaiting-decision': { iso: milestones.abstractDeadline },
+  'full-paper': { iso: milestones.fullPaperDeadline },
+  program: { iso: milestones.conferenceStart, end: milestones.conferenceEnd },
+  past: { iso: milestones.conferenceStart, end: milestones.conferenceEnd },
+};
+const states = Object.keys(dateOf) as PanelState[];
+
+// Every state is in the page; the build shows today's and the schedule script corrects it in the browser,
+// because a static page would otherwise keep the build day's state.
+const builtState = panelState(new Date(), milestones);
+
+// "… {date} … {decision} …" becomes text at even indexes and placeholder names at odd ones.
+const pieces = (template: string) => template.split(/\{(date|decision)\}/);
+
+// Until the conference, the call is what authors read next; from then on, the program.
+const nextRead = (state: PanelState) =>
+  state === 'program' || state === 'past'
+    ? { href: pagePath(locale, 'program'), label: ui.panel.program }
+    : { href: pagePath(locale, 'call-for-papers'), label: ui.submit.readCall };
+---
+
+<div class="submission surface-navy" data-submission-block>
+  {
+    states.map((state) => (
+      <div class="submission__state" data-panel-state={state} hidden={state !== builtState}>
+        <p class="submission__status">
+          {pieces(ui.status[state]).map((piece, index) =>
+            index % 2 === 0 ? (
+              piece
+            ) : piece === 'decision' ? (
+              <LocalDate locale={locale} iso={milestones.decision} />
+            ) : (
+              <LocalDate locale={locale} {...dateOf[state]} />
+            ),
+          )}
+          {/* Filled and shown by the schedule script; without JavaScript the date above says it all. */}
+          {state === 'open' && (
+            <span
+              class="submission__days"
+              data-days-until={milestones.abstractDeadline}
+              data-forms={JSON.stringify(ui.dates.daysLeft)}
+              data-last-day={ui.dates.lastDay}
+              hidden
+            />
+          )}
+        </p>
+        {state === 'open' && <ExternalAction href={submissionUrl()} label={ui.submit.action} variant="on-navy" />}
+        <a href={nextRead(state).href}>{nextRead(state).label}</a>
+      </div>
+    ))
+  }
+</div>

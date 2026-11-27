@@ -1,4 +1,5 @@
 ---
+import SubmissionBlock from '../components/SubmissionBlock.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { staticPaths } from '../lib/routes';
 
@@ -15,5 +16,6 @@ const { locale, page } = Astro.props;
 >
   <main id="main" tabindex="-1">
     <h1>{page}</h1>
+    {page === 'home' && <SubmissionBlock locale={locale} />}
   </main>
 </BaseLayout>

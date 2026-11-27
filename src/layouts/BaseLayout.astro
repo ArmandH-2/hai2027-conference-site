@@ -69,5 +69,8 @@ const robots = import.meta.env.PUBLIC_PREVIEW === '1' ? 'noindex, nofollow' : 'i
     {locale === 'ar' && twin && <LanguageSuggestion page={twin} />}
     <slot />
     {page !== 'root' && <SiteFooter locale={locale} page={twin} />}
+    <script>
+      import '../scripts/schedule';
+    </script>
   </body>
 </html>

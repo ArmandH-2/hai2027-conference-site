@@ -1,0 +1,18 @@
+---
+import { ALLOWED_HOSTS } from '../config/links';
+import { isAllowedUrl } from '../lib/url';
+
+interface Props {
+  href: string;
+  label: string;
+  variant: 'primary' | 'on-navy' | 'secondary';
+}
+
+const { href, label, variant } = Astro.props;
+// A wrong or tampered link fails the build instead of reaching authors (threat model T2).
+if (!isAllowedUrl(href, ALLOWED_HOSTS)) {
+  throw new Error(`ExternalAction: ${href} is not on the hostname allowlist`);
+}
+---
+
+<a class={`btn btn--${variant}`} href={href} rel="noreferrer">{label}</a>

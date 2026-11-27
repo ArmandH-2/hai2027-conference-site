@@ -7,6 +7,7 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./layout.css";
+@import "./submission.css";
 
 /* Tailwind utilities read the tokens, so `bg-paper`, `text-ink`, `rounded-control` or `p-6` mean the
    design-system values. Every themed namespace that would let an off-system value in is reset first

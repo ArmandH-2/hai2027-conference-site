@@ -1,0 +1,16 @@
+---
+import { formatDate, formatDateRange, type Locale } from '../lib/dates';
+
+interface Props {
+  locale: Locale;
+  iso: string;
+  /** Last day of a range within one month (the conference days). */
+  end?: string;
+}
+
+const { locale, iso, end } = Astro.props;
+// Formatted at build time, so the browser never needs the month names.
+const text = end ? formatDateRange(locale, iso, end) : formatDate(locale, iso);
+---
+
+<time datetime={iso}>{text}</time>
