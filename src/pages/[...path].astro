@@ -1,21 +1,26 @@
 ---
-import SubmissionBlock from '../components/SubmissionBlock.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { staticPaths } from '../lib/routes';
+import Home from '../views/Home.astro';
 
 export const getStaticPaths = staticPaths;
 
 const { locale, page } = Astro.props;
 ---
 
-<BaseLayout
-  locale={locale}
-  page={page}
-  title={`${page} · HAI 2027`}
-  description={`Placeholder for the ${page} page.`}
->
-  <main id="main" tabindex="-1">
-    <h1>{page}</h1>
-    {page === 'home' && <SubmissionBlock locale={locale} />}
-  </main>
-</BaseLayout>
+{
+  page === 'home' ? (
+    <Home locale={locale} />
+  ) : (
+    <BaseLayout
+      locale={locale}
+      page={page}
+      title={`${page} · HAI 2027`}
+      description={`Placeholder for the ${page} page.`}
+    >
+      <main id="main" tabindex="-1">
+        <h1>{page}</h1>
+      </main>
+    </BaseLayout>
+  )
+}

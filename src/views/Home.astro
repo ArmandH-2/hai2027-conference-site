@@ -1,0 +1,113 @@
+---
+// Home (docs/ux/page-specs.md): from "what is this?" to the submit link in one screen, then the question,
+// themes, key dates and how to attend. Copy comes from the content files, dates from src/config/dates.ts.
+import DatesTable from '../components/DatesTable.astro';
+import DefinitionList from '../components/DefinitionList.astro';
+import JsonLd from '../components/JsonLd.astro';
+import LocalDate from '../components/LocalDate.astro';
+import Notice from '../components/Notice.astro';
+import SubmissionBlock from '../components/SubmissionBlock.astro';
+import ThemeList from '../components/ThemeList.astro';
+import { site } from '../config/site';
+import { t } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageContent } from '../lib/content';
+import { pagePath, type SiteLocale } from '../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const home = await pageContent(locale, 'home');
+const call = await pageContent(locale, 'call-for-papers');
+const { start, end } = site.conference;
+const [beforeDate, afterDate] = home.attending.inPerson.split('{date}');
+
+// schema.org Event (docs/ux/seo-and-social.md), in the page language.
+const event = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: `${ui.brand.title}: ${ui.brand.subtitle}`,
+  description: home.description,
+  url: new URL(pagePath(locale, 'home'), Astro.site).href,
+  startDate: start,
+  endDate: end,
+  eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: {
+    '@type': 'Place',
+    name: home.hero.facts.venue.value,
+    address: { '@type': 'PostalAddress', addressCountry: 'LB' },
+  },
+  organizer: { '@type': 'CollegeOrUniversity', name: ui.brand.sealAlt, url: 'https://iul.edu.lb' },
+  isAccessibleForFree: true,
+  inLanguage: ['ar', 'en', 'fr'],
+};
+---
+
+<BaseLayout locale={locale} page="home" title={home.title} description={home.description}>
+  {/* In the body: the head slot comes before Astro's CSP meta, and the guard wants every script after it. */}
+  <JsonLd data={event} />
+  <main id="main" tabindex="-1" class="wrap page">
+    <div class="home-hero">
+      <h1>
+        {ui.brand.title}<span class="sr-only">: </span><span class="home-hero__subtitle">{ui.brand.subtitle}</span>
+      </h1>
+      <SubmissionBlock locale={locale} />
+      <p>{home.hero.organizers}</p>
+      <DefinitionList
+        items={[
+          { term: home.hero.facts.date },
+          home.hero.facts.venue,
+          { term: home.hero.facts.fees, value: call.fees[0] },
+          home.hero.facts.languages,
+        ]}
+      >
+        <LocalDate slot="0" locale={locale} iso={start} end={end} />
+      </DefinitionList>
+    </div>
+
+    <section class="section" aria-labelledby="question-heading">
+      <h2 id="question-heading">{home.question.heading}</h2>
+      <p class="home-question">{call.question}</p>
+      <p>{home.question.invitation}</p>
+    </section>
+
+    <section class="section" aria-labelledby="themes-heading">
+      <h2 id="themes-heading">{home.themes.heading}</h2>
+      <p>{call.themesNotice}</p>
+      <ThemeList themes={call.themes} />
+    </section>
+
+    <section class="section" aria-labelledby="dates-heading">
+      <h2 id="dates-heading">{home.dates.heading}</h2>
+      <div class="home-dates">
+        <DatesTable locale={locale} labels={call.dateLabels} />
+        <div class="home-dates__notes">
+          <Notice lead={call.publication.caveat} rest={call.publication.caveatRest} />
+          <p>{call.publication.proceedings}</p>
+          <p>
+            {home.dates.abstractLength}{' '}
+            <a href={pagePath(locale, 'call-for-papers', home.dates.abstractLink.hash)}>{home.dates.abstractLink.label}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="attending-heading">
+      <h2 id="attending-heading">{home.attending.heading}</h2>
+      <div class="home-attend">
+        <div>
+          <p>{beforeDate}<LocalDate locale={locale} iso={start} end={end} />{afterDate}</p>
+          <a href={pagePath(locale, 'venue')}>{home.attending.venueLink.label}</a>
+        </div>
+        <div>
+          <p>{home.attending.remote}</p>
+          <a href={pagePath(locale, 'venue', home.attending.remoteLink.hash)}>{home.attending.remoteLink.label}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
