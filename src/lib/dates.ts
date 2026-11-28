@@ -28,13 +28,24 @@ export function formatDate(locale: Locale, iso: string): string {
   return locale === 'fr' ? text.replace(/^1 /, '1er ') : text;
 }
 
-export function formatDateRange(locale: Locale, startIso: string, endIso: string): string {
+/** How running text joins two consecutive days ("on 18 and 19 March"); Arabic always writes them this way. */
+const pairJoiners: Record<Locale, string> = { ar: ' و', en: ' and ', fr: ' et ' };
+
+/**
+ * A range within one month. `span` is the compact form for facts and tables ("18–19 March 2027"); `pair` names two
+ * consecutive days the way the official call's sentences do ("18 and 19 March 2027").
+ */
+export function formatDateRange(locale: Locale, startIso: string, endIso: string, style: 'span' | 'pair' = 'span'): string {
   const start = parseIso(startIso);
   const end = parseIso(endIso);
   if (start.year !== end.year || start.month !== end.month || start.day > end.day) {
     throw new Error(`Range must be within one month, in order: ${startIso} to ${endIso}`);
   }
+  if (style === 'pair' && end.day !== start.day + 1) {
+    throw new Error(`A pair must be two consecutive days: ${startIso} to ${endIso}`);
+  }
   // The start date is only its day number; the shared month and year come from the end date.
   const startDay = formatDate(locale, startIso).split(' ')[0];
-  return `${startDay}${locale === 'ar' ? ' و' : '–'}${formatDate(locale, endIso)}`;
+  const joiner = style === 'pair' || locale === 'ar' ? pairJoiners[locale] : '–';
+  return `${startDay}${joiner}${formatDate(locale, endIso)}`;
 }
