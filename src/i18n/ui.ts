@@ -10,6 +10,8 @@ export type Plural = { other: string } & Partial<Record<Intl.LDMLPluralRule, str
  */
 export interface UiStrings {
   skip: { toContent: string };
+  /** Plain line at the top of preview builds only (PUBLIC_PREVIEW=1). */
+  preview: { notice: string };
   brand: {
     /** The conference title, shown beside the mark from 768 px and always part of the home link's name. */
     title: string;

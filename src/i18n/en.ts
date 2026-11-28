@@ -2,6 +2,7 @@ import type { UiStrings } from './ui';
 
 export const en = {
   skip: { toContent: 'Skip to content' },
+  preview: { notice: 'Preview, not the official site' },
   brand: {
     title: 'Humanity in the Age of Artificial Intelligence',
     subtitle: 'Transformations of Knowledge and Challenges of Responsibility',

@@ -1,0 +1,11 @@
+---
+import { t } from '../../i18n';
+
+interface Props {
+  locale: 'ar' | 'en';
+}
+
+const { locale } = Astro.props;
+---
+
+<p class="preview-notice" lang={locale}>{t(locale).preview.notice}</p>

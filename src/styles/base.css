@@ -100,6 +100,15 @@
 }
 
 @layer components {
+  /* Preview builds only: one plain line above everything, so a shared link is never mistaken for the official site. */
+  .preview-notice {
+    margin: 0;
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
+    background-color: var(--tint);
+    text-align: center;
+  }
+
   /* Off-screen until it takes focus, then the first thing on the page. */
   .skip-link {
     position: absolute;
