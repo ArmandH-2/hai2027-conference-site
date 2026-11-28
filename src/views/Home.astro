@@ -8,6 +8,7 @@ import LocalDate from '../components/LocalDate.astro';
 import Notice from '../components/Notice.astro';
 import SubmissionBlock from '../components/SubmissionBlock.astro';
 import ThemeList from '../components/ThemeList.astro';
+import { links } from '../config/links';
 import { site } from '../config/site';
 import { t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -41,7 +42,7 @@ const event = {
     name: home.hero.facts.venue.value,
     address: { '@type': 'PostalAddress', addressCountry: 'LB' },
   },
-  organizer: { '@type': 'CollegeOrUniversity', name: ui.brand.sealAlt, url: 'https://iul.edu.lb' },
+  organizer: { '@type': 'CollegeOrUniversity', name: ui.brand.sealAlt, url: links.iul },
   isAccessibleForFree: true,
   inLanguage: ['ar', 'en', 'fr'],
 };
