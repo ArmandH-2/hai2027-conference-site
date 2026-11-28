@@ -1,0 +1,210 @@
+/* Content components (design-system §6 DefinitionList, ThemeList, DatesTable) and the Home page sections
+   (docs/ux/page-specs.md, Home). Each section takes the shape of its content: no cards, stripes or tints. */
+
+@layer components {
+  /* Main rhythm: sections separated by space alone. */
+  .page {
+    display: grid;
+    gap: var(--space-16);
+    padding-block: var(--space-12) var(--space-16);
+
+    @variant laptop {
+      gap: var(--space-24);
+      padding-block: var(--space-16) var(--space-24);
+    }
+  }
+
+  .section {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+  }
+
+  /* §6 DefinitionList */
+  .definition-list {
+    display: grid;
+    gap: var(--space-4) var(--space-8);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--line);
+
+    @variant phablet {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .definition-list dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: var(--lh-h3);
+    color: var(--heading);
+  }
+
+  /* §6 ThemeList. Preflight already clears list margins, padding and markers; the sub-topics get theirs back. */
+  .theme-list {
+    display: grid;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .theme-list > li {
+    border-block-end: 1px solid var(--line);
+  }
+
+  .theme-list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-block-size: var(--control-min-size);
+    padding-block: var(--space-4);
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .theme-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .theme-list summary:hover {
+    color: var(--action);
+  }
+
+  .theme-list__chevron {
+    flex: none;
+    color: var(--action);
+  }
+
+  .theme-list details[open] .theme-list__chevron {
+    transform: rotate(180deg);
+  }
+
+  .theme-list details ul {
+    display: grid;
+    gap: var(--space-2);
+    padding-block-end: var(--space-6);
+    list-style: disc;
+    padding-inline-start: var(--space-6);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .theme-list__chevron {
+      transition: transform var(--duration-feedback) var(--ease);
+    }
+  }
+
+  /* Printed, every theme shows its sub-topics. */
+  @media print {
+    .theme-list details::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+
+    .theme-list__chevron {
+      display: none;
+    }
+  }
+
+  /* §6 DatesTable; cells take the shared table styles from base.css. */
+  .dates-table td:first-child {
+    inline-size: 42%;
+    font-family: var(--font-display);
+    line-height: var(--lh-h3);
+    color: var(--heading);
+  }
+
+  .dates-table tr:has(.dates-table__next:not([hidden])) td {
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .dates-table tr:has(.dates-table__next:not([hidden])) td:first-child {
+    font-weight: 700;
+  }
+
+  /* Home 1: phone order is title, submission block, sentence, facts (the DOM order). From 960 px the block
+     takes its own column beside the other three. */
+  .home-hero {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+
+    @variant laptop {
+      grid-template-columns: 1.55fr 1fr;
+      grid-template-rows: auto auto 1fr;
+      gap: var(--space-6) var(--space-16);
+
+      & > * {
+        grid-column: 1;
+      }
+
+      & > .submission {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+      }
+    }
+  }
+
+  .home-hero__subtitle {
+    display: block;
+    margin-block-start: var(--space-3);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tracking-h2);
+    font-weight: 600;
+  }
+
+  /* Home 3: the central question, set large in the reading face. */
+  .home-question {
+    max-inline-size: 30em;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    font-weight: 600;
+    color: var(--heading);
+    text-wrap: pretty;
+
+    &:lang(en) {
+      font-style: italic;
+      font-weight: 400;
+    }
+  }
+
+  /* Home 5 and 6: two columns from 960 px. */
+  .home-dates,
+  .home-attend {
+    display: grid;
+    gap: var(--space-8);
+
+    @variant laptop {
+      gap: var(--space-16);
+    }
+  }
+
+  .home-dates {
+    @variant laptop {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+
+  .home-attend {
+    @variant laptop {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .home-dates__notes,
+  .home-attend > div {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .home-attend a {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+}

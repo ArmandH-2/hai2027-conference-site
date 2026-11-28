@@ -1,0 +1,55 @@
+---
+// design-system §6 DatesTable: the key dates as a real table. The next milestone's row is bold and says "next"
+// in words, so the state does not rest on weight alone. Each row's marker carries the days it is next on: the
+// build shows today's, and the schedule script corrects it in the browser.
+import { keyDates } from '../config/dates';
+import { t } from '../i18n';
+import type { CallForPapersContent } from '../lib/content-schema';
+import type { SiteLocale } from '../lib/routes';
+import { isShown, nextWindows } from '../lib/schedule';
+import LocalDate from './LocalDate.astro';
+
+interface Props {
+  locale: SiteLocale;
+  labels: CallForPapersContent['dateLabels'];
+}
+
+const { locale, labels } = Astro.props;
+const ui = t(locale);
+const windows = nextWindows(keyDates);
+const now = new Date();
+---
+
+<table class="dates-table">
+  <thead>
+    <tr>
+      <th scope="col">{ui.dates.columns.date}</th>
+      <th scope="col">{ui.dates.columns.event}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      keyDates.map((date, index) => {
+        const { from, until } = windows[index]!;
+        return (
+          <tr>
+            <td>
+              <LocalDate locale={locale} iso={date.iso} end={'end' in date ? date.end : undefined} />
+            </td>
+            <td>
+              {labels[date.id]}{' '}
+              <span
+                class="dates-table__next"
+                data-show-from={from ?? undefined}
+                data-show-until={until}
+                hidden={!isShown(now, from, until)}
+              >
+                ({ui.dates.next})
+              </span>
+            </td>
+          </tr>
+        );
+      })
+    }
+  </tbody>
+</table>

@@ -1,0 +1,32 @@
+---
+// design-system §6 ThemeList: the 6 themes in one column at every width, each a native <details> with the
+// official ordinal and title as its summary and the full sub-topic list as its body.
+import type { CallForPapersContent } from '../lib/content-schema';
+import Icon from './Icon.astro';
+
+interface Props {
+  themes: CallForPapersContent['themes'];
+}
+
+const { themes } = Astro.props;
+---
+
+<ul class="theme-list">
+  {
+    themes.map((theme) => (
+      <li>
+        <details>
+          <summary>
+            {theme.title}
+            <Icon name="chevron-down" class="theme-list__chevron" />
+          </summary>
+          <ul>
+            {theme.topics.map((topic) => (
+              <li>{topic}</li>
+            ))}
+          </ul>
+        </details>
+      </li>
+    ))
+  }
+</ul>

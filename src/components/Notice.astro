@@ -1,0 +1,12 @@
+---
+// design-system §6 Notice: a plain paragraph whose key clause is bold. No box, stripe or tint.
+interface Props {
+  /** The clause the reader must not miss. */
+  lead: string;
+  rest?: string;
+}
+
+const { lead, rest } = Astro.props;
+---
+
+<p><strong>{lead}</strong>{rest && ` ${rest}`}</p>
