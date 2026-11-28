@@ -1,0 +1,70 @@
+name: Preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only by default; only the deploy job widens this.
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push waits for the running one instead of cancelling it mid-publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+        env:
+          PUBLIC_PREVIEW: 1
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      # Keep the production paths: the site lives under /conferences/hai2027/ on the owner's domain.
+      - name: Assemble the Pages artifact
+        run: |
+          mkdir -p _site/conferences
+          mv dist _site/conferences/hai2027
+          echo 'hai2027.syntropyhq.co' > _site/CNAME
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=/conferences/hai2027/">
+          <meta name="robots" content="noindex, nofollow">
+          <title>Preview</title>
+          </head>
+          <body>
+          <p><a href="/conferences/hai2027/">Continue to the preview</a></p>
+          </body>
+          </html>
+          HTML
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
