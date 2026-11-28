@@ -1,12 +1,12 @@
 ---
 // Structured data (docs/ux/seo-and-social.md) as a JSON-LD block, which browsers never execute.
-// JSON.stringify makes the data valid JSON; escaping "<" keeps any "</script>" inside a string from closing the
-// element early. That escaping is what makes this use of set:html safe (threat model T5).
+import { serializeJsonLd } from '../lib/json-ld';
+
 interface Props {
   data: Record<string, unknown>;
 }
 
-const json = JSON.stringify(Astro.props.data).replaceAll('<', '\u003c');
+const json = serializeJsonLd(Astro.props.data);
 ---
 
 <script type="application/ld+json" is:inline set:html={json} />
