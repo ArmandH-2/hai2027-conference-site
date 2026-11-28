@@ -34,7 +34,7 @@ const now = new Date();
         return (
           <tr>
             <td>
-              <LocalDate locale={locale} iso={date.iso} end={'end' in date ? date.end : undefined} />
+              <LocalDate locale={locale} iso={date.iso} {...('end' in date && { end: date.end })} />
             </td>
             <td>
               {labels[date.id]}{' '}
