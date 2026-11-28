@@ -55,11 +55,23 @@
 @font-face {
   font-family: "Noto Naskh Arabic fallback";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400 500;
   src: local("Times New Roman"), local("TimesNewRomanPSMT");
   size-adjust: 109.13%;
   ascent-override: 97.96%;
   descent-override: 58.10%;
+  line-gap-override: 0.00%;
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: "Noto Naskh Arabic fallback";
+  font-style: normal;
+  font-weight: 600 700;
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT");
+  size-adjust: 110.57%;
+  ascent-override: 96.68%;
+  descent-override: 57.34%;
   line-gap-override: 0.00%;
   unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
 }
@@ -77,7 +89,7 @@
   font-family: "IBM Plex Sans fallback";
   font-style: normal;
   font-weight: 100 500;
-  src: local("Arial"), local("ArialMT");
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
   size-adjust: 100.86%;
   ascent-override: 101.62%;
   descent-override: 27.26%;
@@ -89,7 +101,7 @@
   font-family: "IBM Plex Sans fallback";
   font-style: normal;
   font-weight: 600 700;
-  src: local("Arial Bold"), local("Arial-BoldMT");
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
   size-adjust: 98.23%;
   ascent-override: 104.35%;
   descent-override: 28.00%;
@@ -110,7 +122,7 @@
   font-family: "IBM Plex Serif fallback";
   font-style: normal;
   font-weight: 400;
-  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif");
   size-adjust: 117.43%;
   ascent-override: 87.29%;
   descent-override: 23.42%;
@@ -131,7 +143,7 @@
   font-family: "IBM Plex Serif fallback";
   font-style: normal;
   font-weight: 600;
-  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT");
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold");
   size-adjust: 113.80%;
   ascent-override: 90.07%;
   descent-override: 24.17%;
@@ -152,7 +164,7 @@
   font-family: "IBM Plex Serif fallback";
   font-style: italic;
   font-weight: 400;
-  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic");
   size-adjust: 104.22%;
   ascent-override: 98.35%;
   descent-override: 26.39%;

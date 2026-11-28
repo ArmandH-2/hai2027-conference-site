@@ -7,6 +7,7 @@ import PreviewBanner from '../components/layout/PreviewBanner.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
 import StickySubmitBar from '../components/layout/StickySubmitBar.astro';
 import '../styles/global.css';
+import naskhUrl from '@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-arabic-wght-normal.woff2?url';
 
 interface Props {
   locale: 'ar' | 'en' | 'fr';
@@ -67,6 +68,8 @@ const robots = isPreview ? 'noindex, nofollow' : 'index, follow';
     <slot name="head" />
   </head>
   <body>
+    {/* Body, not head: Astro writes the CSP meta last in <head>, and only a preload after it is governed by the policy (ADR 0004). */}
+    {locale === 'ar' && <link rel="preload" as="font" type="font/woff2" href={naskhUrl} crossorigin />}
     {isPreview && <PreviewBanner locale={locale === 'fr' ? 'en' : locale} />}
     <SkipLink locale={locale === 'fr' ? 'en' : locale} />
     {twin && <SiteHeader locale={locale} page={twin} />}
