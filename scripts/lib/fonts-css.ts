@@ -14,6 +14,8 @@ interface LocalFont {
   file: string;
   /** Full name and PostScript name, the two names `local()` matches. */
   names: readonly [string, string];
+  /** Metric-compatible Linux font, which has the same Latin widths but no Arabic glyphs, so Latin faces only. */
+  linuxNames: readonly string[];
   /** Average advance width of the sample text, in em, counting only the subset's characters. */
   width: Record<Subset, number>;
 }
@@ -24,6 +26,8 @@ interface Fallback {
   weight?: string;
   /** A file to take advance widths from instead of the face's own; see the IBM Plex Sans entry. */
   widthsFrom?: string;
+  /** Multiplies the measured size-adjust, for a weight whose widths no tool here can read; see the Naskh entry. */
+  widthScale?: number;
 }
 
 interface Face {
@@ -56,11 +60,11 @@ const SAMPLE: Record<Subset, string> = {
  * fallback face is skipped and the generic family shows unadjusted, as it would without these faces.
  */
 const LOCAL_FONTS = {
-  arial: { file: 'arial.ttf', names: ['Arial', 'ArialMT'], width: { arabic: 0.4786, latin: 0.4344 } },
-  arialBold: { file: 'arialbd.ttf', names: ['Arial Bold', 'Arial-BoldMT'], width: { arabic: 0.4731, latin: 0.4695 } },
-  times: { file: 'times.ttf', names: ['Times New Roman', 'TimesNewRomanPSMT'], width: { arabic: 0.4786, latin: 0.3951 } },
-  timesBold: { file: 'timesbd.ttf', names: ['Times New Roman Bold', 'TimesNewRomanPS-BoldMT'], width: { arabic: 0.4731, latin: 0.4211 } },
-  timesItalic: { file: 'timesi.ttf', names: ['Times New Roman Italic', 'TimesNewRomanPS-ItalicMT'], width: { arabic: 0.7778, latin: 0.3995 } },
+  arial: { file: 'arial.ttf', names: ['Arial', 'ArialMT'], linuxNames: ['Liberation Sans'], width: { arabic: 0.4786, latin: 0.4344 } },
+  arialBold: { file: 'arialbd.ttf', names: ['Arial Bold', 'Arial-BoldMT'], linuxNames: ['Liberation Sans Bold'], width: { arabic: 0.4731, latin: 0.4695 } },
+  times: { file: 'times.ttf', names: ['Times New Roman', 'TimesNewRomanPSMT'], linuxNames: ['Liberation Serif'], width: { arabic: 0.4786, latin: 0.3951 } },
+  timesBold: { file: 'timesbd.ttf', names: ['Times New Roman Bold', 'TimesNewRomanPS-BoldMT'], linuxNames: ['Liberation Serif Bold'], width: { arabic: 0.4731, latin: 0.4211 } },
+  timesItalic: { file: 'timesi.ttf', names: ['Times New Roman Italic', 'TimesNewRomanPS-ItalicMT'], linuxNames: ['Liberation Serif Italic'], width: { arabic: 0.7778, latin: 0.3995 } },
 } satisfies Record<string, LocalFont>;
 
 const PLEX_SANS_ARABIC = '@fontsource/ibm-plex-sans-arabic';
@@ -93,9 +97,14 @@ const FACES: readonly Face[] = [
     subset: 'arabic',
     weight: '400 700',
     style: 'normal',
-    // Measured at the default weight, 400 (body text). fontkitten cannot read another weight from a WOFF2
-    // variable font and no static Naskh is installed, so the 600 lead text falls back with 400 widths.
-    fallbacks: [{ local: times }],
+    // fontkitten cannot read a weight other than 400 from a WOFF2 variable font, so the 600 lead text and
+    // status lines take the bold local font scaled by a width ratio measured in Chrome on Arabic sample text
+    // (Naskh 600 over Times New Roman 700: 1.1057, against 1.1039 from the 400 averages). Without it the
+    // fallback was 7 % narrower and the Home hero's status line wrapped differently once Naskh arrived.
+    fallbacks: [
+      { weight: '400 500', local: times },
+      { weight: '600 700', local: timesBold, widthScale: 1.0016 },
+    ],
   },
   {
     family: 'IBM Plex Sans',
@@ -196,14 +205,15 @@ function faceRules(face: Face): string {
     const widthFont = fallback.widthsFrom ? openFont(require.resolve(fallback.widthsFrom)) : font;
     // Capsize's method, as Astro's font fallbacks use it: scale the local font to the web font's average width,
     // then express the web font's vertical metrics in that scaled em.
-    const sizeAdjust = averageWidth(widthFont, face.subset, range) / fallback.local.width[face.subset];
+    const sizeAdjust =
+      (averageWidth(widthFont, face.subset, range) / fallback.local.width[face.subset]) * (fallback.widthScale ?? 1);
     const em = font.unitsPerEm * sizeAdjust;
     rules.push(
       fontFace({
         'font-family': `"${fallbackFamily(face.family)}"`,
         'font-style': face.style,
         'font-weight': fallback.weight ?? face.weight,
-        src: fallback.local.names.map((name) => `local("${name}")`).join(', '),
+        src: [...fallback.local.names, ...(face.subset === 'latin' ? fallback.local.linuxNames : [])].map((name) => `local("${name}")`).join(', '),
         'size-adjust': percent(sizeAdjust),
         'ascent-override': percent(font.ascent / em),
         'descent-override': percent(Math.abs(font.descent) / em),
@@ -227,11 +237,11 @@ export function renderFontsCss(): string {
 export function measureLocalFonts(folder: string): Record<string, LocalFont> {
   const ranges = Object.fromEntries(FACES.map((face) => [face.subset, unicodeRange(face)])) as Record<Subset, string>;
   return Object.fromEntries(
-    Object.entries(LOCAL_FONTS).map(([key, { file }]) => {
+    Object.entries(LOCAL_FONTS).map(([key, { file, linuxNames }]) => {
       const font = openFont(`${folder}/${file}`);
       const round = (subset: Subset) => Number(averageWidth(font, subset, ranges[subset]).toFixed(4));
       const names = [font.fullName, font.postscriptName] as const;
-      return [key, { file, names, width: { arabic: round('arabic'), latin: round('latin') } }];
+      return [key, { file, names, linuxNames, width: { arabic: round('arabic'), latin: round('latin') } }];
     }),
   );
 }

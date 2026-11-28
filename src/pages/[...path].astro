@@ -6,6 +6,13 @@ import Home from '../views/Home.astro';
 export const getStaticPaths = staticPaths;
 
 const { locale, page } = Astro.props;
+
+// Anchors the Home page links to; milestones 4 and 6 replace these sections with real content under the same ids.
+const anchors: Record<string, { id: string; heading: string }> = {
+  'call-for-papers': { id: 'abstract', heading: 'Abstract' },
+  venue: { id: 'remote', heading: 'Remote participation' },
+};
+const anchor = anchors[page];
 ---
 
 {
@@ -20,6 +27,13 @@ const { locale, page } = Astro.props;
     >
       <main id="main" tabindex="-1">
         <h1>{page}</h1>
+        {anchor && (
+          <section>
+            <h2 id={anchor.id}>
+              {anchor.heading}
+            </h2>
+          </section>
+        )}
       </main>
     </BaseLayout>
   )
