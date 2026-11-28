@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { beirutToday, daysUntil, isShown, panelState } from '../../src/lib/schedule';
+import { keyDates } from '../../src/config/dates';
+import { beirutToday, daysUntil, isShown, nextWindows, panelState } from '../../src/lib/schedule';
 
 const m = {
   abstractDeadline: '2027-01-12',
@@ -58,5 +59,22 @@ describe('isShown', () => {
     expect(isShown(now, '2027-02-11', null)).toBe(false);
     expect(isShown(now, null, '2027-02-09')).toBe(false);
     expect(isShown(now, '2027-02-01', '2027-02-28')).toBe(true);
+  });
+});
+
+describe('nextWindows', () => {
+  const windows = nextWindows(keyDates);
+  const nextOn = (instant: string) =>
+    keyDates.filter((_, i) => isShown(new Date(instant), windows[i]!.from, windows[i]!.until)).map(({ id }) => id);
+
+  it('marks exactly one milestone as next on any day up to the conference', () => {
+    expect(nextOn('2026-12-01T10:00:00Z')).toEqual(['abstract-deadline']);
+    expect(nextOn('2027-01-12T20:00:00Z')).toEqual(['abstract-deadline']);
+    expect(nextOn('2027-01-13T08:00:00Z')).toEqual(['decision']);
+    expect(nextOn('2027-03-19T10:00:00Z')).toEqual(['conference']);
+  });
+
+  it('marks none once the conference is over', () => {
+    expect(nextOn('2027-03-20T08:00:00Z')).toEqual([]);
   });
 });

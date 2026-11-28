@@ -1,0 +1,116 @@
+# Copied from the official call (v4, 24 Nov 2026), sections #en-problem, #en-themes, #en-conditions, #en-abstract,
+# #en-fees, #en-dates.
+page: call-for-papers
+title: "Call for papers · HAI 2027 Conference"
+description: "Call for papers: Humanity in the Age of Artificial Intelligence"
+updated: "2026-11-24"
+
+question: "How can the transformation of knowledge in the age of artificial intelligence be steered to advance education and scientific research, safeguard human autonomy and rights, and strengthen responsibility toward society?"
+
+objectives:
+  - "Analyze the impact of artificial intelligence on how knowledge is produced, learned and circulated."
+  - "Explore ways to develop education and scientific research while preserving the role and responsibility of humans."
+  - "Study the cultural, social and psychological changes linked to intelligent systems."
+  - "Discuss the legal frameworks and public policies needed to protect rights and regulate use."
+  - "Strengthen the role of universities in development and in meeting community needs."
+  - "Expand research cooperation among academic institutions and enable dialogue among researchers from different disciplines."
+
+themes:
+  - id: 1
+    title: "Theme 1: Education and scientific research from a humanistic perspective"
+    topics:
+      - "Developing teaching practices with artificial intelligence."
+      - "Critical thinking and learner autonomy."
+      - "Assessing learning in the presence of generative tools."
+      - "Preparing faculty for the responsible use of technology."
+      - "Academic integrity and the reliability of research output."
+      - "Teaching and learning Arabic, French and English with AI."
+      - "Personalized learning, psycho-educational guidance and inclusive education."
+  - id: 2
+    title: "Theme 2: Knowledge and methods in the humanities and social sciences"
+    topics:
+      - "Philosophy of knowledge: truth, understanding and authorship in the era of generative models."
+      - "Digital humanities and computational methods in literature, linguistics, history and the social sciences."
+      - "History, archives and collective memory in the digital environment."
+      - "Geography and space: GIS, remote sensing, planning, the environment and crisis management."
+      - "Disinformation, deepfakes and the reliability of sources."
+      - "Qualitative and quantitative research methods in light of automated analysis and generation tools."
+  - id: 3
+    title: "Theme 3: Values and identity in the digital environment"
+    topics:
+      - "Human dignity and the ethics of interacting with intelligent systems."
+      - "The psychological and social effects of artificial intelligence."
+      - "Literature and criticism: generated text, the author and originality."
+      - "Computational linguistics, automatic processing of Arabic and linguistic diglossia."
+      - "Machine translation, professional ethics and the future of the translator."
+      - "Mental health, conversational assistants and “artificial companionship,” and the effect on attention and thinking."
+      - "Youth, family, the digital divide and social change."
+      - "Cultural identity and heritage preservation in the digital environment."
+      - "Digital citizenship in light of humanist thought."
+      - "Arab and Islamic Renaissance and humanist thought, including the thought of Imam Musa al-Sadr, and its relation to the human being and knowledge."
+  - id: 4
+    title: "Theme 4: Protecting rights and governing artificial intelligence"
+    topics:
+      - "Legislative frameworks and legal liability."
+      - "Protecting privacy and personal data."
+      - "Intellectual property in generated content."
+      - "Civil and criminal liability for harm caused by intelligent systems, cybercrime and digital evidence."
+      - "AI, the judiciary and arbitration: predictive justice and fair-trial guarantees."
+      - "Smart contracts, e-commerce and consumer rights."
+      - "Labor law and workers’ rights under automation."
+      - "Human rights and algorithmic non-discrimination."
+      - "Accountability for algorithmic decisions."
+  - id: 5
+    title: "Theme 5: Artificial intelligence, international relations and diplomacy"
+    topics:
+      - "Public policy and digital sovereignty."
+      - "Algorithms, public opinion, political participation and elections."
+      - "Digital diplomacy, negotiation and crisis analysis."
+      - "Global AI governance, international competition, and the position of Arab and developing countries."
+      - "Cybersecurity, information warfare, international humanitarian law and autonomous weapons."
+      - "Public administration and smart government."
+  - id: 6
+    title: "Theme 6: The university’s social responsibility in the age of artificial intelligence"
+    topics:
+      - "University leadership of responsible digital transformation."
+      - "Fairness in access to education and knowledge."
+      - "Continuity of education in times of crisis."
+      - "Academic partnerships serving local development."
+      - "Preparing graduates for labor-market change."
+themesNotice: "The sub-topics are indicative. Other papers that fall within the six themes and address the conference’s central question are welcome."
+
+conditions:
+  - "The paper must be original, not previously published or accepted for publication, not under simultaneous review at another conference or journal, and not previously presented at another conference."
+  - "The paper must relate to one of the conference themes and rest on a defined research question and a clear methodology."
+  - "Researchers must follow research ethics and protect the rights and data privacy of study participants."
+  - "Use of AI tools in preparing the paper must be disclosed, following the instructions sent to researchers."
+  - "Papers are accepted in Arabic, French and English."
+  - "Researchers are responsible for linguistic quality, citation accuracy, and the validity of data and results."
+
+abstractRules:
+  - "The abstract must be between 250 and 350 words."
+  - "It should include the research problem or main question, the objective, the methodology and the main findings. If the study is in progress, state the expected findings clearly."
+  - "Include three to five keywords."
+  - "Provide the researcher’s details: name, academic rank, specialization, institutional affiliation, country, email, phone number and chosen theme."
+  - "For joint papers, provide details for all researchers and identify the corresponding author."
+  - "If the abstract is submitted as a file, use Times New Roman, size 14 for Arabic and 12 for French and English."
+  - "Instructions for preparing the full paper, including formatting and citation requirements, are sent to authors of accepted abstracts together with the acceptance notice."
+
+fees:
+  - "Participation in the conference is free of charge."
+  - "Participants from outside Lebanon cover their own travel and accommodation."
+  - "Participants will be informed of the terms of publication in partner journals and of any related fees, if applicable."
+review:
+  - "Abstracts are assessed for their suitability to the conference and for meeting scientific requirements. A researcher may present after the abstract is accepted and the full paper is received within the set deadline, provided the participation requirements are met."
+  - "Full papers undergo confidential peer review by professors and experts from Lebanese, Arab and international universities and higher-education institutions. Researchers are notified of review results, required revisions and deadlines."
+publication:
+  caveat: "Acceptance of an abstract, or presentation of a paper at the conference, is not final acceptance for publication."
+  caveatRest: "A paper is published only after it meets all requirements, all requested revisions are made, and its final version is approved."
+  proceedings: "Eligible papers are published in the conference proceedings with an ISBN."
+
+dateLabels:
+  abstract-deadline: "Deadline for receiving abstracts"
+  decision: "Notification of acceptance, rejection or requested revision of abstracts"
+  full-paper-deadline: "Deadline for receiving full papers"
+  program: "Release of the final scientific program and presentation guidelines"
+  conference: "Conference"
