@@ -27,3 +27,16 @@ export function panelState(
 export function isShown(now: Date, from: string | null, until: string | null): boolean {
   return (from === null || daysUntil(now, from) <= 0) && (until === null || daysUntil(now, until) >= 0);
 }
+
+const dayAfter = (iso: string): string => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * The days on which each milestone is the next one: from the day after the previous milestone's last day
+ * through its own last day. Fed to [data-show-from] and [data-show-until], so isShown marks exactly one row.
+ */
+export function nextWindows(dates: readonly { iso: string; end?: string }[]): { from: string | null; until: string }[] {
+  return dates.map((date, index) => {
+    const previous = dates[index - 1];
+    return { from: previous ? dayAfter(previous.end ?? previous.iso) : null, until: date.end ?? date.iso };
+  });
+}
