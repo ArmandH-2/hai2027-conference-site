@@ -103,6 +103,8 @@
   /* No letter-spacing on Arabic: it breaks the joins between letters. */
   --tracking-display: 0;
   --tracking-h2: 0;
+  /* Reading width, about 65 characters (docs/ux/responsive.md): Naskh's ch is narrow, so 42ch here. */
+  --measure: 42ch;
 }
 
 :lang(en),
@@ -120,6 +122,8 @@
   --fw-small: 500;
   --tracking-display: -0.01em;
   --tracking-h2: -0.005em;
+  /* Reading width, about 65 characters (docs/ux/responsive.md). */
+  --measure: 65ch;
 }
 
 /* §3: Latin fragments on an Arabic page (a paper title, a name) are set in IBM Plex Sans, so an Arabic page
