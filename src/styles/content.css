@@ -20,6 +20,12 @@
     align-content: start;
   }
 
+  /* Reading paragraphs stop at the measure. :where() keeps this at class weight, so a paragraph with its own
+     width (the central question) still sets it. */
+  .page :where(p) {
+    max-inline-size: var(--measure);
+  }
+
   /* §6 DefinitionList */
   .definition-list {
     display: grid;
@@ -112,6 +118,7 @@
   .dates-table td:first-child {
     inline-size: 42%;
     font-family: var(--font-display);
+    font-weight: 600;
     line-height: var(--lh-h3);
     color: var(--heading);
   }
