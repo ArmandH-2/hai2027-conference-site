@@ -1,0 +1,20 @@
+---
+// design-system §6 DefinitionList: the hero facts. Term in the display face, value in body colour; no icons.
+interface Props {
+  items: { term: string; value?: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="definition-list">
+  {
+    items.map(({ term, value }, index) => (
+      <div>
+        <dt>{term}</dt>
+        {/* A value that needs markup (a <time>) comes in the slot named after its index. */}
+        <dd>{value ?? <slot name={String(index)} />}</dd>
+      </div>
+    ))
+  }
+</dl>
