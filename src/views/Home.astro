@@ -101,7 +101,7 @@ const event = {
       <h2 id="attending-heading">{home.attending.heading}</h2>
       <div class="home-attend">
         <div>
-          <p>{beforeDate}<LocalDate locale={locale} iso={start} end={end} />{afterDate}</p>
+          <p>{beforeDate}<LocalDate locale={locale} iso={start} end={end} rangeStyle="pair" />{afterDate}</p>
           <a href={pagePath(locale, 'venue')}>{home.attending.venueLink.label}</a>
         </div>
         <div>
