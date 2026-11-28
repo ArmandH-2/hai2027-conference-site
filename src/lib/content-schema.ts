@@ -69,7 +69,8 @@ const callForPapersSchema = z.strictObject({
   objectives: z.array(text).length(6),
   conditions: z.array(text).length(6),
   abstractRules: z.array(text).length(7),
-  fees: z.array(text).length(3),
+  // A tuple, so Home can read the first line (participation is free) with its type.
+  fees: z.tuple([text, text, text]),
   review: z.array(text).length(2),
   publication: z.strictObject({
     /** The clause set in bold: acceptance of an abstract is not acceptance for publication. */
