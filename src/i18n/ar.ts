@@ -2,7 +2,6 @@ import type { UiStrings } from './ui';
 
 export const ar = {
   skip: { toContent: 'تخطَّ إلى المحتوى' },
-  preview: { notice: 'نسخة تجريبية، ليست الموقع الرسمي' },
   brand: {
     title: 'الإنسانية في عصر الذكاء الاصطناعي',
     subtitle: 'تحوّلات المعرفة وتحديات المسؤولية',

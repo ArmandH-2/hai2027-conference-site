@@ -17,7 +17,7 @@ The technical committee chair wants the site under the university domain, with t
 
 - **Target:** option 1, `https://iul.edu.lb/conferences/hai2027/`. The build uses `base: '/conferences/hai2027/'`, so moving to option 2 later only changes `base` and `site` in config.
 - **Upload:** manual SFTP by a named team member from the CI-built artefact (`dist.zip` attached to a tagged GitHub release), following a runbook with a checksum check. Server credentials stay with that person, not in GitHub. If IT prefers automation, a GitHub Actions job with the SFTP key in a protected `production` environment (required reviewer) is the alternative; that choice gets its own ADR.
-- **Previews:** every PR builds a preview on GitHub Pages or Cloudflare Pages with `noindex` and a visible "Preview, not the official site" banner. Previews are for the team and organizers only and are never announced.
+- **Previews:** every PR builds a preview on GitHub Pages or Cloudflare Pages with `noindex` (without a visible banner). Previews are for the team and organizers only and are never announced.
 - **Until the folder exists:** the existing WordPress demo stays the public page. If IT access is not ready by 5 Dec 2026, we upload the new Home as a single file to the same WordPress location (option 3) as a stopgap, and move to the folder when access arrives.
 
 ## Consequences

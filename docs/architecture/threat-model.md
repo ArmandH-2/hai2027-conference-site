@@ -31,7 +31,7 @@ Scope: the static HAI 2027 website, its repository and build, and its links to M
 | T9 | **Information disclosure:** secrets committed to the repo (upload password, tokens) | Repo | No secrets needed to build; gitleaks secret scanning in CI and as a pre-commit hook; GitHub push protection enabled | Low |
 | T10 | **Denial of service** | IUL server | Static files are cheap to serve; DoS protection is IUL IT's responsibility. The temporary preview host (ADR 0006) is a CDN | Accepted |
 | T11 | **Repudiation:** nobody knows who changed a date | Repo | Every change is a reviewed PR with a Conventional Commit message; deployments are logged (tag + who uploaded) in the deploy runbook | Low |
-| T12 | **Spoofing:** stale preview/temporary site indexed and shared as "the" site | Temporary host | Preview builds carry `noindex` and a visible "Preview, not the official site" banner; the preview URL is not announced publicly | Low |
+| T12 | **Spoofing:** stale preview/temporary site indexed and shared as "the" site | Temporary host | Preview builds carry `noindex` (`PUBLIC_PREVIEW=1`) and the preview URL is not announced publicly | Low |
 | T13 | **Tampering:** wrong or outdated official information (insider error) | Content | Single source per fact (one dates file, one links file); schemas; "last updated" on every page; organizer sign-off recorded in the PR for date and link changes | Low |
 | T14 | **Spoofing via email:** `mailto:` address harvested and spoofed | Email | Role mailbox `conferences@iul.edu.lb` on IUL's Microsoft 365 (SPF/DKIM/DMARC are IUL IT's; ask to confirm DMARC is enforced, PRD O1) | Medium, outside our control |
 
