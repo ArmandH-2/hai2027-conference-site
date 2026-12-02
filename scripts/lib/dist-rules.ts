@@ -325,7 +325,7 @@ function checkSelfContained($: CheerioAPI, report: Report): void {
   }
   for (const el of allElements($)) {
     const href = el.attribs['href'] ?? '';
-    if (href.startsWith('#') && !ids.has(href.slice(1))) report('fragment', `${href} matches no id in the file`);
+    if (href.startsWith('#') && !ids.has(fragmentId(href))) report('fragment', `${href} matches no id in the file`);
   }
   for (const style of $('style').toArray()) {
     const css = $(style).text();
@@ -338,6 +338,15 @@ function checkSelfContained($: CheerioAPI, report: Report): void {
     if (script.attribs['type']?.trim().toLowerCase() === 'application/ld+json') continue;
     const code = $(script).text();
     if (MODULE_IMPORT.test(code)) report('single-file-url', `inline <script> imports a module: ${excerpt(code)}`);
+  }
+}
+
+/** The id a `#fragment` link targets, percent-decoded as the browser does. */
+function fragmentId(href: string): string {
+  try {
+    return decodeURIComponent(href.slice(1));
+  } catch {
+    return href.slice(1);
   }
 }
 

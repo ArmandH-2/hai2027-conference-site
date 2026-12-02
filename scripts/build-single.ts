@@ -30,22 +30,29 @@ const read = (urlPath: string) => {
 
 const sums: string[] = [];
 let failed = false;
-for (const locale of ['ar', 'en'] as const) {
-  const name = singleFileName(locale);
-  writeFileSync(out + name, toSingleFile(readFileSync(scratch + name, 'utf8'), locale, read));
+try {
+  for (const locale of ['ar', 'en'] as const) {
+    const name = singleFileName(locale);
+    writeFileSync(out + name, toSingleFile(readFileSync(scratch + name, 'utf8'), locale, read));
 
-  // Checked as written to disk, the bytes that will be uploaded.
-  const bytes = readFileSync(out + name);
-  const violations = checkHtml(name, bytes.toString('utf8'), ALLOWED_HOSTS, 'single-file');
-  for (const { rule, detail } of violations) console.error(`${name}  [${rule}] ${detail}`);
-  if (bytes.length > MAX_BYTES) console.error(`${name}  is ${bytes.length} bytes, over the ${MAX_BYTES}-byte ceiling`);
-  failed ||= violations.length > 0 || bytes.length > MAX_BYTES;
+    // Checked as written to disk, the bytes that will be uploaded.
+    const bytes = readFileSync(out + name);
+    const violations = checkHtml(name, bytes.toString('utf8'), ALLOWED_HOSTS, 'single-file');
+    for (const { rule, detail } of violations) console.error(`${name}  [${rule}] ${detail}`);
+    if (bytes.length > MAX_BYTES) console.error(`${name}  is ${bytes.length} bytes, over the ${MAX_BYTES}-byte ceiling`);
+    failed ||= violations.length > 0 || bytes.length > MAX_BYTES;
 
-  const sha256 = createHash('sha256').update(bytes).digest('hex');
-  sums.push(`${sha256}  ${name}`);
-  console.log(`${name}  ${(bytes.length / 1024).toFixed(1)} KB  sha256 ${sha256}`);
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    sums.push(`${sha256}  ${name}`);
+    console.log(`${name}  ${(bytes.length / 1024).toFixed(1)} KB  sha256 ${sha256}`);
+  }
+} catch (error) {
+  failed = true;
+  throw error;
+} finally {
+  rmSync(scratch, { recursive: true, force: true });
+  // A failed build leaves no file that could be mistaken for one ready to upload.
+  if (failed) for (const locale of ['ar', 'en'] as const) rmSync(out + singleFileName(locale), { force: true });
 }
-
-rmSync(scratch, { recursive: true, force: true });
 if (failed) process.exit(1);
 writeFileSync(`${out}SHA256SUMS`, `${sums.join('\n')}\n`);

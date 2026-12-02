@@ -34,7 +34,7 @@ const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');
 
 <footer class="site-footer surface-navy">
   <div class="wrap">
-    <div class="site-footer__grid">
+    <div class:list={['site-footer__grid', !siteMap && 'site-footer__grid--no-map']}>
       <div class="site-footer__about">
         <p class="site-footer__title">{ui.footer.aboutTitle.replace('{title}', `${ui.brand.title}: ${ui.brand.subtitle}`)}</p>
         <p>{beforeDates}<LocalDate locale={uiLocale} iso={site.conference.start} end={site.conference.end} />{afterDates}</p>
