@@ -21,7 +21,7 @@
   }
 
   /* Reading lists: the markers come back, inside the measure. */
-  .call__list {
+  .reading-list {
     display: grid;
     gap: var(--space-2);
     max-inline-size: var(--measure);
@@ -29,7 +29,7 @@
     list-style: disc;
   }
 
-  ol.call__list {
+  ol.reading-list {
     list-style: decimal;
   }
 
