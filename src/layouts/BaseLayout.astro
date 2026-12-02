@@ -76,7 +76,13 @@ const robots = isPreview ? 'noindex, nofollow' : 'index, follow';
     {page !== 'root' && <SiteFooter locale={locale} page={twin} />}
     {/* The bar leads to the Submit page, so that page has none. */}
     {twin && twin !== 'submit' && locale !== 'fr' && <StickySubmitBar locale={locale} />}
+    {/* One bundle for the scripts every page runs, instead of a file per component: on a slow connection each
+        extra request delays the fonts the largest text waits for. Each script does nothing where its element is
+        missing. The submit bar's script runs before the schedule script, as it did as the bar's own script. */}
     <script>
+      import '../scripts/menu';
+      import '../scripts/disclosure';
+      import '../scripts/submit-bar';
       import '../scripts/schedule';
     </script>
   </body>
