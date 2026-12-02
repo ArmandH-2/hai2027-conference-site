@@ -56,6 +56,8 @@ export interface UiStrings {
     /** {domain} is the host of the active submission system. */
     securityNote: string;
   };
+  /** The closing lines of the printed call (docs/ux/print.md), each followed by the address. */
+  print: { submitAt: string; website: string };
   /** Status sentence per state. {date} is the milestone date; `awaiting-decision` also takes {decision}. */
   status: Record<PanelState, string>;
   /** Label of the next milestone per state. Only `open` is shown today (the sticky bar); `program` is a link; the rest are for the Dates page (milestone 3). */

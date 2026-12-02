@@ -24,6 +24,11 @@ const { headings } = call;
 // "… {date} … {deadline} …" in either order: text at even indexes, placeholder names at odd ones.
 const summary = call.summary.split(/\{(date|deadline)\}/);
 
+// The printed call ends with the addresses paper cannot link to (docs/ux/print.md). The website is named as people
+// type it; the link itself stays relative, like every link to the site's own pages.
+const website = new URL(import.meta.env.BASE_URL, Astro.site);
+const websiteLabel = `${website.host}${website.pathname.replace(/\/$/, '')}`;
+
 // The section list in the side column; the ids are the ones the page and Home link to.
 const sections = [
   { id: 'invitation', label: call.invitation.heading },
@@ -88,6 +93,11 @@ const sections = [
   >
     <ExternalAction href={submissionUrl()} label={ui.submit.action} variant="primary" />
     <a href={pagePath(locale, 'submit')}>{call.submitPageLink}</a>
+  </div>
+
+  <div class="print-only call__print">
+    <p>{ui.print.submitAt} <a href={submissionUrl()} rel="noreferrer" dir="ltr">{submissionUrl()}</a></p>
+    <p>{ui.print.website} <a href={pagePath(locale, 'home')} dir="ltr">{websiteLabel}</a></p>
   </div>
 </ContentPage>
 

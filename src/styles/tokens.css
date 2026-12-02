@@ -65,7 +65,8 @@
   --fs-small: 0.875rem;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Screen only: a printed page is black on white whatever theme the reader uses (docs/ux/print.md). */
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --paper: #0B1726;
     --surface: #10213A;
