@@ -17,7 +17,8 @@ Requirements: Node 24 and pnpm 10.34.6.
 | `pnpm install` | Installs the locked dependencies and the git hooks |
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm build` | Type-checks, builds to `dist/` and runs the built-site guard |
-| `pnpm e2e` | Browser tests in Chromium and WebKit against the built site over HTTPS (a throwaway certificate per run); run `pnpm build` first. On the first run, `pnpm exec playwright install chromium webkit` |
+| `pnpm build:single` | Builds the single-file fallback (ADR 0006) to `dist-single/`: `hai2027-ar.html`, `hai2027-en.html` and their `SHA256SUMS`, each checked by the built-site guard. Upload steps: `docs/runbooks/fallback-upload.md` |
+| `pnpm e2e` | Browser tests in Chromium and WebKit against the built site over HTTPS (a throwaway certificate per run); run `pnpm build` and `pnpm build:single` first. On the first run, `pnpm exec playwright install chromium webkit` |
 | `pnpm exec lhci autorun` | Lighthouse budgets against the built site; needs Chrome installed |
 | `node scripts/build-fonts-css.ts` | Regenerates `src/styles/fonts.css` (web fonts and their fallback faces) after a font package update; a unit test fails until it is run |
 
