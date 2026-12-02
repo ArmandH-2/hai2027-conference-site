@@ -2,12 +2,12 @@
 // Home (docs/ux/page-specs.md): from "what is this?" to the submit link in one screen, then the question,
 // themes, key dates and how to attend. Copy comes from the content files, dates from src/config/dates.ts.
 import DatesTable from '../components/DatesTable.astro';
-import DefinitionList from '../components/DefinitionList.astro';
 import JsonLd from '../components/JsonLd.astro';
-import LocalDate from '../components/LocalDate.astro';
 import Notice from '../components/Notice.astro';
 import SubmissionBlock from '../components/SubmissionBlock.astro';
 import ThemeList from '../components/ThemeList.astro';
+import HomeAttending from '../components/sections/HomeAttending.astro';
+import HomeHero from '../components/sections/HomeHero.astro';
 import { links } from '../config/links';
 import { site } from '../config/site';
 import { t } from '../i18n';
@@ -24,7 +24,6 @@ const ui = t(locale);
 const home = await pageContent(locale, 'home');
 const call = await pageContent(locale, 'call-for-papers');
 const { start, end } = site.conference;
-const [beforeDate, afterDate] = home.attending.inPerson.split('{date}');
 
 // schema.org Event (docs/ux/seo-and-social.md), in the page language.
 const event = {
@@ -52,23 +51,9 @@ const event = {
   {/* In the body: the head slot comes before Astro's CSP meta, and the guard wants every script after it. */}
   <JsonLd data={event} />
   <main id="main" tabindex="-1" class="wrap page">
-    <div class="home-hero">
-      <h1>
-        {ui.brand.title}<span class="sr-only">: </span><span class="home-hero__subtitle">{ui.brand.subtitle}</span>
-      </h1>
+    <HomeHero locale={locale}>
       <SubmissionBlock locale={locale} />
-      <p>{home.hero.organizers}</p>
-      <DefinitionList
-        items={[
-          { term: home.hero.facts.date },
-          home.hero.facts.venue,
-          { term: home.hero.facts.fees, value: call.fees[0] },
-          home.hero.facts.languages,
-        ]}
-      >
-        <LocalDate slot="0" locale={locale} iso={start} end={end} />
-      </DefinitionList>
-    </div>
+    </HomeHero>
 
     <section class="section" aria-labelledby="question-heading">
       <h2 id="question-heading">{home.question.heading}</h2>
@@ -97,18 +82,6 @@ const event = {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="attending-heading">
-      <h2 id="attending-heading">{home.attending.heading}</h2>
-      <div class="home-attend">
-        <div>
-          <p>{beforeDate}<LocalDate locale={locale} iso={start} end={end} rangeStyle="pair" />{afterDate}</p>
-          <a href={pagePath(locale, 'venue')}>{home.attending.venueLink.label}</a>
-        </div>
-        <div>
-          <p>{home.attending.remote}</p>
-          <a href={pagePath(locale, 'venue', home.attending.remoteLink.hash)}>{home.attending.remoteLink.label}</a>
-        </div>
-      </div>
-    </section>
+    <HomeAttending locale={locale} />
   </main>
 </BaseLayout>

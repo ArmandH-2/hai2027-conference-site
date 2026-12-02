@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import { t } from '../../i18n';
+import seal from '../../assets/brand/iul-seal.jpg';
+// The logo kit's files, unmodified (design-system §1): navy ink for light pages, white ink for the dark theme.
+import markSvg from '../../assets/brand/hai2027-mark.svg?raw';
+import markWhiteSvg from '../../assets/brand/hai2027-mark-white.svg?raw';
+
+interface Props {
+  locale: 'ar' | 'en';
+  /** Where the brand leads: the Home page, or the top of the single file. */
+  href: string;
+}
+
+const { locale, href } = Astro.props;
+const ui = t(locale);
+---
+
+<a class="brand" href={href}>
+  {/* Resized to its display size (2x and 3x for dense screens), not altered: the disc is clipped in CSS. */}
+  <Image class="brand__seal" src={seal} alt={ui.brand.sealAlt} width={48} height={48} densities={[2, 3]} loading="eager" />
+  {/* Decorative: the title beside it names the site. */}
+  <span class="brand__mark brand__mark--light" aria-hidden="true" set:html={markSvg} />
+  <span class="brand__mark brand__mark--dark" aria-hidden="true" set:html={markWhiteSvg} />
+  <span class="brand__name">{ui.brand.title}</span>
+</a>

@@ -8,7 +8,7 @@ import { filesUsingSetHtml } from '../lib/set-html';
 const SRC = fileURLToPath(new URL('../../src', import.meta.url));
 const FIXTURES = fileURLToPath(new URL('../fixtures', import.meta.url));
 
-const ALLOWED = ['components/Icon.astro', 'components/JsonLd.astro', 'components/layout/SiteHeader.astro'];
+const ALLOWED = ['components/Icon.astro', 'components/JsonLd.astro', 'components/layout/Brand.astro'];
 
 describe('set:html', () => {
   it('appears only in the reviewed build-time SVG components', () => {

@@ -1,91 +1,20 @@
 ---
 // Submit (docs/ux/page-specs.md): everything between "I want to submit" and pressing submit on Microsoft's form.
-// The active system (site.submission.system) picks the link, the steps and the CMT acknowledgment together.
-import ExternalAction from '../components/ExternalAction.astro';
-import MailLink from '../components/MailLink.astro';
 import SubmissionBlock from '../components/SubmissionBlock.astro';
-import TbaParagraph from '../components/TbaParagraph.astro';
-import { milestones } from '../config/dates';
-import { links } from '../config/links';
-import { site, submissionUrl } from '../config/site';
-import { t } from '../i18n';
+import SubmitSections from '../components/sections/SubmitSections.astro';
 import ContentPage from '../layouts/ContentPage.astro';
 import { pageContent } from '../lib/content';
 import type { SiteLocale } from '../lib/routes';
-import { isShown } from '../lib/schedule';
-import { domainOf } from '../lib/url';
 
 interface Props {
   locale: SiteLocale;
 }
 
 const { locale } = Astro.props;
-const ui = t(locale);
 const submit = await pageContent(locale, 'submit');
-const call = await pageContent(locale, 'call-for-papers');
-const cmt = site.submission.system === 'cmt';
-// The address authors should see in their browser, from the link itself (threat model T2).
-const [beforeDomain, afterDomain] = ui.submit.securityNote.split('{domain}');
-// The last abstract rule is about the full paper, which has its own section here.
-const before = call.abstractRules.slice(0, -1);
 ---
 
 <ContentPage locale={locale} page="submit" meta={submit} heading={submit.heading}>
   <SubmissionBlock locale={locale} />
-
-  <section class="section" aria-labelledby="before">
-    <h2 id="before">{submit.before.heading}</h2>
-    <ul class="reading-list">
-      {before.map((item) => <li>{item}</li>)}
-    </ul>
-  </section>
-
-  <section class="section" aria-labelledby="steps">
-    <h2 id="steps">{submit.steps.heading}</h2>
-    {
-      cmt ? (
-        <ol class="reading-list">
-          {submit.steps.cmt.map((step) => <li>{step}</li>)}
-        </ol>
-      ) : (
-        <p>{submit.steps.forms}</p>
-      )
-    }
-  </section>
-
-  <section class="section" aria-labelledby="data">
-    <h2 id="data">{submit.data.heading}</h2>
-    <p>{ui.privacy.formNote}</p>
-    <p>
-      <ExternalAction href={links.microsoftPrivacy} label={ui.privacy.policyLink} variant="link" />
-    </p>
-    <p>{beforeDomain}<bdi dir="ltr">{domainOf(submissionUrl())}</bdi>{afterDomain}</p>
-  </section>
-
-  <section
-    class="section"
-    aria-labelledby="full-paper"
-    data-show-until={milestones.decision}
-    hidden={!isShown(new Date(), null, milestones.decision)}
-  >
-    <h2 id="full-paper">{submit.fullPaper.heading}</h2>
-    {/* The contact address follows in its own section. */}
-    <TbaParagraph locale={locale} text={ui.tba.fullPaper} email={false} />
-  </section>
-
-  {
-    cmt && (
-      <section class="section" aria-labelledby="cmt">
-        <h2 id="cmt">{submit.cmtAcknowledgment.heading}</h2>
-        <p lang="en" dir="ltr">
-          {submit.cmtAcknowledgment.text}
-        </p>
-      </section>
-    )
-  }
-
-  <section class="section" aria-labelledby="help">
-    <h2 id="help">{ui.footer.contact}</h2>
-    <p><MailLink /></p>
-  </section>
+  <SubmitSections locale={locale} />
 </ContentPage>

@@ -1,0 +1,38 @@
+---
+// Home's opening (docs/ux/page-specs.md): the conference's name, the submission block (the slot), who organizes it
+// and the facts. Shared by Home and the single-file fallback (ADR 0006).
+import DefinitionList from '../DefinitionList.astro';
+import LocalDate from '../LocalDate.astro';
+import { site } from '../../config/site';
+import { t } from '../../i18n';
+import { pageContent } from '../../lib/content';
+import type { SiteLocale } from '../../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const home = await pageContent(locale, 'home');
+const call = await pageContent(locale, 'call-for-papers');
+const { start, end } = site.conference;
+---
+
+<div class="home-hero">
+  <h1>
+    {ui.brand.title}<span class="sr-only">: </span><span class="home-hero__subtitle">{ui.brand.subtitle}</span>
+  </h1>
+  <slot />
+  <p>{home.hero.organizers}</p>
+  <DefinitionList
+    items={[
+      { term: home.hero.facts.date },
+      home.hero.facts.venue,
+      { term: home.hero.facts.fees, value: call.fees[0] },
+      home.hero.facts.languages,
+    ]}
+  >
+    <LocalDate slot="0" locale={locale} iso={start} end={end} />
+  </DefinitionList>
+</div>
