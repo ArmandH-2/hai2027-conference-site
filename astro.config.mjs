@@ -46,6 +46,7 @@ export default defineConfig({
   security: { csp: single ? false : siteCsp },
   // sitemap-index.xml and sitemap-0.xml, each page with its language twins as xhtml:link alternates
   // (docs/ux/seo-and-social.md). Only the pages under ar/ and en/: the root page redirects and the 404 has no address.
+  // The French call (FR_PUBLISHED in src/lib/routes.ts) joins both lists when it is published.
   integrations: single
     ? []
     : [

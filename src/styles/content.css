@@ -20,6 +20,11 @@
     align-content: start;
   }
 
+  /* A sub-heading inside a section belongs to the text below it, so it sits further from the block above. */
+  .section > :is(h3, h4):not(:first-child) {
+    margin-block-start: var(--space-4);
+  }
+
   /* Reading paragraphs stop at the measure and avoid a lone last word. :where() keeps this at class weight, so a
      paragraph with its own width (the central question) still sets it. */
   .page :where(p) {
