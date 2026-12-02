@@ -1,0 +1,27 @@
+---
+// 404 (docs/ux/page-specs.md): bilingual, Arabic first, with the way back to the call and the submit page.
+// GitHub Pages and most static hosts serve this file for any missing address, at any depth, so links are absolute.
+import { ar } from '../i18n/ar';
+import { en } from '../i18n/en';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pagePath } from '../lib/routes';
+
+const pages = ['home', 'call-for-papers', 'submit'] as const;
+---
+
+<BaseLayout locale="ar" page="404" title={`${ar.notFound.message} · ${en.notFound.message}`} description={en.notFound.message}>
+  <main id="main" tabindex="-1" class="wrap page not-found">
+    <section class="section">
+      <h1>{ar.notFound.message}</h1>
+      <ul class="not-found__links">
+        {pages.map((page) => <li><a href={pagePath('ar', page)}>{ar.pages[page]}</a></li>)}
+      </ul>
+    </section>
+    <section class="section" lang="en" dir="ltr">
+      <p class="not-found__en">{en.notFound.message}</p>
+      <ul class="not-found__links">
+        {pages.map((page) => <li><a href={pagePath('en', page)}>{en.pages[page]}</a></li>)}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>

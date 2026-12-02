@@ -9,9 +9,16 @@ import LocalDate from './LocalDate.astro';
 
 interface Props {
   locale: 'ar' | 'en';
+  /**
+   * How the sticky submit bar treats this block (src/scripts/submit-bar.ts): `lead` keeps the bar away until the
+   * block has scrolled away; `none` is for a copy the bar ignores (the side column on wide screens).
+   */
+  watch?: 'lead' | 'none';
+  /** Smaller padding, for the side column. */
+  compact?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, watch = 'lead', compact = false } = Astro.props;
 const ui = t(locale);
 
 // The milestone each state's {date} names; `awaiting-decision` also names the decision day as {decision}.
@@ -38,7 +45,10 @@ const nextRead = (state: PanelState) =>
     : { href: pagePath(locale, 'call-for-papers'), label: ui.submit.readCall };
 ---
 
-<div class="submission surface-navy" data-submission-block>
+<div
+  class:list={['submission surface-navy', compact && 'submission--compact']}
+  data-submission-block={watch === 'none' ? undefined : watch}
+>
   {
     states.map((state) => (
       <div class="submission__state" data-panel-state={state} hidden={state !== builtState}>

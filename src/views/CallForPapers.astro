@@ -1,0 +1,133 @@
+---
+// Call for papers (docs/ux/page-specs.md): the complete, printable call. Long-form reading column; from 960 px a side
+// column keeps the deadline and the section list in reach.
+import ExternalAction from '../components/ExternalAction.astro';
+import LegalArticles from '../components/LegalArticles.astro';
+import LocalDate from '../components/LocalDate.astro';
+import Notice from '../components/Notice.astro';
+import SubmissionBlock from '../components/SubmissionBlock.astro';
+import ThemeList from '../components/ThemeList.astro';
+import Verse from '../components/Verse.astro';
+import { milestones } from '../config/dates';
+import { submissionUrl } from '../config/site';
+import { t } from '../i18n';
+import ContentPage from '../layouts/ContentPage.astro';
+import { pageContent } from '../lib/content';
+import { pagePath, type SiteLocale } from '../lib/routes';
+import { isShown } from '../lib/schedule';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const call = await pageContent(locale, 'call-for-papers');
+const { headings } = call;
+const [beforeDate, rest = ''] = call.summary.split('{date}');
+const [betweenDates, afterDeadline] = rest.split('{deadline}');
+
+// The section list in the side column; the ids are the ones the page and Home link to.
+const sections = [
+  { id: 'invitation', label: call.invitation.heading },
+  { id: 'question', label: headings.question },
+  { id: 'themes', label: headings.themes },
+  { id: 'conditions', label: headings.conditions },
+  { id: 'abstract', label: headings.abstract },
+  { id: 'fees', label: headings.fees },
+];
+---
+
+<ContentPage locale={locale} page="call-for-papers" meta={call}>
+  <p slot="lead">
+    {beforeDate}<LocalDate locale={locale} iso={milestones.conferenceStart} end={milestones.conferenceEnd} />{betweenDates}<LocalDate
+      locale={locale}
+      iso={milestones.abstractDeadline}
+    />{afterDeadline}
+  </p>
+
+  <div class="call">
+    <div class="call__body">
+      <section class="section" aria-labelledby="invitation">
+        <h2 id="invitation">{call.invitation.heading}</h2>
+        {call.invitation.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <h3>{call.preamble.heading}</h3>
+        {call.preamble.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <Verse {...call.verse} />
+      </section>
+
+      <section class="section" aria-labelledby="question">
+        <h2 id="question">{headings.question}</h2>
+        <p class="call__question">{call.question}</p>
+        <h3>{headings.objectives}</h3>
+        <ol class="call__list">
+          {call.objectives.map((objective) => <li>{objective}</li>)}
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="themes">
+        <h2 id="themes">{headings.themes}</h2>
+        <p>{call.themesNotice}</p>
+        <ThemeList themes={call.themes} anchored />
+      </section>
+
+      <section class="section" aria-labelledby="conditions">
+        <h2 id="conditions">{headings.conditions}</h2>
+        <LegalArticles articles={call.conditions} />
+      </section>
+
+      <section class="section" aria-labelledby="abstract">
+        <h2 id="abstract">{headings.abstract}</h2>
+        <ul class="call__list">
+          {call.abstractRules.slice(0, -1).map((rule) => <li>{rule}</li>)}
+        </ul>
+        <p>{call.abstractRules.at(-1)}</p>
+      </section>
+
+      <section class="section" aria-labelledby="fees">
+        <h2 id="fees">{headings.fees}</h2>
+        <h3>{headings.feesList}</h3>
+        <ul class="call__list">
+          {call.fees.map((fee) => <li>{fee}</li>)}
+        </ul>
+        <h3>{headings.review}</h3>
+        {call.review.map((paragraph) => <p>{paragraph}</p>)}
+        <Notice lead={call.publication.caveat} rest={call.publication.caveatRest} />
+        <p>{call.publication.proceedings}</p>
+      </section>
+    </div>
+
+    <aside class="call__aside">
+      <div class="call__aside-inner">
+        <SubmissionBlock locale={locale} watch="none" compact />
+        <nav aria-labelledby="on-this-page">
+          <h2 id="on-this-page" class="call__toc-heading">{ui.onThisPage}</h2>
+          <ul class="call__toc">
+            {
+              sections.map(({ id, label }) => (
+                <li>
+                  <a href={`#${id}`}>{label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  {/* Phones only: from 960 px the side column's block is in view here. Leaves with the abstract deadline. */}
+  <div
+    class="call__end"
+    data-submission-block="end"
+    data-show-until={milestones.abstractDeadline}
+    hidden={!isShown(new Date(), null, milestones.abstractDeadline)}
+  >
+    <ExternalAction href={submissionUrl()} label={ui.submit.action} variant="primary" />
+    <a href={pagePath(locale, 'submit')}>{call.submitPageLink}</a>
+  </div>
+</ContentPage>
+
+<script>
+  import '../scripts/themes';
+</script>

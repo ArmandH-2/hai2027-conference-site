@@ -1,0 +1,22 @@
+---
+// design-system §6 Verse: Al-Mutanabbi's verse from the official call. The Arabic stays Arabic on the English page,
+// set in the Naskh reading face by its lang; the translation follows it there.
+interface Props {
+  hemistichs: readonly [string, string];
+  translation?: string | undefined;
+  attribution: string;
+}
+
+const { hemistichs, translation, attribution } = Astro.props;
+---
+
+<figure class="verse">
+  <blockquote>
+    <p lang="ar" dir="rtl" class="verse__arabic">
+      <span>{hemistichs[0]}</span>
+      <span>{hemistichs[1]}</span>
+    </p>
+    {translation && <p class="verse__translation">{translation}</p>}
+  </blockquote>
+  <figcaption>{attribution}</figcaption>
+</figure>

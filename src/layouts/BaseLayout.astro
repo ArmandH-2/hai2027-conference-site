@@ -74,7 +74,8 @@ const robots = isPreview ? 'noindex, nofollow' : 'index, follow';
     {locale === 'ar' && twin && <LanguageSuggestion page={twin} />}
     <slot />
     {page !== 'root' && <SiteFooter locale={locale} page={twin} />}
-    {twin && locale !== 'fr' && <StickySubmitBar locale={locale} />}
+    {/* The bar leads to the Submit page, so that page has none. */}
+    {twin && twin !== 'submit' && locale !== 'fr' && <StickySubmitBar locale={locale} />}
     <script>
       import '../scripts/schedule';
     </script>

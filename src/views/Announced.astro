@@ -1,0 +1,36 @@
+---
+// Program and Keynote speakers before the organizers publish them: the to-be-announced state
+// (docs/ux/page-specs.md, decision D6). No card, pill or placeholder box.
+import TbaParagraph from '../components/TbaParagraph.astro';
+import { milestones } from '../config/dates';
+import { t } from '../i18n';
+import ContentPage from '../layouts/ContentPage.astro';
+import { pageContent } from '../lib/content';
+import { pagePath, type SiteLocale } from '../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+  page: 'program' | 'keynotes';
+}
+
+const { locale, page } = Astro.props;
+const ui = t(locale);
+const content = await pageContent(locale, page);
+---
+
+<ContentPage locale={locale} page={page} meta={content}>
+  <section class="section">
+    {
+      page === 'program' ? (
+        <>
+          <TbaParagraph locale={locale} text={ui.tba.program} iso={milestones.programPublished} />
+          <p>
+            <a href={pagePath(locale, 'dates')}>{ui.pages.dates}</a>
+          </p>
+        </>
+      ) : (
+        <TbaParagraph locale={locale} text={ui.tba.keynotes} />
+      )
+    }
+  </section>
+</ContentPage>

@@ -6,18 +6,23 @@ import Icon from './Icon.astro';
 
 interface Props {
   themes: CallForPapersContent['themes'];
+  /**
+   * On the call for papers: each theme gets its anchor (#theme-N) and an h3, and starts open, so the full call
+   * reads without JavaScript; the themes script folds them on phones (docs/ux/page-specs.md).
+   */
+  anchored?: boolean;
 }
 
-const { themes } = Astro.props;
+const { themes, anchored = false } = Astro.props;
 ---
 
 <ul class="theme-list">
   {
     themes.map((theme) => (
-      <li>
-        <details>
+      <li id={anchored ? `theme-${theme.id}` : undefined}>
+        <details open={anchored} data-theme={anchored ? theme.id : undefined}>
           <summary>
-            {theme.title}
+            {anchored ? <h3>{theme.title}</h3> : theme.title}
             <Icon name="chevron-down" class="theme-list__chevron" />
           </summary>
           <ul>

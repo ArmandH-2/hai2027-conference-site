@@ -1,0 +1,47 @@
+---
+// Register to attend (docs/ux/page-specs.md): for people attending without presenting. Until the organizers' form
+// exists (site.registrationOpen, links.attendeeForm) the page says when registration opens; then the form link is
+// the page's one primary button, with the privacy line under it.
+import ExternalAction from '../components/ExternalAction.astro';
+import TbaParagraph from '../components/TbaParagraph.astro';
+import { links } from '../config/links';
+import { site } from '../config/site';
+import { t } from '../i18n';
+import ContentPage from '../layouts/ContentPage.astro';
+import { pageContent } from '../lib/content';
+import type { SiteLocale } from '../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const attend = await pageContent(locale, 'attend');
+const call = await pageContent(locale, 'call-for-papers');
+const form = site.registrationOpen ? links.attendeeForm : null;
+if (site.registrationOpen && !form) {
+  throw new Error('site.registrationOpen is true but links.attendeeForm is not set');
+}
+---
+
+<ContentPage locale={locale} page="attend" meta={attend}>
+  <section class="section">
+    <p>{attend.who}</p>
+    <p>{call.fees[0]}</p>
+    {
+      form ? (
+        <>
+          <ExternalAction href={form} label={attend.action} variant="primary" />
+          {attend.onTheDay && <p>{attend.onTheDay}</p>}
+          <p>{ui.privacy.formNote}</p>
+          <p>
+            <ExternalAction href={links.microsoftPrivacy} label={ui.privacy.policyLink} variant="link" />
+          </p>
+        </>
+      ) : (
+        <TbaParagraph locale={locale} text={ui.tba.registration} />
+      )
+    }
+  </section>
+</ContentPage>

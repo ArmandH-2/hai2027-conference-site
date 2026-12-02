@@ -1,0 +1,54 @@
+---
+// Committees (docs/ux/page-specs.md): the supreme committee as role and name pairs. A table on wide screens and a
+// definition list on phones, so the pairing survives for screen readers at every width.
+import TbaParagraph from '../components/TbaParagraph.astro';
+import ContentPage from '../layouts/ContentPage.astro';
+import { pageContent } from '../lib/content';
+import type { SiteLocale } from '../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const { supreme, scientific, ...meta } = await pageContent(locale, 'committees');
+---
+
+<ContentPage locale={locale} page="committees" meta={meta}>
+  <section class="section" aria-labelledby="supreme">
+    <h2 id="supreme">{supreme.heading}</h2>
+    <table class="committee committee--wide">
+      <thead>
+        <tr>
+          <th scope="col">{supreme.columns.role}</th>
+          <th scope="col">{supreme.columns.name}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          supreme.members.map(({ role, name }) => (
+            <tr>
+              <th scope="row">{role}</th>
+              <td>{name}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <dl class="committee committee--narrow">
+      {
+        supreme.members.map(({ role, name }) => (
+          <div>
+            <dt>{role}</dt>
+            <dd>{name}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="scientific">
+    <h2 id="scientific">{scientific.heading}</h2>
+    <TbaParagraph locale={locale} text={scientific.text} />
+  </section>
+</ContentPage>
