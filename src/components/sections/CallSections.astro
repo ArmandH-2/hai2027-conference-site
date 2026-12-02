@@ -1,0 +1,70 @@
+---
+// The call for papers' sections, from the invitation to the fees: on the call's own page, and inside the single-file
+// fallback one heading level down, under the call's own heading (ADR 0006). The ids are the ones Home links to.
+import LegalArticles from '../LegalArticles.astro';
+import Notice from '../Notice.astro';
+import ThemeList from '../ThemeList.astro';
+import Verse from '../Verse.astro';
+import { pageContent } from '../../lib/content';
+import type { SiteLocale } from '../../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+  /** The sections' heading level; their subheadings take the next one. */
+  level?: 2 | 3;
+}
+
+const { locale, level = 2 } = Astro.props;
+const call = await pageContent(locale, 'call-for-papers');
+const { headings } = call;
+const H = `h${level}` as 'h2' | 'h3';
+const Sub = `h${level + 1}` as 'h3' | 'h4';
+---
+
+<section class="section" aria-labelledby="invitation">
+  <H id="invitation">{call.invitation.heading}</H>
+  {call.invitation.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <Sub>{call.preamble.heading}</Sub>
+  {call.preamble.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <Verse {...call.verse} />
+</section>
+
+<section class="section" aria-labelledby="question">
+  <H id="question">{headings.question}</H>
+  <p class="call__question">{call.question}</p>
+  <Sub>{headings.objectives}</Sub>
+  <ol class="reading-list">
+    {call.objectives.map((objective) => <li>{objective}</li>)}
+  </ol>
+</section>
+
+<section class="section" aria-labelledby="themes">
+  <H id="themes">{headings.themes}</H>
+  <p>{call.themesNotice}</p>
+  <ThemeList themes={call.themes} anchored headingLevel={level + 1 as 3 | 4} />
+</section>
+
+<section class="section" aria-labelledby="conditions">
+  <H id="conditions">{headings.conditions}</H>
+  <LegalArticles articles={call.conditions} />
+</section>
+
+<section class="section" aria-labelledby="abstract">
+  <H id="abstract">{headings.abstract}</H>
+  <ul class="reading-list">
+    {call.abstractRules.slice(0, -1).map((rule) => <li>{rule}</li>)}
+  </ul>
+  <p>{call.abstractRules.at(-1)}</p>
+</section>
+
+<section class="section" aria-labelledby="fees">
+  <H id="fees">{headings.fees}</H>
+  <Sub>{headings.feesList}</Sub>
+  <ul class="reading-list">
+    {call.fees.map((fee) => <li>{fee}</li>)}
+  </ul>
+  <Sub>{headings.review}</Sub>
+  {call.review.map((paragraph) => <p>{paragraph}</p>)}
+  <Notice lead={call.publication.caveat} rest={call.publication.caveatRest} />
+  <p>{call.publication.proceedings}</p>
+</section>

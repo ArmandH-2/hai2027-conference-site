@@ -2,12 +2,9 @@
 // Call for papers (docs/ux/page-specs.md): the complete, printable call. Long-form reading column; from 960 px a side
 // column keeps the deadline and the section list in reach.
 import ExternalAction from '../components/ExternalAction.astro';
-import LegalArticles from '../components/LegalArticles.astro';
 import LocalDate from '../components/LocalDate.astro';
-import Notice from '../components/Notice.astro';
 import SubmissionBlock from '../components/SubmissionBlock.astro';
-import ThemeList from '../components/ThemeList.astro';
-import Verse from '../components/Verse.astro';
+import CallSections from '../components/sections/CallSections.astro';
 import { milestones } from '../config/dates';
 import { submissionUrl } from '../config/site';
 import { t } from '../i18n';
@@ -55,53 +52,7 @@ const sections = [
 
   <div class="call">
     <div class="call__body">
-      <section class="section" aria-labelledby="invitation">
-        <h2 id="invitation">{call.invitation.heading}</h2>
-        {call.invitation.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        <h3>{call.preamble.heading}</h3>
-        {call.preamble.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        <Verse {...call.verse} />
-      </section>
-
-      <section class="section" aria-labelledby="question">
-        <h2 id="question">{headings.question}</h2>
-        <p class="call__question">{call.question}</p>
-        <h3>{headings.objectives}</h3>
-        <ol class="reading-list">
-          {call.objectives.map((objective) => <li>{objective}</li>)}
-        </ol>
-      </section>
-
-      <section class="section" aria-labelledby="themes">
-        <h2 id="themes">{headings.themes}</h2>
-        <p>{call.themesNotice}</p>
-        <ThemeList themes={call.themes} anchored />
-      </section>
-
-      <section class="section" aria-labelledby="conditions">
-        <h2 id="conditions">{headings.conditions}</h2>
-        <LegalArticles articles={call.conditions} />
-      </section>
-
-      <section class="section" aria-labelledby="abstract">
-        <h2 id="abstract">{headings.abstract}</h2>
-        <ul class="reading-list">
-          {call.abstractRules.slice(0, -1).map((rule) => <li>{rule}</li>)}
-        </ul>
-        <p>{call.abstractRules.at(-1)}</p>
-      </section>
-
-      <section class="section" aria-labelledby="fees">
-        <h2 id="fees">{headings.fees}</h2>
-        <h3>{headings.feesList}</h3>
-        <ul class="reading-list">
-          {call.fees.map((fee) => <li>{fee}</li>)}
-        </ul>
-        <h3>{headings.review}</h3>
-        {call.review.map((paragraph) => <p>{paragraph}</p>)}
-        <Notice lead={call.publication.caveat} rest={call.publication.caveatRest} />
-        <p>{call.publication.proceedings}</p>
-      </section>
+      <CallSections locale={locale} />
     </div>
 
     <aside class="call__aside">
