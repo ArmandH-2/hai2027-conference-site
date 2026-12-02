@@ -6,7 +6,11 @@ The site presents the conference and sends authors to the official submission sy
 
 ## Status
 
-Milestone 1 (foundation) is built: a static Astro site with Arabic under `/ar/`, English under `/en/` and a root redirect; the base layout with the Content Security Policy and page metadata; the link allowlist; date, plural and schedule logic; the built-site guard that checks every page after each build; browser, accessibility and privacy tests; Lighthouse budgets; and CI. The pages are placeholders. The visual layer (design tokens, fonts, components) and the real pages follow from milestone 2; see the [implementation plan](docs/plans/2026-11-25-implementation-plan.md).
+All pages are built, in Arabic under `/ar/` and English under `/en/`: Home, the call for papers, Submit, key dates, program, keynotes, committees, partners, venue, attending and contact. Also built: share cards, a sitemap with language alternates, a print stylesheet for the call, and a single-file fallback for WordPress while the `/conferences/hai2027/` folder does not exist yet ([ADR 0006](docs/architecture/adr/0006-hosting-and-deploy.md)). Deploying to `iul.edu.lb` waits on IUL IT (PRD O1). Progress per milestone: the [implementation plan](docs/plans/2026-11-25-implementation-plan.md).
+
+### Releases
+
+A release is a tag `vX.Y.Z` on a reviewed commit of `main`, published as a GitHub release. Publishing it runs `.github/workflows/release.yml`, which rebuilds that commit and attaches `dist.zip` and `dist.zip.sha256`: the exact files to upload, and the hash to check them against on the server.
 
 ## Develop
 
