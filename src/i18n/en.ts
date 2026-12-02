@@ -63,6 +63,7 @@ export const en = {
     securityNote:
       'This website never asks for a password. Submit only through the form linked on this page, on {domain}, and ignore emails that ask you to submit anywhere else.',
   },
+  print: { submitAt: 'Submit at:', website: 'Website:' },
   status: {
     open: 'Abstract submission is open until {date} (Beirut time).',
     'awaiting-decision': 'Abstract submission closed on {date}. Decisions are sent on {decision}.',

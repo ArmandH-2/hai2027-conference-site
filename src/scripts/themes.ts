@@ -18,5 +18,17 @@ if (phone.matches && themes.length > 0) {
   if (navigation?.type === 'navigate') target?.parentElement?.scrollIntoView();
 }
 
+// Printing shows every theme (docs/ux/print.md). The print stylesheet opens them where the browser supports
+// ::details-content; this covers the others, and folds back afterwards what the reader had folded.
+let folded: HTMLDetailsElement[] = [];
+window.addEventListener('beforeprint', () => {
+  folded = themes.filter((details) => !details.open);
+  for (const details of folded) details.open = true;
+});
+window.addEventListener('afterprint', () => {
+  for (const details of folded) details.open = false;
+  folded = [];
+});
+
 // A link to a theme from inside the page opens it at any width.
 window.addEventListener('hashchange', () => openFor(location.hash)?.parentElement?.scrollIntoView());

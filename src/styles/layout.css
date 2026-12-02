@@ -68,7 +68,7 @@
     display: none;
   }
 
-  @media (prefers-color-scheme: dark) {
+  @media screen and (prefers-color-scheme: dark) {
     .brand__mark--light {
       display: none;
     }

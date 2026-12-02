@@ -1,0 +1,155 @@
+/* Print (docs/ux/print.md): the call for papers, and any other page, as a clean A4 document from the browser's
+   Print or "Save as PDF". The colour tokens are already light in print (tokens.css keeps the dark theme to
+   screens); this section sets the type in points, hides what only works on a screen, and places the page breaks.
+   Imported last, so each rule here wins over the screen rule it replaces. */
+
+/* Shown only on paper: the closing addresses of the printed call. In the components layer, like the print rule
+   that shows it: an unlayered rule would beat every layered one. */
+@layer components {
+  .print-only {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+
+  /* The page margins already set the line length on A4, so text runs the full width. */
+  :root {
+    --measure: none;
+    --fs-display: 20pt;
+    --fs-h2: 15pt;
+    --fs-lead: 12.5pt;
+    --fs-small: 9pt;
+  }
+
+  :lang(ar) {
+    --fs-h3: 12.5pt;
+    --fs-body: 11.5pt;
+    --lh-body: 1.7;
+    --lh-lead: 1.7;
+    --measure: none;
+  }
+
+  :lang(en),
+  :lang(fr) {
+    --fs-h3: 12.5pt;
+    --fs-body: 11pt;
+    --lh-body: 1.5;
+    --measure: none;
+  }
+
+  @layer components {
+    /* What only works on a screen, or repeats what the printed page already says. */
+    :is(
+        .skip-link,
+        .language-links,
+        .language-suggestion,
+        .menu-button,
+        .main-nav,
+        .single-nav,
+        .submit-bar,
+        .call__aside,
+        .call__end,
+        .site-footer__map,
+        .brand__seal
+      ) {
+      display: none;
+    }
+
+    .print-only {
+      display: block;
+    }
+
+    /* The print header: the navy mark, 18 mm wide, and the conference title; the page's lead gives the dates. */
+    .site-header {
+      border-block-end-color: var(--line-strong);
+    }
+
+    .brand__mark svg {
+      inline-size: 18mm;
+      block-size: auto;
+    }
+
+    .brand__name {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
+
+    /* Navy surfaces print as plain text: printers drop backgrounds, and white text would vanish with them. */
+    .surface-navy {
+      background-color: transparent;
+      color: var(--ink);
+      border-block-start: 1px solid var(--line-strong);
+    }
+
+    .surface-navy a:not(.btn) {
+      color: var(--action);
+    }
+
+    /* Paper has no links: an outside address prints after its text, unless the text already is the address. */
+    a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      direction: ltr;
+      unicode-bidi: isolate;
+      overflow-wrap: anywhere;
+    }
+
+    .print-only a::after {
+      content: none;
+    }
+
+    .call__print {
+      display: grid;
+      gap: var(--space-2);
+      padding-block-start: var(--space-4);
+      border-block-start: 1px solid var(--line-strong);
+      overflow-wrap: anywhere;
+    }
+
+    /* Paper rhythm: the screen's generous gaps would add pages, so sections sit closer and the margins frame them. */
+    .wrap {
+      inline-size: auto;
+    }
+
+    :is(.page, .call, .call__body, .single-part) {
+      gap: var(--space-8);
+      padding-block: var(--space-6) 0;
+    }
+
+    .section {
+      gap: var(--space-3);
+    }
+
+    .theme-list summary {
+      min-block-size: 0;
+      padding-block: var(--space-2);
+    }
+
+    .theme-list details ul {
+      gap: 0;
+      padding-block-end: var(--space-3);
+    }
+
+    /* Breaks: a heading stays with what follows; a theme, an article or the dates table is never split. */
+    :is(h1, h2, h3, h4) {
+      break-after: avoid;
+    }
+
+    :is(.theme-list > li, .legal-articles > li, .dates-table, .call__print) {
+      break-inside: avoid;
+    }
+
+    :is(p, li) {
+      orphans: 3;
+      widows: 3;
+    }
+  }
+}
