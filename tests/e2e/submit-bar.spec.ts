@@ -45,7 +45,10 @@ for (const locale of LOCALES) {
       if (browserName === 'webkit') await focusables.nth(i).focus();
       else await page.keyboard.press('Tab');
 
-      const { inBar, bottom, barTop } = await page.evaluate(() => {
+      // WebKit scrolls a newly focused element into view only after focus() returns, so the positions are read
+      // once the next frame has been painted: what the visitor actually sees.
+      const { inBar, bottom, barTop } = await page.evaluate(async () => {
+        for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame);
         const active = document.activeElement as HTMLElement;
         const barBox = document.querySelector<HTMLElement>('[data-submit-bar]')!;
         return {
