@@ -9,9 +9,11 @@ interface Props {
   locale: 'ar' | 'en' | 'fr';
   /** The page being shown, or null on pages that are not one of the site's pages (404, French). */
   page: PageId | null;
+  /** False in the single-file fallback, where the other pages do not exist (ADR 0006). */
+  siteMap?: boolean;
 }
 
-const { locale, page } = Astro.props;
+const { locale, page, siteMap = true } = Astro.props;
 // The French page has no strings of its own yet, so its footer speaks English.
 const uiLocale = locale === 'fr' ? 'en' : locale;
 const ui = t(uiLocale);
@@ -38,6 +40,7 @@ const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');
         <p>{beforeDates}<LocalDate locale={uiLocale} iso={site.conference.start} end={site.conference.end} />{afterDates}</p>
         {locale === 'ar' && <p>{ui.footer.tagline}</p>}
       </div>
+      {siteMap && (
       <nav id="site-map" class="site-footer__map" aria-label={ui.footer.siteMap}>
         <h2>{ui.footer.siteMap}</h2>
         <ul>
@@ -77,6 +80,7 @@ const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');
           ))
         }
       </nav>
+      )}
       <div class="site-footer__contact">
         <h2>{ui.footer.contact}</h2>
         <p>

@@ -1,0 +1,14 @@
+---
+// The single-file fallback's two files (ADR 0006). The site's own build makes none: only `pnpm build:single`
+// (scripts/build-single.ts) sets SINGLE_FILE.
+import SingleFile from '../views/SingleFile.astro';
+
+export function getStaticPaths() {
+  if (import.meta.env.SINGLE_FILE !== '1') return [];
+  return (['ar', 'en'] as const).map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+---
+
+<SingleFile locale={locale} />

@@ -1,0 +1,116 @@
+---
+// The single-file fallback (ADR 0006, PRD D10): Home's opening, then the full call for papers, the Submit steps and
+// the key dates, in one document joined by in-file links. Built only by `pnpm build:single`; scripts/build-single.ts
+// then inlines the stylesheet, scripts, fonts and images and writes the file's own CSP.
+// Home's question, themes and dates sections are left out: the call and the dates below carry the same content.
+import DatesTable from '../components/DatesTable.astro';
+import SubmissionBlock from '../components/SubmissionBlock.astro';
+import Brand from '../components/layout/Brand.astro';
+import LanguageLinks from '../components/layout/LanguageLinks.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import SkipLink from '../components/layout/SkipLink.astro';
+import StickySubmitBar from '../components/layout/StickySubmitBar.astro';
+import CallSections from '../components/sections/CallSections.astro';
+import HomeAttending from '../components/sections/HomeAttending.astro';
+import HomeHero from '../components/sections/HomeHero.astro';
+import SubmitSections from '../components/sections/SubmitSections.astro';
+import { singleFileName, singleFileUrl } from '../config/single-file';
+import { t } from '../i18n';
+import { pageContent } from '../lib/content';
+import type { SiteLocale } from '../lib/routes';
+import '../styles/global.css';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const other: SiteLocale = locale === 'ar' ? 'en' : 'ar';
+const ui = t(locale);
+const home = await pageContent(locale, 'home');
+const call = await pageContent(locale, 'call-for-papers');
+const submit = await pageContent(locale, 'submit');
+const dates = await pageContent(locale, 'dates');
+
+// The parts after Home's opening, in reading order; the navigation lists them under their navigation labels.
+const parts = [
+  { id: 'call-for-papers', nav: ui.nav.links['call-for-papers'] },
+  { id: 'submit', nav: ui.nav.links.submit },
+  { id: 'dates', nav: ui.nav.links.dates },
+] as const;
+---
+
+<html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{home.title}</title>
+    <meta name="description" content={home.description} />
+    <link rel="canonical" href={singleFileUrl(locale)} />
+    <link rel="alternate" hreflang="ar" href={singleFileUrl('ar')} />
+    <link rel="alternate" hreflang="en" href={singleFileUrl('en')} />
+    <link rel="alternate" hreflang="x-default" href={singleFileUrl('ar')} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0F2A47" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <SkipLink locale={locale} />
+    <header class="site-header">
+      <div class="wrap">
+        <div class="site-header__bar">
+          <Brand locale={locale} href="#main" />
+          <div class="site-header__actions">
+            <LanguageLinks locale={locale} page="home" href={singleFileName(other)} />
+          </div>
+        </div>
+        <nav class="single-nav" aria-label={ui.nav.label}>
+          <ul class="main-nav__list">
+            {
+              parts.map(({ id, nav }) => (
+                <li>
+                  <a class="main-nav__item" href={`#${id}`}>
+                    {nav}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="wrap page">
+      <HomeHero locale={locale}>
+        <SubmissionBlock locale={locale} link={{ href: '#call-for-papers', label: ui.submit.readCall }} programLink={false} />
+      </HomeHero>
+
+      <HomeAttending locale={locale} links={false} />
+
+      <section class="single-part" aria-labelledby="call-for-papers">
+        <h2 id="call-for-papers">{ui.pages['call-for-papers']}</h2>
+        <CallSections locale={locale} level={3} />
+      </section>
+
+      <section class="single-part" aria-labelledby="submit">
+        <h2 id="submit">{submit.heading}</h2>
+        <SubmitSections locale={locale} level={3} />
+      </section>
+
+      <section class="single-part" aria-labelledby="dates">
+        <h2 id="dates">{ui.pages.dates}</h2>
+        <p>{dates.intro}</p>
+        <DatesTable locale={locale} labels={call.dateLabels} />
+        <p>{dates.note}</p>
+      </section>
+    </main>
+
+    <SiteFooter locale={locale} page="home" siteMap={false} />
+    {/* The bar leads back to the submission block at the top, the one place with the form's link. */}
+    <StickySubmitBar locale={locale} href="#main" />
+    <script>
+      import '../scripts/schedule';
+      import '../scripts/themes';
+    </script>
+  </body>
+</html>

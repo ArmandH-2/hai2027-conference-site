@@ -181,6 +181,11 @@
     }
   }
 
+  /* The single-file fallback's three in-file links fit a phone, so that navigation shows at every width. */
+  .single-nav {
+    border-block-start: 1px solid var(--line);
+  }
+
   .main-nav__list {
     display: flex;
     flex-wrap: wrap;
@@ -396,6 +401,13 @@
 
     @variant desktop {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+  }
+
+  /* Without the site map (the single-file fallback), the about text and the contact share the row. */
+  .site-footer__grid:not(:has(.site-footer__map)) {
+    @variant desktop {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

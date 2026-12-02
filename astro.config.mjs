@@ -1,14 +1,39 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
+// `pnpm build:single` (scripts/build-single.ts, ADR 0006) builds the two fallback files into a scratch folder:
+// file names instead of folders, the stylesheet inlined, and no CSP meta, because the builder writes the file's own
+// policy once it has inlined everything else. Nothing else changes, so both builds render the same components.
+const single = process.env.SINGLE_FILE === '1';
+
+/** Threat model T5: the CSP meta on every page of the site. */
+const siteCsp = {
+  // Astro writes script-src and style-src itself, adding a sha256 hash for any inline script or style it emits;
+  // the rest is listed here.
+  scriptDirective: { resources: ["'self'"] },
+  styleDirective: { resources: ["'self'"] },
+  directives: [
+    "default-src 'self'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'none'",
+    "object-src 'none'",
+    "frame-src 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+    'upgrade-insecure-requests',
+  ],
+};
+
 export default defineConfig({
   site: 'https://iul.edu.lb',
   base: '/conferences/hai2027/',
   output: 'static',
-  trailingSlash: 'always',
+  outDir: single ? './dist-single/build' : './dist',
+  trailingSlash: single ? 'ignore' : 'always',
   build: {
-    format: 'directory',
-    inlineStylesheets: 'never',
+    format: single ? 'file' : 'directory',
+    inlineStylesheets: single ? 'always' : 'never',
   },
   i18n: {
     locales: ['ar', 'en'],
@@ -17,25 +42,7 @@ export default defineConfig({
   },
   // Shiki colours code with inline style attributes, which the CSP blocks; the site shows no code.
   markdown: { syntaxHighlight: false },
-  // Threat model T5: the CSP meta on every page. Astro writes script-src and style-src itself,
-  // adding a sha256 hash for any inline script or style it emits; the rest is listed here.
-  security: {
-    csp: {
-      scriptDirective: { resources: ["'self'"] },
-      styleDirective: { resources: ["'self'"] },
-      directives: [
-        "default-src 'self'",
-        "img-src 'self' data:",
-        "font-src 'self'",
-        "connect-src 'none'",
-        "object-src 'none'",
-        "frame-src 'none'",
-        "base-uri 'self'",
-        "form-action 'none'",
-        'upgrade-insecure-requests',
-      ],
-    },
-  },
+  security: { csp: single ? false : siteCsp },
   vite: {
     plugins: [tailwindcss()],
     // Never inline a bundled script into the page: script-src is 'self' only, with no hash to maintain.
