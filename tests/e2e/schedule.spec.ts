@@ -71,7 +71,8 @@ test("the block's button goes straight to the submission form", async ({ page })
 test.describe('at 360 px', () => {
   test.use({ viewport: { width: 360, height: 640 } });
 
-  for (const route of CONTENT_ROUTES) {
+  // The Submit page itself has no bar (pages.spec.ts).
+  for (const route of CONTENT_ROUTES.filter((route) => !route.endsWith('/submit/'))) {
     test(`the sticky bar on ${route} links to the Submit page`, async ({ page }) => {
       await page.clock.setFixedTime(DEC_1_BEIRUT);
       await page.goto(route);
@@ -93,7 +94,7 @@ test.describe('at 360 px', () => {
 
   test('axe finds nothing with the bar showing', async ({ page }) => {
     await page.clock.setFixedTime(DEC_1_BEIRUT);
-    for (const route of [`${BASE}${pagePath('ar', 'dates')}`, `${BASE}${pagePath('en', 'submit')}`]) {
+    for (const route of [`${BASE}${pagePath('ar', 'dates')}`, `${BASE}${pagePath('en', 'call-for-papers')}`]) {
       await page.goto(route);
       await expect(bar(page)).toBeVisible();
       const { violations } = await new AxeBuilder({ page })
