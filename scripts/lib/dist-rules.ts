@@ -1,10 +1,17 @@
 // Checks one built HTML page against the site's security and metadata guarantees
 // (threat model T1, T4, T5). Pure: HTML string in, violations out. scripts/check-dist.ts runs it
-// on every page after `astro build`.
+// on every page after `astro build`; scripts/build-single.ts runs it with the single-file profile.
 import { createHash } from 'node:crypto';
 import { load, type CheerioAPI } from 'cheerio';
 import astroConfig from '../../astro.config.mjs';
+import { SIBLING_FILE_LINK } from '../../src/config/single-file.ts';
 import { isAllowedUrl } from '../../src/lib/url.ts';
+
+/**
+ * `site`: a page of the site under /conferences/hai2027/. `single-file`: the self-contained fallback file
+ * (ADR 0006, PRD D10), which must load nothing at all, since everything it could load would come from WordPress.
+ */
+export type Profile = 'site' | 'single-file';
 
 export type Violation = { file: string; rule: string; detail: string };
 
@@ -16,10 +23,17 @@ type Tag = { readonly tagName: string; readonly attribs: Record<string, string> 
 const HASH_SOURCE = /^'sha256-[A-Za-z0-9+/]+={0,2}'$/;
 const UNSAFE_SOURCES = new Set(["'unsafe-inline'", "'unsafe-eval'"]);
 
-/** The policy every page must carry, verbatim from the plan's global constraints. */
-const REQUIRED_CSP = parseCsp(
-  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests",
-).policy;
+/** The policy every page must carry: for the site, verbatim from the plan's global constraints. */
+const REQUIRED_CSP: Record<Profile, Csp> = {
+  site: parseCsp(
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests",
+  ).policy,
+  // The fallback is served from WordPress, where 'self' would trust every upload on iul.edu.lb. It trusts no origin:
+  // only its own hashed script and style, and images and fonts it carries as data: URIs.
+  'single-file': parseCsp(
+    "default-src 'none'; script-src; style-src; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests",
+  ).policy,
+};
 
 /** Only these directives may carry hashes. */
 const HASHABLE = new Set(['script-src', 'style-src']);
@@ -64,7 +78,19 @@ const REFRESH_CONTENT = /^\s*[\d.]*\s*[;,]?\s*(?:url\s*=\s*)?(.*)$/is;
  */
 const LINK_RELS_BEFORE_CSP = new Set(['canonical', 'alternate', 'icon']);
 
-export function checkHtml(file: string, html: string, allowed: readonly string[]): Violation[] {
+/** The only data: URIs the single file may hold in markup: base64 images, on an <img> or the tab icon. */
+const INLINE_IMAGE = /^data:image\/(?:png|jpeg|webp|svg\+xml|x-icon);base64,[A-Za-z0-9+/]+={0,2}$/;
+/** The only url() values its stylesheet may hold. */
+const INLINE_CSS_URL = /^\s*["']?data:(?:font\/woff2|image\/(?:png|jpeg|webp|svg\+xml));base64,/;
+/** A static or dynamic module import, which would fetch a chunk from the server. */
+const MODULE_IMPORT = /(?:^|[^\w$.])import(?:\s*[{("'`*]|\s+[\w$])/;
+
+export function checkHtml(
+  file: string,
+  html: string,
+  allowed: readonly string[],
+  profile: Profile = 'site',
+): Violation[] {
   // Parse as a JavaScript-enabled browser does. <noscript> is banned outright (rule noscript):
   // its content parses differently with JavaScript off, so it could hide markup from this check.
   const $ = load(html);
@@ -76,11 +102,12 @@ export function checkHtml(file: string, html: string, allowed: readonly string[]
   // The 404 page has no address of its own, so it has neither canonical nor alternates.
   // The root page only redirects to the Arabic home: it keeps its canonical but has no language set.
   if (!/(^|[\\/])404\.html$/.test(file)) checkCanonicalAndHreflang($, report, file !== ROOT_PAGE);
-  const csp = checkCspMeta($, report);
+  const csp = checkCspMeta($, report, profile);
   checkCspOrder($, report);
   checkInlineCode($, csp ?? new Map(), report);
   checkAttributes($, report);
-  checkUrls($, allowed, report);
+  checkUrls($, allowed, report, profile);
+  if (profile === 'single-file') checkSelfContained($, report);
   return violations;
 }
 
@@ -131,7 +158,7 @@ function checkCanonicalAndHreflang($: CheerioAPI, report: Report, expectAlternat
 }
 
 /** Validates the CSP meta and returns its policy, or null when there is none. */
-function checkCspMeta($: CheerioAPI, report: Report): Csp | null {
+function checkCspMeta($: CheerioAPI, report: Report, profile: Profile): Csp | null {
   const metas = $('head meta').toArray().filter(isCspMeta);
   const meta = metas[0];
   if (!meta) {
@@ -142,7 +169,8 @@ function checkCspMeta($: CheerioAPI, report: Report): Csp | null {
 
   const { policy, duplicates } = parseCsp(meta.attribs['content'] ?? '');
   for (const name of duplicates) report('csp-meta', `${name} appears twice; browsers ignore the second`);
-  for (const name of REQUIRED_CSP.keys()) {
+  const requiredCsp = REQUIRED_CSP[profile];
+  for (const name of requiredCsp.keys()) {
     if (!policy.has(name)) report('csp-meta', `missing directive ${name}`);
   }
 
@@ -152,7 +180,7 @@ function checkCspMeta($: CheerioAPI, report: Report): Csp | null {
       .map((script) => hashOf($(script).text())),
   );
   for (const [name, sources] of policy) {
-    const required = REQUIRED_CSP.get(name);
+    const required = requiredCsp.get(name);
     if (!required) {
       report('csp-meta', `unexpected directive: ${[name, ...sources].join(' ')}`);
       continue;
@@ -166,7 +194,7 @@ function checkCspMeta($: CheerioAPI, report: Report): Csp | null {
       else if (!HASHABLE.has(name)) report('csp-meta', `${name} may not carry hashes: ${source}`);
       else if (
         name === 'script-src' &&
-        !ASTRO_CLIENT_DIRECTIVE_HASHES.has(source) &&
+        !(profile === 'site' && ASTRO_CLIENT_DIRECTIVE_HASHES.has(source)) &&
         !inlineScriptHashes.has(source)
       ) {
         report(
@@ -242,11 +270,19 @@ function checkAttributes($: CheerioAPI, report: Report): void {
   }
 }
 
-function checkUrls($: CheerioAPI, allowed: readonly string[], report: Report): void {
+function checkUrls($: CheerioAPI, allowed: readonly string[], report: Report, profile: Profile): void {
   for (const el of allElements($)) {
     for (const candidate of urlCandidates(el)) {
       const resolved = resolve(candidate);
-      if (resolved?.relative) continue; // stays on the site
+      if (resolved?.relative) {
+        // On the site it stays on the site. The single file has no site around it: a relative URL is either a
+        // place in the file, a link to the other language's file, or a request to the WordPress server.
+        if (profile === 'single-file' && !isInFileLink(el, candidate)) {
+          report('single-file-url', `<${el.tagName}> would load ${JSON.stringify(candidate)} from the server`);
+        }
+        continue;
+      }
+      if (profile === 'single-file' && isInlineImage(el, candidate)) continue;
       const url = resolved?.url;
       // JSON.stringify shows control characters a browser would strip, which a plain print hides.
       if (url?.protocol === 'http:') report('insecure-url', `<${el.tagName}> uses ${JSON.stringify(candidate)}`);
@@ -263,6 +299,45 @@ function checkUrls($: CheerioAPI, allowed: readonly string[], report: Report): v
         report('external-rel', `<${el.tagName} href="${el.attribs['href']}"> ${problems.join(', ')}`);
       }
     }
+  }
+}
+
+function isInFileLink(el: Tag, candidate: string): boolean {
+  return /^#[\w-]+$/.test(candidate) || (el.tagName === 'a' && SIBLING_FILE_LINK.test(candidate));
+}
+
+function isInlineImage(el: Tag, candidate: string): boolean {
+  const isImage = el.tagName === 'img' || (el.tagName === 'link' && relTokens(el).includes('icon'));
+  return isImage && INLINE_IMAGE.test(candidate);
+}
+
+/**
+ * The single file must stand alone: every id once, every in-file link landing on one, a stylesheet whose url()s are
+ * all data: URIs, and scripts that import nothing.
+ */
+function checkSelfContained($: CheerioAPI, report: Report): void {
+  const ids = new Set<string>();
+  for (const el of allElements($)) {
+    const id = el.attribs['id'];
+    if (id === undefined) continue;
+    if (ids.has(id)) report('duplicate-id', `id="${id}" appears more than once`);
+    ids.add(id);
+  }
+  for (const el of allElements($)) {
+    const href = el.attribs['href'] ?? '';
+    if (href.startsWith('#') && !ids.has(href.slice(1))) report('fragment', `${href} matches no id in the file`);
+  }
+  for (const style of $('style').toArray()) {
+    const css = $(style).text();
+    if (/@import\b/i.test(css)) report('single-file-url', 'the stylesheet has an @import');
+    for (const [, value = ''] of css.matchAll(/url\(([^)]*)\)/gi)) {
+      if (!INLINE_CSS_URL.test(value)) report('single-file-url', `the stylesheet loads url(${excerpt(value)})`);
+    }
+  }
+  for (const script of $('script:not([src])').toArray()) {
+    if (script.attribs['type']?.trim().toLowerCase() === 'application/ld+json') continue;
+    const code = $(script).text();
+    if (MODULE_IMPORT.test(code)) report('single-file-url', `inline <script> imports a module: ${excerpt(code)}`);
   }
 }
 
