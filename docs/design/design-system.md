@@ -33,18 +33,18 @@ Decision (approved by B2, 25 Nov 2026): the conference is an **endorsed sub-bran
 
 ## 2. Colour
 
-Brand colours come from the logo. Every text pair was measured (WCAG 2.2 relative luminance). Ratios against paper `#FAF8F3` unless stated.
+Brand colours come from the logo. Every text pair was measured (WCAG 2.2 relative luminance). Ratios against paper `#F3F7FC` unless stated.
 
 Navy carries text and structure, `--action` is the one colour for everything clickable, and gold appears only inside the logo and seal context (rulebook §3). No second accent colour.
 
 | Token | Light | Role | Why | Contrast |
 |---|---|---|---|---|
-| `--paper` | `#FAF8F3` | Page background | Slightly warm white: reads like paper, less glare than pure white for long reading | n/a |
+| `--paper` | `#F3F7FC` | Page background | Near-white tinted toward the logo navy (OKLCH 0.975 / 0.008 / 252): less glare than pure white for long reading, and the hue comes from the brand. Replaced the warm off-white `#FAF8F3` on 3 Dec 2026: cream paper is the most recognised generated look (Impeccable and Hallmark both flag it) | n/a |
 | `--surface` | `#FFFFFF` | Header, open disclosure menu, menu dialog | Lifts the floating parts off paper | n/a |
-| `--tint` | `#F1F4F6` | Hover background | Navy-biased neutral | n/a |
-| `--ink` | `#17242E` | Body text | Softer than black, less halation | 14.9:1 |
-| `--heading` / `--navy` | `#0F2A47` | Headings, submission block, footer | Logo ink | 13.7:1 (14.6 on white) |
-| `--muted` | `#5B6B78` | Metadata a reader can skip ("Last updated") | Rulebook V16: never for anything the reader needs | 5.2:1 |
+| `--tint` | `#EAF0F6` | Hover background | One step darker than paper on the same navy hue (OKLCH 0.952 / 0.010 / 252) | n/a |
+| `--ink` | `#17242E` | Body text | Softer than black, less halation | 14.7:1 |
+| `--heading` / `--navy` | `#0F2A47` | Headings, submission block, footer | Logo ink | 13.5:1 (14.6 on white) |
+| `--muted` | `#5B6B78` | Metadata a reader can skip ("Last updated") | Rulebook V16: never for anything the reader needs | 5.1:1 (4.8:1 on tint) |
 | `--action` | `#0B7166` | Buttons, links, current-page underline | The only colour that means "act". Logo teal darkened to pass AA for small text | 5.6:1; white on it 5.9:1 |
 | `--action-hover` | `#0F2A47` | Hover/pressed action | Moves toward ink, stays AA | white on it 14.6:1 |
 | `--action-on-navy` | `#4FC3B3` | Primary button on navy | | 6.8:1 on navy; navy text on it 6.8:1 |
