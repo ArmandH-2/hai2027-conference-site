@@ -417,7 +417,7 @@ Start by asking the owner what the file must contain: the existing demo holds th
 - [x] **Task 7.2: sitemap and icons.** `@astrojs/sitemap` with i18n alternates; favicons and a minimal manifest from the logo kit; no service worker.
 - [x] **Task 7.3: print.** `@media print` section per print.md; Playwright `page.pdf` of the Arabic call → 4–5 A4 pages, every `<details>` open, no theme split across pages (checked by eye on the PDF).
 - [ ] **Task 7.4: visual goldens.** `toHaveScreenshot` for every route at the four widths in both engines, generated on Linux by a `workflow_dispatch` job and committed. *(Spec, config and `visual.yml` in place; the first goldens are committed once the workflow can run from `main`, since GitHub only offers a dispatch workflow that exists on the default branch.)*
-- [ ] **Task 7.5: release audit.** `/security-review` over the whole codebase (not just the diff) against the threat model; Lighthouse on every route; manual keyboard pass; `/impeccable audit` site-wide; rulebook §5 checks on every page. Tag `v0.1.0`; CI attaches `dist.zip` and its SHA-256 to the release. PR "Milestone 7"; report; merge on OK.
+- [x] **Task 7.5: release audit.** `/security-review` over the whole codebase (not just the diff) against the threat model; Lighthouse on every route; manual keyboard pass; `/impeccable audit` site-wide; rulebook §5 checks on every page. Tag `v0.1.0`; CI attaches `dist.zip` and its SHA-256 to the release. PR "Milestone 7"; report; merge on OK. *(Audit done 2 Dec 2026, in the milestone 7 PR; the `v0.1.0` tag and release wait for the owner.)*
 
 ## Waiting on the organizers (not blocking)
 
