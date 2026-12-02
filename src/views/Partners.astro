@@ -1,0 +1,22 @@
+---
+// Partners and journals (docs/ux/page-specs.md): the official call's partnership lines, then the contact address,
+// until the organizers name partners and journals.
+import MailLink from '../components/MailLink.astro';
+import ContentPage from '../layouts/ContentPage.astro';
+import { pageContent } from '../lib/content';
+import type { SiteLocale } from '../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const partners = await pageContent(locale, 'partners');
+---
+
+<ContentPage locale={locale} page="partners" meta={partners}>
+  <section class="section">
+    {partners.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <p><MailLink /></p>
+  </section>
+</ContentPage>

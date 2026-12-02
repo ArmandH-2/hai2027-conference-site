@@ -1,0 +1,201 @@
+/* The pages after Home (docs/ux/page-specs.md): the page header and "Last updated", the call for papers with its side
+   column, LegalArticles and Verse (design-system §6), the committee table, and the 404 page. No cards or boxes:
+   each block takes the shape of its content. */
+
+@layer components {
+  .page-header {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* Skippable metadata, so muted is allowed (rulebook V16). */
+  .last-updated {
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    color: var(--muted);
+  }
+
+  /* Reading lists: the markers come back, inside the measure. */
+  .call__list {
+    display: grid;
+    gap: var(--space-2);
+    max-inline-size: var(--measure);
+    padding-inline-start: var(--space-6);
+    list-style: disc;
+  }
+
+  ol.call__list {
+    list-style: decimal;
+  }
+
+  /* §6 LegalArticles: the article number opens the item, no marker. */
+  .legal-articles {
+    display: grid;
+    gap: var(--space-4);
+    max-inline-size: var(--measure);
+  }
+
+  .legal-articles strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  /* §6 Verse: the two hemistichs on their own lines, set off by rules above and below. */
+  .verse {
+    display: grid;
+    gap: var(--space-3);
+    max-inline-size: var(--measure);
+    padding-block: var(--space-6);
+    border-block: 1px solid var(--line);
+  }
+
+  .verse blockquote {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .verse__arabic {
+    display: grid;
+    gap: var(--space-1);
+    font-family: var(--font-reading);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    color: var(--heading);
+  }
+
+  .verse__translation {
+    font-style: italic;
+  }
+
+  .verse figcaption {
+    font-family: var(--font-display);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+
+  /* Call for papers: one reading column on phones; from 960 px a side column with the deadline and the section
+     list, which stays in view until the call ends. */
+  .call {
+    display: grid;
+    gap: var(--space-16);
+
+    @variant laptop {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+  }
+
+  .call__body {
+    display: grid;
+    gap: var(--space-16);
+
+    @variant laptop {
+      gap: var(--space-24);
+    }
+  }
+
+  .call__aside {
+    display: none;
+
+    @variant laptop {
+      display: block;
+    }
+  }
+
+  .call__aside-inner {
+    position: sticky;
+    inset-block-start: var(--space-8);
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .call__toc-heading {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+
+  .call__toc a {
+    display: block;
+    padding-block: var(--space-2);
+  }
+
+  /* The closing call to action, on phones only: from 960 px the side column's block is beside it. */
+  .call__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-8);
+
+    @variant laptop {
+      display: none;
+    }
+  }
+
+  /* On the call the theme titles are h3 inside the summary; the summary already sets the type. */
+  .theme-list summary h3 {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Committees: a table from 768 px, the same pairs as a definition list below it. */
+  .committee--wide {
+    display: none;
+
+    @variant tablet {
+      display: table;
+    }
+  }
+
+  .committee--wide tbody th {
+    padding-block: var(--space-3);
+    border-block-end-color: var(--line);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    font-weight: 600;
+  }
+
+  .committee--narrow {
+    display: grid;
+    border-block-start: 1px solid var(--line-strong);
+
+    @variant tablet {
+      display: none;
+    }
+  }
+
+  .committee--narrow > div {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .committee--narrow dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: var(--lh-h3);
+    color: var(--heading);
+  }
+
+  /* Contact: the address is the page, so it reads at heading size. */
+  .contact-address {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .not-found__en {
+    font-family: var(--font-display);
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+    font-weight: 700;
+    color: var(--heading);
+  }
+
+  .not-found__links {
+    display: grid;
+    gap: var(--space-2);
+  }
+}

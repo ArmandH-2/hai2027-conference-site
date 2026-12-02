@@ -1,0 +1,16 @@
+---
+// Small muted line at the end of the main content (page-specs, shared states): skippable metadata (rulebook V16).
+import { t } from '../i18n';
+import type { SiteLocale } from '../lib/routes';
+import LocalDate from './LocalDate.astro';
+
+interface Props {
+  locale: SiteLocale;
+  iso: string;
+}
+
+const { locale, iso } = Astro.props;
+const [before, after] = t(locale).updated.label.split('{date}');
+---
+
+<p class="last-updated">{before}<LocalDate locale={locale} iso={iso} />{after}</p>

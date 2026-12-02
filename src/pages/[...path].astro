@@ -1,40 +1,34 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { staticPaths } from '../lib/routes';
+import { staticPaths, type PageId } from '../lib/routes';
+import Announced from '../views/Announced.astro';
+import Attend from '../views/Attend.astro';
+import CallForPapers from '../views/CallForPapers.astro';
+import Committees from '../views/Committees.astro';
+import Contact from '../views/Contact.astro';
+import Dates from '../views/Dates.astro';
 import Home from '../views/Home.astro';
+import Partners from '../views/Partners.astro';
+import Submit from '../views/Submit.astro';
+import Venue from '../views/Venue.astro';
 
 export const getStaticPaths = staticPaths;
 
 const { locale, page } = Astro.props;
 
-// Anchors the Home page links to; milestones 4 and 6 replace these sections with real content under the same ids.
-const anchors: Record<string, { id: string; heading: string }> = {
-  'call-for-papers': { id: 'abstract', heading: 'Abstract' },
-  venue: { id: 'remote', heading: 'Remote participation' },
-};
-const anchor = anchors[page];
+// One view per page; Program and Keynote speakers share the to-be-announced view.
+const views = {
+  home: Home,
+  'call-for-papers': CallForPapers,
+  submit: Submit,
+  dates: Dates,
+  committees: Committees,
+  partners: Partners,
+  venue: Venue,
+  attend: Attend,
+  contact: Contact,
+} as const;
+const View = page === 'program' || page === 'keynotes' ? null : views[page as Exclude<PageId, 'program' | 'keynotes'>];
 ---
 
-{
-  page === 'home' ? (
-    <Home locale={locale} />
-  ) : (
-    <BaseLayout
-      locale={locale}
-      page={page}
-      title={`${page} · HAI 2027`}
-      description={`Placeholder for the ${page} page.`}
-    >
-      <main id="main" tabindex="-1">
-        <h1>{page}</h1>
-        {anchor && (
-          <section>
-            <h2 id={anchor.id}>
-              {anchor.heading}
-            </h2>
-          </section>
-        )}
-      </main>
-    </BaseLayout>
-  )
-}
+{View ? <View locale={locale} /> : <Announced locale={locale} page={page as 'program' | 'keynotes'} />}
+

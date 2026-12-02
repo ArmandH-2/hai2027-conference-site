@@ -1,0 +1,23 @@
+---
+// Key dates (docs/ux/page-specs.md): every deadline in one table, in Beirut time. Not a timeline (rulebook V7).
+import DatesTable from '../components/DatesTable.astro';
+import ContentPage from '../layouts/ContentPage.astro';
+import { pageContent } from '../lib/content';
+import type { SiteLocale } from '../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const dates = await pageContent(locale, 'dates');
+const call = await pageContent(locale, 'call-for-papers');
+---
+
+<ContentPage locale={locale} page="dates" meta={dates}>
+  <p slot="lead">{dates.intro}</p>
+  <section class="section">
+    <DatesTable locale={locale} labels={call.dateLabels} />
+    <p>{dates.note}</p>
+  </section>
+</ContentPage>

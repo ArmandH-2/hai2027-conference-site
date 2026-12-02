@@ -1,0 +1,31 @@
+---
+// Contact (docs/ux/page-specs.md): the conference address as a mailto: link with no sentence introducing it, and the
+// phone number only once the organizers approve one (site.phone). No form: the site collects no data.
+import MailLink from '../components/MailLink.astro';
+import { site } from '../config/site';
+import ContentPage from '../layouts/ContentPage.astro';
+import { pageContent } from '../lib/content';
+import type { SiteLocale } from '../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const contact = await pageContent(locale, 'contact');
+---
+
+<ContentPage locale={locale} page="contact" meta={contact}>
+  <section class="section">
+    <p class="contact-address"><MailLink /></p>
+    {
+      site.phone && (
+        <p>
+          <a href={`tel:${site.phone.replaceAll(' ', '')}`} dir="ltr">
+            {site.phone}
+          </a>
+        </p>
+      )
+    }
+  </section>
+</ContentPage>

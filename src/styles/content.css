@@ -166,7 +166,8 @@
   }
 
   /* Home 3: the central question, set large in the reading face. */
-  .home-question {
+  .home-question,
+  .call__question {
     max-inline-size: 30em;
     font-size: var(--fs-lead);
     line-height: var(--lh-lead);

@@ -5,7 +5,8 @@ import { isAllowedUrl } from '../lib/url';
 interface Props {
   href: string;
   label: string;
-  variant: 'primary' | 'on-navy' | 'secondary';
+  /** A button, or `link` for a plain text link. */
+  variant: 'primary' | 'on-navy' | 'secondary' | 'link';
 }
 
 const { href, label, variant } = Astro.props;
@@ -15,4 +16,4 @@ if (!isAllowedUrl(href, ALLOWED_HOSTS)) {
 }
 ---
 
-<a class={`btn btn--${variant}`} href={href} rel="noreferrer">{label}</a>
+<a class={variant === 'link' ? undefined : `btn btn--${variant}`} href={href} rel="noreferrer">{label}</a>

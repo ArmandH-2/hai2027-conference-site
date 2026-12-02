@@ -1,0 +1,18 @@
+---
+// design-system §6 LegalArticles: the legal number opens each item as its own text, inline, not a label above it.
+interface Props {
+  articles: readonly { article: string; text: string }[];
+}
+
+const { articles } = Astro.props;
+---
+
+<ol class="legal-articles">
+  {
+    articles.map(({ article, text }) => (
+      <li>
+        <strong>{article}</strong> {text}
+      </li>
+    ))
+  }
+</ol>
