@@ -35,6 +35,8 @@ jobs:
         run: |
           mkdir -p _site/conferences
           mv dist _site/conferences/hai2027
+          # Pages serves a 404 only from the site root; the page's links are absolute, so it works from there.
+          cp _site/conferences/hai2027/404.html _site/404.html
           echo 'hai2027.syntropyhq.co' > _site/CNAME
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
           cat > _site/index.html <<'HTML'

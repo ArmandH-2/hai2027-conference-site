@@ -13,7 +13,9 @@ const openFor = (hash: string) => {
 if (phone.matches && themes.length > 0) {
   const target = openFor(location.hash);
   for (const details of themes) details.open = details === (target ?? themes[0]);
-  target?.parentElement?.scrollIntoView();
+  // Only on a fresh visit: coming back (history, reload) the browser restores the reader's own place.
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (navigation?.type === 'navigate') target?.parentElement?.scrollIntoView();
 }
 
 // A link to a theme from inside the page opens it at any width.

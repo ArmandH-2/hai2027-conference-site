@@ -35,7 +35,7 @@ const before = call.abstractRules.slice(0, -1);
 
   <section class="section" aria-labelledby="before">
     <h2 id="before">{submit.before.heading}</h2>
-    <ul class="call__list">
+    <ul class="reading-list">
       {before.map((item) => <li>{item}</li>)}
     </ul>
   </section>
@@ -44,7 +44,7 @@ const before = call.abstractRules.slice(0, -1);
     <h2 id="steps">{submit.steps.heading}</h2>
     {
       cmt ? (
-        <ol class="call__list">
+        <ol class="reading-list">
           {submit.steps.cmt.map((step) => <li>{step}</li>)}
         </ol>
       ) : (

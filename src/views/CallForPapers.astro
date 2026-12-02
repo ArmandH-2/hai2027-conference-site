@@ -24,8 +24,8 @@ const { locale } = Astro.props;
 const ui = t(locale);
 const call = await pageContent(locale, 'call-for-papers');
 const { headings } = call;
-const [beforeDate, rest = ''] = call.summary.split('{date}');
-const [betweenDates, afterDeadline] = rest.split('{deadline}');
+// "… {date} … {deadline} …" in either order: text at even indexes, placeholder names at odd ones.
+const summary = call.summary.split(/\{(date|deadline)\}/);
 
 // The section list in the side column; the ids are the ones the page and Home link to.
 const sections = [
@@ -40,10 +40,17 @@ const sections = [
 
 <ContentPage locale={locale} page="call-for-papers" meta={call}>
   <p slot="lead">
-    {beforeDate}<LocalDate locale={locale} iso={milestones.conferenceStart} end={milestones.conferenceEnd} />{betweenDates}<LocalDate
-      locale={locale}
-      iso={milestones.abstractDeadline}
-    />{afterDeadline}
+    {
+      summary.map((piece, index) =>
+        index % 2 === 0 ? (
+          piece
+        ) : piece === 'date' ? (
+          <LocalDate locale={locale} iso={milestones.conferenceStart} end={milestones.conferenceEnd} />
+        ) : (
+          <LocalDate locale={locale} iso={milestones.abstractDeadline} />
+        ),
+      )
+    }
   </p>
 
   <div class="call">
@@ -60,7 +67,7 @@ const sections = [
         <h2 id="question">{headings.question}</h2>
         <p class="call__question">{call.question}</p>
         <h3>{headings.objectives}</h3>
-        <ol class="call__list">
+        <ol class="reading-list">
           {call.objectives.map((objective) => <li>{objective}</li>)}
         </ol>
       </section>
@@ -78,7 +85,7 @@ const sections = [
 
       <section class="section" aria-labelledby="abstract">
         <h2 id="abstract">{headings.abstract}</h2>
-        <ul class="call__list">
+        <ul class="reading-list">
           {call.abstractRules.slice(0, -1).map((rule) => <li>{rule}</li>)}
         </ul>
         <p>{call.abstractRules.at(-1)}</p>
@@ -87,7 +94,7 @@ const sections = [
       <section class="section" aria-labelledby="fees">
         <h2 id="fees">{headings.fees}</h2>
         <h3>{headings.feesList}</h3>
-        <ul class="call__list">
+        <ul class="reading-list">
           {call.fees.map((fee) => <li>{fee}</li>)}
         </ul>
         <h3>{headings.review}</h3>
