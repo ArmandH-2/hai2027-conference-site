@@ -134,6 +134,21 @@ describe('csp-order', () => {
   });
 
   it.each([
+    ['a touch icon', '<link rel="apple-touch-icon" href="/conferences/hai2027/apple-touch-icon.png">'],
+    ['a manifest', '<link rel="manifest" href="/conferences/hai2027/manifest.webmanifest">'],
+  ])('accepts %s before the CSP meta', (_, link) => {
+    const html = edit('<meta http-equiv="content-security-policy"', `${link}
+<meta http-equiv="content-security-policy"`);
+    expect(check(html)).toEqual([]);
+  });
+
+  it('holds a manifest before the CSP meta to the allowlist', () => {
+    const html = edit('<meta http-equiv="content-security-policy"', `<link rel="manifest" href="https://evil.example/m.json">
+<meta http-equiv="content-security-policy"`);
+    expect(rulesOf(html)).toEqual(['external-host']);
+  });
+
+  it.each([
     ['a script', '<script type="module" src="/conferences/hai2027/_astro/a.js"></script>'],
     ['a style', '<style>main{margin-block:0}</style>'],
     ['a base', '<base href="/conferences/hai2027/">'],

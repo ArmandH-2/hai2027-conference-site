@@ -413,8 +413,8 @@ Start by asking the owner what the file must contain: the existing demo holds th
 
 ## Milestone 7: share cards, print, SEO (branch `feat/share-print-seo`)
 
-- [ ] **Task 7.1: share cards.** `scripts/og-cards.ts` renders one SVG template per language (navy, mark, title in the display faces, dates, "IUL · Wardaniyeh", 1000 × 500 safe area; gold only inside the mark) to 1200 × 630 PNG with sharp; output committed to `public/og/`; test: each ≤ 300 KB. Open Graph and Twitter tags in `BaseLayout`.
-- [ ] **Task 7.2: sitemap and icons.** `@astrojs/sitemap` with i18n alternates; favicons and a minimal manifest from the logo kit; no service worker.
+- [x] **Task 7.1: share cards.** `scripts/og-cards.ts` renders one HTML template per language in Chromium (Arabic needs real shaping, which librsvg lacks) (navy, mark, title in the display faces, dates, "IUL · Wardaniyeh", 1000 × 500 safe area; gold only inside the mark) to 1200 × 630 PNG with sharp; output committed to `public/og/`; test: each ≤ 300 KB. Open Graph and Twitter tags in `BaseLayout`.
+- [x] **Task 7.2: sitemap and icons.** `@astrojs/sitemap` with i18n alternates; favicons and a minimal manifest from the logo kit; no service worker.
 - [ ] **Task 7.3: print.** `@media print` section per print.md; Playwright `page.pdf` of the Arabic call → 4–5 A4 pages, every `<details>` open, no theme split across pages (checked by eye on the PDF).
 - [ ] **Task 7.4: visual goldens.** `toHaveScreenshot` for every route at the four widths in both engines, generated on Linux by a `workflow_dispatch` job and committed.
 - [ ] **Task 7.5: release audit.** `/security-review` over the whole codebase (not just the diff) against the threat model; Lighthouse on every route; manual keyboard pass; `/impeccable audit` site-wide; rulebook §5 checks on every page. Tag `v0.1.0`; CI attaches `dist.zip` and its SHA-256 to the release. PR "Milestone 7"; report; merge on OK.
