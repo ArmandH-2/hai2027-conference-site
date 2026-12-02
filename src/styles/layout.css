@@ -405,7 +405,7 @@
   }
 
   /* Without the site map (the single-file fallback), the about text and the contact share the row. */
-  .site-footer__grid:not(:has(.site-footer__map)) {
+  .site-footer__grid--no-map {
     @variant desktop {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
