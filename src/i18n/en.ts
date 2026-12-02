@@ -93,4 +93,10 @@ export const en = {
     registration: 'Registration opens once the organizers confirm the form.',
   },
   updated: { label: 'Last updated: {date}' },
+  onThisPage: 'On this page',
+  privacy: {
+    formNote: 'The form is run by Microsoft for the Islamic University of Lebanon. This website does not see or store what you enter.',
+    policyLink: 'Microsoft privacy statement',
+  },
+  notFound: { message: 'This page doesn’t exist.' },
 } satisfies UiStrings;

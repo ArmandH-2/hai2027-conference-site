@@ -1,0 +1,13 @@
+# The remote rule is from the official call (v4, 24 Nov 2026) #participation. The in-person sentence is Home's
+# (home.yaml) and the travel line the call's (call-for-papers.yaml), so each is written once.
+page: venue
+title: "المكان والسفر · مؤتمر الإنسانية في عصر الذكاء الاصطناعي"
+description: "مكان انعقاد مؤتمر الإنسانية في عصر الذكاء الاصطناعي، والوصول إلى حرم الوردانية، ومن يحق له المشاركة عن بُعد."
+updated: "2026-12-02"
+
+venue: { heading: "مكان الانعقاد" }
+gettingThere: { heading: "الوصول إلى الجامعة", mapLink: "حرم الوردانية على OpenStreetMap" }
+remote:
+  heading: "المشاركة عن بُعد"
+  text: "تُتاح المشاركة عن بُعد عبر تقنية Zoom حصرًا للباحثين الموجودين خارج لبنان، وفق ترتيبات فنية وتنظيمية تُبلَّغ إليهم لاحقًا. ويجري التنسيق المباشر معهم بشأن المعلومات والترتيبات اللوجستية المتعلقة بحضورهم."
+travel: { heading: "السفر والإقامة" }
