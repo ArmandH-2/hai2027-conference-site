@@ -75,4 +75,10 @@ export interface UiStrings {
   };
   /** {date} is the date of the content file. */
   updated: { label: string };
+  /** Label of the in-page contents list on long pages. */
+  onThisPage: string;
+  /** Under a link to a Microsoft form that collects personal data (Submit, Register to attend). */
+  privacy: { formNote: string; policyLink: string };
+  /** The 404 page shows both languages, Arabic first. */
+  notFound: { message: string };
 }

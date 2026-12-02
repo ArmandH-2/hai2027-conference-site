@@ -1,9 +1,39 @@
-# Copied from the official call (v4, 24 Nov 2026), sections #en-problem, #en-themes, #en-conditions, #en-abstract,
+# Copied from the official call (v4, 24 Nov 2026), sections #en-intro (with the verse), #en-problem, #en-themes, #en-conditions, #en-abstract,
 # #en-fees, #en-dates.
 page: call-for-papers
 title: "Call for papers · HAI 2027 Conference"
 description: "Call for papers: Humanity in the Age of Artificial Intelligence"
 updated: "2026-11-24"
+
+summary: "{date}, Islamic University of Lebanon, Wardaniyeh. Abstracts are due by {deadline} (Beirut time)."
+
+invitation:
+  heading: "Invitation and preamble"
+  paragraphs:
+    - "The Faculty of Letters and Humanities, the Faculty of Law, the Faculty of Political Science and Diplomacy, and the Tyre Branch of the Islamic University of Lebanon are organizing a refereed international scientific conference titled “Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility.”"
+    - "The Islamic University of Lebanon invites researchers, academics and experts from Lebanon, the Arab world and beyond to contribute their research and join a scholarly dialogue on the transformation of knowledge and human responsibility in the age of artificial intelligence. Local, Arab and international universities are also invited to collaborate in producing the conference, making it an international venue for cultural, intellectual and scientific exchange."
+preamble:
+  heading: "Preamble"
+  paragraphs:
+    - "The rapid development of artificial intelligence raises questions that go beyond its technical capabilities to its effect on people, their knowledge, values and rights. As intelligent systems spread across education, research, content production and decision-making, we need to understand the changes affecting thought, creativity and social relations, and to define who is responsible for developing and using these systems."
+    - "Universities hold a central place in this debate through preparing learners, producing and critiquing knowledge, and building the capacity for informed use of technology. This calls for academic practices that protect independent thinking and scholarly integrity, and that promote fair access to learning and research opportunities."
+    - "Humanistic and educational studies allow these changes to be analyzed in their cultural, psychological and social dimensions, while legal and political approaches examine the protection of rights, the allocation of responsibility, and the assessment of public policy and algorithm-assisted decisions. Because these issues overlap, they require interdisciplinary dialogue that links innovation to human needs and dignity."
+verse:
+  hemistichs:
+    - "أعزُّ مكانٍ في الدُّنى سَرْجُ سابحٍ"
+    - "وخيرُ جليسٍ في الزّمانِ كتابُ"
+  translation: "“The noblest seat in the world is the saddle of a swift steed, and the best companion through all time is a book.”"
+  attribution: "Al-Mutanabbi, 10th-century Arab poet"
+headings:
+  question: "Central question and objectives"
+  objectives: "Objectives"
+  themes: "Themes"
+  conditions: "Participation conditions"
+  abstract: "Abstract requirements"
+  fees: "Fees, review and publication"
+  feesList: "Fees"
+  review: "Acceptance, review and publication"
+submitPageLink: "How to submit"
 
 question: "How can the transformation of knowledge in the age of artificial intelligence be steered to advance education and scientific research, safeguard human autonomy and rights, and strengthen responsibility toward society?"
 
@@ -80,12 +110,18 @@ themes:
 themesNotice: "The sub-topics are indicative. Other papers that fall within the six themes and address the conference’s central question are welcome."
 
 conditions:
-  - "The paper must be original, not previously published or accepted for publication, not under simultaneous review at another conference or journal, and not previously presented at another conference."
-  - "The paper must relate to one of the conference themes and rest on a defined research question and a clear methodology."
-  - "Researchers must follow research ethics and protect the rights and data privacy of study participants."
-  - "Use of AI tools in preparing the paper must be disclosed, following the instructions sent to researchers."
-  - "Papers are accepted in Arabic, French and English."
-  - "Researchers are responsible for linguistic quality, citation accuracy, and the validity of data and results."
+  - article: "Article 1."
+    text: "The paper must be original, not previously published or accepted for publication, not under simultaneous review at another conference or journal, and not previously presented at another conference."
+  - article: "Article 2."
+    text: "The paper must relate to one of the conference themes and rest on a defined research question and a clear methodology."
+  - article: "Article 3."
+    text: "Researchers must follow research ethics and protect the rights and data privacy of study participants."
+  - article: "Article 4."
+    text: "Use of AI tools in preparing the paper must be disclosed, following the instructions sent to researchers."
+  - article: "Article 5."
+    text: "Papers are accepted in Arabic, French and English."
+  - article: "Article 6."
+    text: "Researchers are responsible for linguistic quality, citation accuracy, and the validity of data and results."
 
 abstractRules:
   - "The abstract must be between 250 and 350 words."

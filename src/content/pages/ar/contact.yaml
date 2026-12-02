@@ -1,0 +1,5 @@
+# The page's copy is in the UI strings (src/i18n) and src/config/site.ts.
+page: contact
+title: "تواصل معنا · مؤتمر الإنسانية في عصر الذكاء الاصطناعي"
+description: "التواصل مع منظّمي مؤتمر الإنسانية في عصر الذكاء الاصطناعي في الجامعة الإسلامية في لبنان."
+updated: "2026-12-02"

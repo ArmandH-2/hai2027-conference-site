@@ -1,0 +1,13 @@
+# The remote rule is from the official call (v4, 24 Nov 2026) #en-participation. The in-person sentence is Home's
+# (home.yaml) and the travel line the call's (call-for-papers.yaml), so each is written once.
+page: venue
+title: "Venue and travel · HAI 2027"
+description: "Where the HAI 2027 conference takes place, how to get to the Wardaniyeh campus, and who can take part remotely."
+updated: "2026-12-02"
+
+venue: { heading: "Venue" }
+gettingThere: { heading: "Getting there", mapLink: "Wardaniyeh campus on OpenStreetMap" }
+remote:
+  heading: "Remote participation"
+  text: "Remote participation via Zoom is available exclusively to researchers based outside Lebanon, under technical and organizational arrangements that will be communicated to them later. Organizers will coordinate directly with them on information and logistics related to their attendance."
+travel: { heading: "Travel and stay" }

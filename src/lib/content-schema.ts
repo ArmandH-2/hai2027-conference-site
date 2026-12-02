@@ -57,9 +57,29 @@ const themeSchema = z.strictObject({
   topics: z.array(text).min(1),
 });
 
+const section = z.strictObject({ heading: text });
+
 const callForPapersSchema = z.strictObject({
   page: z.literal('call-for-papers'),
   ...meta,
+  /** One line under the H1: {date} is the conference days, {deadline} the abstract deadline. */
+  summary: text.includes('{date}').includes('{deadline}'),
+  invitation: z.strictObject({ heading: text, paragraphs: z.array(text).length(2) }),
+  preamble: z.strictObject({ heading: text, paragraphs: z.array(text).length(3) }),
+  /** Al-Mutanabbi's verse: the two hemistichs in Arabic, then the English translation (English page only). */
+  verse: z.strictObject({ hemistichs: z.tuple([text, text]), translation: text.optional(), attribution: text }),
+  headings: z.strictObject({
+    question: text,
+    objectives: text,
+    themes: text,
+    conditions: text,
+    abstract: text,
+    fees: text,
+    feesList: text,
+    review: text,
+  }),
+  /** Label of the text link from the closing call to action to the Submit page. */
+  submitPageLink: text,
   question: text,
   themes: z
     .array(themeSchema)
@@ -67,7 +87,8 @@ const callForPapersSchema = z.strictObject({
     .refine((themes) => themes.every((theme, index) => theme.id === index + 1), 'theme ids must run 1 to 6 in order'),
   themesNotice: text,
   objectives: z.array(text).length(6),
-  conditions: z.array(text).length(6),
+  /** Each condition opens with its legal number as its own text («المادة الأولى.» / "Article 1."). */
+  conditions: z.array(z.strictObject({ article: text, text })).length(6),
   abstractRules: z.array(text).length(7),
   // A tuple, so Home can read the first line (participation is free) with its type.
   fees: z.tuple([text, text, text]),
@@ -82,11 +103,96 @@ const callForPapersSchema = z.strictObject({
   dateLabels: z.strictObject(Object.fromEntries(KEY_DATE_IDS.map((id) => [id, text])) as Record<(typeof KEY_DATE_IDS)[number], typeof text>),
 });
 
-export const pageSchema = z.discriminatedUnion('page', [homeSchema, callForPapersSchema]);
+const submitSchema = z.strictObject({
+  page: z.literal('submit'),
+  ...meta,
+  heading: text,
+  /** The items come from the call's abstract requirements. */
+  before: section,
+  steps: z.strictObject({
+    heading: text,
+    /** The one step that is not obvious while Microsoft Forms is the channel. */
+    forms: text,
+    /** The exact sequence on Microsoft CMT (v4 §cmt-requirements). */
+    cmt: z.array(text).length(5),
+  }),
+  data: section,
+  fullPaper: section,
+  /** Microsoft's own English wording, required while CMT is used; shown in English on both languages. */
+  cmtAcknowledgment: z.strictObject({ heading: text, text }),
+});
+
+const datesSchema = z.strictObject({
+  page: z.literal('dates'),
+  ...meta,
+  intro: text,
+  note: text,
+});
+
+/** Pages whose copy is all in the UI strings and config today (to-be-announced states, the contact address). */
+const metaOnlySchema = z.strictObject({
+  page: z.enum(['program', 'keynotes', 'contact']),
+  ...meta,
+});
+
+const committeesSchema = z.strictObject({
+  page: z.literal('committees'),
+  ...meta,
+  supreme: z.strictObject({
+    heading: text,
+    columns: z.strictObject({ role: text, name: text }),
+    members: z.array(z.strictObject({ role: text, name: text })).length(10),
+  }),
+  scientific: z.strictObject({ heading: text, text }),
+});
+
+const partnersSchema = z.strictObject({
+  page: z.literal('partners'),
+  ...meta,
+  paragraphs: z.array(text).length(3),
+});
+
+const venueSchema = z.strictObject({
+  page: z.literal('venue'),
+  ...meta,
+  venue: section,
+  gettingThere: z.strictObject({ heading: text, mapLink: text }),
+  remote: z.strictObject({ heading: text, text }),
+  travel: section,
+});
+
+const attendSchema = z.strictObject({
+  page: z.literal('attend'),
+  ...meta,
+  /** Who registers here, and that authors do not. */
+  who: text,
+  action: text,
+  /** What happens on the day; given by the organizers with the form. */
+  onTheDay: text.optional(),
+});
+
+export const pageSchema = z.discriminatedUnion('page', [
+  homeSchema,
+  callForPapersSchema,
+  submitSchema,
+  datesSchema,
+  metaOnlySchema,
+  committeesSchema,
+  partnersSchema,
+  venueSchema,
+  attendSchema,
+]);
 
 export type PageContent = z.infer<typeof pageSchema>;
 export type HomeContent = z.infer<typeof homeSchema>;
 export type CallForPapersContent = z.infer<typeof callForPapersSchema>;
+export type SubmitContent = z.infer<typeof submitSchema>;
+export type DatesContent = z.infer<typeof datesSchema>;
+export type MetaOnlyContent = z.infer<typeof metaOnlySchema>;
+export type CommitteesContent = z.infer<typeof committeesSchema>;
+export type PartnersContent = z.infer<typeof partnersSchema>;
+export type VenueContent = z.infer<typeof venueSchema>;
+export type AttendContent = z.infer<typeof attendSchema>;
 
 const LOCALES = ['ar', 'en'] as const;
 

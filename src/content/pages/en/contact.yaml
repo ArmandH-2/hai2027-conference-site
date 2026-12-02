@@ -1,0 +1,5 @@
+# The page's copy is in the UI strings (src/i18n) and src/config/site.ts.
+page: contact
+title: "Contact · HAI 2027"
+description: "Contact the organizers of the HAI 2027 conference at the Islamic University of Lebanon."
+updated: "2026-12-02"

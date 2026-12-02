@@ -1,0 +1,35 @@
+# From the official call (v4, 24 Nov 2026) #en-committee and #en-partnerships (first item). Latin spellings are
+# v4's until the organizers confirm them (PRD O4). The eighth role reads "Information Technology Committee" as in v4
+# English; the Arabic says Media Committee, and the correction waits for the organizers (PRD O5).
+page: committees
+title: "Committees · HAI 2027"
+description: "The supreme committee of the HAI 2027 conference at the Islamic University of Lebanon, and how the scientific committees are formed."
+updated: "2026-12-02"
+
+supreme:
+  heading: "Supreme committee"
+  columns: { role: "Role", name: "Name" }
+  members:
+    - role: "Conference Chair and Chair of the Supreme Committee"
+      name: "His Excellency the University President, Prof. Hassan Lakiss"
+    - role: "Chair, Scientific Committee for Letters and Humanities"
+      name: "Prof. Nassif Nimeh"
+    - role: "Chair, Scientific Committee for Law and Political Science"
+      name: "Prof. Hadia Al-Shami"
+    - role: "Chair, Finance Committee"
+      name: "Dr. Hussein Dawi"
+    - role: "Chair, Public Relations Committee"
+      name: "Dr. Moustafa Hamdan"
+    - role: "Conference Coordinator"
+      name: "Dr. Ghassan Jaber, Director of the Tyre Branch"
+    - role: "Chair, Technical Committee"
+      name: "Mr. Mohamad Ali Abdallah"
+    - role: "Chair, Information Technology Committee"
+      name: "Mr. Mohammad Jaradi"
+    - role: "Chair, Organizing Committee"
+      name: "Dr. Ahmad Daoud"
+    - role: "Rapporteur and Secretary"
+      name: "Ms. Malak Qaraouni / Ms. Kawthar Nasreddine"
+scientific:
+  heading: "Scientific committees"
+  text: "Scientific committees are formed of professors and experts from local, Arab and international universities and announced on the proposal of the scientific committee chairs."

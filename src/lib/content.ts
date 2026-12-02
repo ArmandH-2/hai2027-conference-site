@@ -1,9 +1,32 @@
 import { getCollection } from 'astro:content';
-import type { CallForPapersContent, HomeContent, PageContent } from './content-schema';
+import type {
+  MetaOnlyContent,
+  AttendContent,
+  CallForPapersContent,
+  CommitteesContent,
+  DatesContent,
+  HomeContent,
+  PageContent,
+  PartnersContent,
+  SubmitContent,
+  VenueContent,
+} from './content-schema';
 import { parityProblems } from './content-schema';
 import type { SiteLocale } from './routes';
 
-type ContentOf = { home: HomeContent; 'call-for-papers': CallForPapersContent };
+type ContentOf = {
+  home: HomeContent;
+  'call-for-papers': CallForPapersContent;
+  submit: SubmitContent;
+  dates: DatesContent;
+  program: MetaOnlyContent;
+  keynotes: MetaOnlyContent;
+  committees: CommitteesContent;
+  partners: PartnersContent;
+  venue: VenueContent;
+  attend: AttendContent;
+  contact: MetaOnlyContent;
+};
 
 let checked: Promise<Map<string, PageContent>> | undefined;
 

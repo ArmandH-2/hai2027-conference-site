@@ -1,0 +1,8 @@
+# From docs/ux/page-specs.md (Register to attend). "Attendance is free" is the call's first fee line.
+page: attend
+title: "Register to attend · HAI 2027"
+description: "Registration for people attending the HAI 2027 conference without presenting a paper. Attendance is free."
+updated: "2026-12-02"
+
+who: "This registration is for people attending without presenting a paper. Authors do not register here: submitting an abstract registers them."
+action: "Register to attend"

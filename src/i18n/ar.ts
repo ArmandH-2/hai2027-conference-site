@@ -96,4 +96,10 @@ export const ar = {
     registration: 'يُفتح باب التسجيل فور اعتماد المنظمين للنموذج.',
   },
   updated: { label: 'آخر تحديث: {date}' },
+  onThisPage: 'في هذه الصفحة',
+  privacy: {
+    formNote: 'تدير Microsoft النموذج لصالح الجامعة الإسلامية في لبنان، ولا يطّلع هذا الموقع على ما تُدخله ولا يحفظه.',
+    policyLink: 'بيان الخصوصية لدى Microsoft',
+  },
+  notFound: { message: 'هذه الصفحة غير موجودة.' },
 } satisfies UiStrings;
