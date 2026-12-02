@@ -124,10 +124,13 @@
     }
   }
 
+  /* A standalone target (docs/ux/responsive.md): «العربية» alone is narrower than the minimum on a Latin page. */
   .language-links a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-block-size: var(--control-min-size);
+    min-inline-size: var(--control-min-size);
     font-family: var(--font-display);
     font-size: var(--fs-small);
     line-height: var(--lh-small);
