@@ -94,6 +94,13 @@
       color: var(--action);
     }
 
+    /* A filled button's light label would vanish with its background: buttons print as outlined text. */
+    .btn {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
     /* Paper has no links: an outside address prints after its text, unless the text already is the address. */
     a[href^="http"]::after {
       content: " (" attr(href) ")";
