@@ -400,8 +400,8 @@ Start by asking the owner what the file must contain: the existing demo holds th
 **Files:** `scripts/build-single.ts`, `src/views/SingleFile.astro`, `docs/runbooks/fallback-upload.md`.
 
 - `pnpm build:single`: builds with `SINGLE_FILE=1` (`inlineStylesheets: 'always'`, scripts inlined), inlines the mark and seal as SVG/data URIs and the fonts as `data:` URIs, rewrites the CSP (`font-src data:`, `img-src data:`, hashes for the inlined script and style), and writes `dist-single/hai2027-ar.html` and `hai2027-en.html`. Prints each file's size.
-- [ ] Tests: `checkHtml` passes on both files (allowlist, CSP coverage); Playwright opens each through a static server at a fake `/wp-content/uploads/2026/12/` path: no request leaves the file, the countdown works, axe is clean.
-- [ ] Runbook: upload steps, checksum, how to replace later. PR "Milestone 5"; report; merge on OK.
+- [x] Tests: `checkHtml` passes on both files (allowlist, CSP coverage); Playwright opens each through a static server at a fake `/wp-content/uploads/2026/12/` path: no request leaves the file, the countdown works, axe is clean.
+- [x] Runbook: upload steps, checksum, how to replace later. PR "Milestone 5"; report; merge on OK.
 
 ## Milestone 6: remaining pages (branch `feat/remaining-pages`)
 
