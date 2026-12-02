@@ -35,6 +35,15 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+      # The single-file fallback (ADR 0006): built and guarded here, then opened by tests/e2e/single-file.spec.ts.
+      # The artifact holds the two files and their SHA256SUMS, ready for docs/runbooks/fallback-upload.md.
+      - run: pnpm build:single
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: single-file
+          path: dist-single/
+          if-no-files-found: error
+          retention-days: 30
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: pnpm e2e
       - if: failure()

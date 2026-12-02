@@ -6,9 +6,11 @@ interface Props {
   locale: 'ar' | 'en' | 'fr';
   /** The page whose twins are linked. */
   page: PageId;
+  /** The other language's address where it is not a page of the site: the single-file fallback's twin file. */
+  href?: string;
 }
 
-const { locale, page } = Astro.props;
+const { locale, page, href } = Astro.props;
 // The French page has no strings of its own yet; the names below are the same in every locale.
 const ui = t(locale === 'fr' ? 'en' : locale);
 
@@ -16,8 +18,8 @@ const ui = t(locale === 'fr' ? 'en' : locale);
 const links = [
   ...(['ar', 'en'] as const)
     .filter((other) => other !== locale)
-    .map((other) => ({ lang: other, name: ui.lang[other], href: pagePath(other, page) })),
-  ...(FR_PUBLISHED && locale !== 'fr' ? [{ lang: 'fr' as const, name: ui.lang.fr, href: FR_PATH }] : []),
+    .map((other) => ({ lang: other, name: ui.lang[other], href: href ?? pagePath(other, page) })),
+  ...(FR_PUBLISHED && locale !== 'fr' && !href ? [{ lang: 'fr' as const, name: ui.lang.fr, href: FR_PATH }] : []),
 ];
 ---
 

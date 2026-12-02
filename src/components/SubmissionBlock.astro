@@ -18,9 +18,11 @@ interface Props {
   compact?: boolean;
   /** The text link before the conference, when the block sits on the call itself (which it would otherwise link to). */
   link?: { href: string; label: string };
+  /** False where the Program page does not exist beside the block (the single-file fallback, ADR 0006). */
+  programLink?: boolean;
 }
 
-const { locale, watch = 'lead', compact = false, link } = Astro.props;
+const { locale, watch = 'lead', compact = false, link, programLink = true } = Astro.props;
 const ui = t(locale);
 
 // The milestone each state's {date} names; `awaiting-decision` also names the decision day as {decision}.
@@ -40,11 +42,10 @@ const builtState = panelState(new Date(), milestones);
 // "… {date} … {decision} …" becomes text at even indexes and placeholder names at odd ones.
 const pieces = (template: string) => template.split(/\{(date|decision)\}/);
 
-// Until the conference, the call is what authors read next; from then on, the program.
-const nextRead = (state: PanelState) =>
-  state === 'program' || state === 'past'
-    ? { href: pagePath(locale, 'program'), label: ui.panel.program }
-    : (link ?? { href: pagePath(locale, 'call-for-papers'), label: ui.submit.readCall });
+// Until the conference, the call is what authors read next; from then on, the program, where there is one.
+const program = programLink ? { href: pagePath(locale, 'program'), label: ui.panel.program } : null;
+const call = link ?? { href: pagePath(locale, 'call-for-papers'), label: ui.submit.readCall };
+const nextRead = (state: PanelState) => (state === 'program' || state === 'past' ? program : call);
 ---
 
 <div
@@ -76,7 +77,7 @@ const nextRead = (state: PanelState) =>
           )}
         </p>
         {state === 'open' && <ExternalAction href={submissionUrl()} label={ui.submit.action} variant="on-navy" />}
-        <a href={nextRead(state).href}>{nextRead(state).label}</a>
+        {nextRead(state) && <a href={nextRead(state)?.href}>{nextRead(state)?.label}</a>}
       </div>
     ))
   }

@@ -13,6 +13,26 @@
     max-inline-size: var(--measure);
   }
 
+  /* The single-file fallback (ADR 0006): each part (call, Submit, dates) reads as its own page, one heading level
+     down: the space between its sections, its title at the page-title size, its sections at the section size. */
+  .single-part {
+    display: grid;
+    gap: var(--space-16);
+  }
+
+  .single-part > h2 {
+    font-size: var(--fs-display);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .single-part h3 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tracking-h2);
+    font-weight: 700;
+  }
+
   /* Skippable metadata, so muted is allowed (rulebook V16). */
   .last-updated {
     font-size: var(--fs-small);
@@ -136,8 +156,8 @@
     }
   }
 
-  /* On the call the theme titles are h3 inside the summary; the summary already sets the type. */
-  .theme-list summary h3 {
+  /* On the call the theme titles are headings inside the summary (h4 in the single file); the summary sets the type. */
+  .theme-list summary :is(h3, h4) {
     font: inherit;
     color: inherit;
   }
