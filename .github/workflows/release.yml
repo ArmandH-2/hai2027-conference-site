@@ -13,12 +13,10 @@ env:
   ASTRO_TELEMETRY_DISABLED: 1
 
 jobs:
-  attach:
+  # Installs, tests and builds with the read-only token: dependency code never runs next to a token that can write.
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Uploading the assets is the only write this workflow makes.
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,8 +29,30 @@ jobs:
           (cd dist && zip -X -r -q ../dist.zip .)
           sha256sum dist.zip > dist.zip.sha256
           cat dist.zip.sha256
-      - name: Attach to the release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets
+          path: |
+            dist.zip
+            dist.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  # The only job that can write: no checkout, no install, just the upload of what the build job made.
+  attach:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+      - name: Check the hash, then attach both files to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" dist.zip dist.zip.sha256 --repo "$GITHUB_REPOSITORY" --clobber
+        run: |
+          sha256sum --check --strict dist.zip.sha256
+          gh release upload "$TAG" dist.zip dist.zip.sha256 --repo "$GITHUB_REPOSITORY" --clobber
