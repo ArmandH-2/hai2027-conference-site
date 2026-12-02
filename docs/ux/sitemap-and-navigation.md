@@ -43,7 +43,7 @@ Seven items, two of them disclosure menus. Order is the order an author needs th
 | 6 | الحضور ▾ | Attend ▾ | Register to attend · Venue and travel · Remote participation (`/venue/#remote`) |
 | 7 | تواصل | Contact | `/contact/` |
 
-Plus, always reachable: the **Submit** item in the navigation (the header's only submit entry, decided 26 Nov 2026), the **sticky submit bar** below 960 px (on Home only once the submission block has scrolled away), and the **language links** in the header.
+Plus, always reachable: the **Submit** item in the navigation (the header's only submit entry, decided 26 Nov 2026), the **sticky submit bar** below 960 px (on Home only once the submission block has scrolled away; not on the Submit page, where it leads), and the **language links** in the header.
 
 Why this shape:
 - CSNet's eight flat items work in English; Arabic labels run wider than their English twins, so eight flat items overflow before 1140 px. Grouping the three "who is involved" pages under *About* and the three "being there" pages under *Attend* keeps seven top-level targets.
@@ -84,5 +84,5 @@ Taken from CSNet's always-visible important-dates box, adapted:
 - **Home, desktop:** the navy submission block in the hero (status sentence with the deadline and, at most, a small days-left note; submit button; link to the full call).
 - **Inner pages, desktop ≥ 960 px:** a compact version of the same block in a side column on *Call for papers*, *Submit* and *Dates*. Other pages rely on the Submit item in the navigation.
 - **Where each submit control goes:** The sticky bar and the nav's Submit item go to the Submit page; the submission block's button goes straight to the form.
-- **All pages, below 960 px:** a sticky bottom bar with the next deadline and a link to the Submit page. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*). On Home the bar stays hidden while the submission block is on screen or still below it (a small script; without JavaScript the bar always shows). The bar leaves after the abstract deadline (12 January 2027, Beirut time), since its job is getting abstracts in.
+- **All pages, below 960 px:** a sticky bottom bar with the next deadline and a link to the Submit page. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*). On Home the bar stays hidden while the submission block is on screen or still below it; on Call for papers it hides while the closing call to action is on screen (a small script; without JavaScript the bar always shows). The Submit page has no bar, since the bar links to it (decided 2 Dec 2026). The bar leaves after the abstract deadline (12 January 2027, Beirut time), since its job is getting abstracts in.
 - The element always describes the **next** milestone: before 12 Jan it is the abstract deadline; after 25 Jan it becomes the full-paper deadline (accepted authors only); after 1 Mar it becomes "See the program".

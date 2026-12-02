@@ -8,6 +8,11 @@
     gap: var(--space-4);
   }
 
+  /* Outside Home's two-column hero (the Submit page), the block keeps to the reading measure. */
+  .page > .submission {
+    max-inline-size: var(--measure);
+  }
+
   /* Skippable metadata, so muted is allowed (rulebook V16). */
   .last-updated {
     font-size: var(--fs-small);

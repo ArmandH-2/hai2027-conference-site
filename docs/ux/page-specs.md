@@ -4,7 +4,7 @@ Content source of truth: the v4 draft (24 Nov 2026). "v4 §X" points to the matc
 
 Binding: [anti-slop-rules.md](../design/anti-slop-rules.md). Every section below carries a **Why:** line, the visitor's need it serves (rulebook §1, gate question 1). A section without a convincing why is cut. Components are defined in [design-system.md §6](../design/design-system.md).
 
-Shared on every page (not repeated below): header with the seal, mark, navigation and language links, footer, sticky submit bar below 960 px (on Home it appears only after the submission block has scrolled away). The sticky bar and the nav's Submit item go to the Submit page; the submission block's button goes straight to the form. See [sitemap-and-navigation.md](sitemap-and-navigation.md).
+Shared on every page (not repeated below): header with the seal, mark, navigation and language links, footer, sticky submit bar below 960 px (on Home it appears only after the submission block has scrolled away; the Submit page has none, since the bar links there). The sticky bar and the nav's Submit item go to the Submit page; the submission block's button goes straight to the form. See [sitemap-and-navigation.md](sitemap-and-navigation.md).
 
 **One primary button per view.** On every page the only filled button in the main content is the submission link (or, on Attend, the registration link). Everything else is a secondary button or a text link.
 
@@ -51,10 +51,10 @@ Job: the complete, printable call. Long-form reading page; side column on deskto
 6. **Participation conditions** (v4 §conditions) as LegalArticles: the legal number opens each item as its own text, «المادة الأولى.» / "Article 1." inline, not a label above. **Why:** these are the rules an abstract is judged against, and the law faculty cites them by article.
 7. **Abstract requirements** (v4 §abstract, 6 items) + the sentence about full-paper instructions arriving with acceptance. **Why:** an abstract that misses one requirement is rejected before review.
 8. **Fees, review and publication** (v4 §fees) with the publication notice as a plain paragraph, key clause in bold. **Why:** authors need to know it is free and that acceptance is not publication before they commit.
-9. CTA block: the submit button and a text link to the Submit page. No arrows, no caption under the button. **Why:** a reader who has finished the call is ready to act.
+9. CTA block: the submit button and a text link to the Submit page. No arrows, no caption under the button. Below 960 px only (from 960 px the side column's block is beside it, so a second filled button would share the view), and only until the abstract deadline. **Why:** a reader who has finished the call is ready to act.
 10. Last updated. **Why:** shows the call is current.
 
-Side column (desktop ≥ 960 px): sticky compact submission block + "On this page" anchor list. **Why:** on a long page the deadline and the way back to each section stay in reach.
+Side column (desktop ≥ 960 px): sticky compact submission block (its text link goes to the Submit page, not back to the call) + "On this page" anchor list. **Why:** on a long page the deadline and the way back to each section stay in reach.
 Print: see [print.md](print.md). This is the page people print and pin up.
 
 ## Submit `/ar/submit/`, `/en/submit/`
@@ -116,7 +116,7 @@ Launch: v4 §partnerships bullets 2–4 as text + the to-be-announced paragraph.
 2. Who registers here: people attending without presenting. Authors do not register separately; their submission is their registration. **Why:** stops authors from registering twice.
 3. Attendance is free. **Why:** the first question a would-be attendee has.
 4. Launch state: the to-be-announced paragraph "Registration opens once the organizers confirm the form." plus the contact email as a `mailto:` link. When O7 is ready: primary button "Register to attend" / «سجّل للحضور» to the organizers' Microsoft Form, with no caption under it, and a short "On the day" paragraph after it (confirmation email, QR badge at the door; wording from the organizers). **Why:** the page's one action, available as soon as it is real; the badge facts are what an attendee needs at the door, so they belong on this page (V21 allows it) but not on the button.
-5. Privacy line as on Submit. **Why:** registrants enter personal data on a third-party form.
+5. Privacy line as on Submit, shown with the form link (there is nothing to describe before the form exists). **Why:** registrants enter personal data on a third-party form.
 
 ## Contact `/ar/contact/`, `/en/contact/`
 

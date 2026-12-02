@@ -99,7 +99,12 @@ const sections = [
 
     <aside class="call__aside">
       <div class="call__aside-inner">
-        <SubmissionBlock locale={locale} watch="none" compact />
+        <SubmissionBlock
+          locale={locale}
+          watch="none"
+          compact
+          link={{ href: pagePath(locale, 'submit'), label: call.submitPageLink }}
+        />
         <nav aria-labelledby="on-this-page">
           <h2 id="on-this-page" class="call__toc-heading">{ui.onThisPage}</h2>
           <ul class="call__toc">

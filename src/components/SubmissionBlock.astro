@@ -16,9 +16,11 @@ interface Props {
   watch?: 'lead' | 'none';
   /** Smaller padding, for the side column. */
   compact?: boolean;
+  /** The text link before the conference, when the block sits on the call itself (which it would otherwise link to). */
+  link?: { href: string; label: string };
 }
 
-const { locale, watch = 'lead', compact = false } = Astro.props;
+const { locale, watch = 'lead', compact = false, link } = Astro.props;
 const ui = t(locale);
 
 // The milestone each state's {date} names; `awaiting-decision` also names the decision day as {decision}.
@@ -42,7 +44,7 @@ const pieces = (template: string) => template.split(/\{(date|decision)\}/);
 const nextRead = (state: PanelState) =>
   state === 'program' || state === 'past'
     ? { href: pagePath(locale, 'program'), label: ui.panel.program }
-    : { href: pagePath(locale, 'call-for-papers'), label: ui.submit.readCall };
+    : (link ?? { href: pagePath(locale, 'call-for-papers'), label: ui.submit.readCall });
 ---
 
 <div

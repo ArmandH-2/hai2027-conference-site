@@ -12,6 +12,13 @@
     }
   }
 
+  /* In the side column the block keeps its phone padding at every width. */
+  .submission--compact {
+    @variant desktop {
+      padding: var(--space-6);
+    }
+  }
+
   .submission__state {
     display: grid;
     gap: var(--space-4);

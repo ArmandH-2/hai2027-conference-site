@@ -95,7 +95,7 @@ export const en = {
   updated: { label: 'Last updated: {date}' },
   onThisPage: 'On this page',
   privacy: {
-    formNote: 'The form is run by Microsoft for the Islamic University of Lebanon. This website does not see or store what you enter.',
+    formNote: 'Microsoft runs the form for the Islamic University of Lebanon. This website does not see or store what you enter.',
     policyLink: 'Microsoft privacy statement',
   },
   notFound: { message: 'This page doesn’t exist.' },

@@ -2,7 +2,7 @@
 # (home.yaml) and the travel line the call's (call-for-papers.yaml), so each is written once.
 page: venue
 title: "Venue and travel · HAI 2027"
-description: "Where the HAI 2027 conference takes place, how to get to the Wardaniyeh campus, and who can take part remotely."
+description: "Where the HAI 2027 conference takes place, at the Wardaniyeh campus, and who can take part remotely."
 updated: "2026-12-02"
 
 venue: { heading: "Venue" }
