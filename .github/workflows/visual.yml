@@ -1,0 +1,52 @@
+name: Visual goldens
+
+# Run by hand (Actions → Visual goldens → Run workflow), on the branch to check (ADR 0007).
+# "update" writes new goldens and uploads them as the `visual-goldens` artifact: unzip it into tests/visual/goldens/,
+# look at the images, and commit them in a pull request. The job itself never pushes, so it needs no write access.
+# "check" compares the pages with the committed goldens and uploads the differences when they do not match.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check compares with the committed goldens; update makes new ones
+        type: choice
+        options: [check, update]
+        default: check
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - name: Compare with the goldens
+        if: inputs.mode == 'check'
+        run: pnpm visual
+      - name: Make new goldens
+        if: inputs.mode == 'update'
+        run: pnpm visual --update-snapshots=all
+      - if: inputs.mode == 'update'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-goldens
+          path: tests/visual/goldens/
+          if-no-files-found: error
+          retention-days: 14
+      - if: failure() && inputs.mode == 'check'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-differences
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
