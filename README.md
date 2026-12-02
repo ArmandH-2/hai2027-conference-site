@@ -19,6 +19,8 @@ Requirements: Node 24 and pnpm 10.34.6.
 | `pnpm build` | Type-checks, builds to `dist/` and runs the built-site guard |
 | `pnpm build:single` | Builds the single-file fallback (ADR 0006) to `dist-single/`: `hai2027-ar.html`, `hai2027-en.html` and their `SHA256SUMS`, each checked by the built-site guard. Upload steps: `docs/runbooks/fallback-upload.md` |
 | `pnpm e2e` | Browser tests in Chromium and WebKit against the built site over HTTPS (a throwaway certificate per run); run `pnpm build` and `pnpm build:single` first. On the first run, `pnpm exec playwright install chromium webkit` |
+| `pnpm visual` | Compares every page at 360, 768, 1280 and 1920 px with the goldens in `tests/visual/goldens/`. The goldens only match on Linux: make and check them with the "Visual goldens" workflow (Actions, run by hand), which uploads new goldens as an artifact to review and commit |
+| `pnpm og-cards` | Redraws the share cards in `public/og/` (1200 × 630). Run it when the title, the dates or the mark change, and commit the PNGs |
 | `pnpm exec lhci autorun` | Lighthouse budgets against the built site; needs Chrome installed |
 | `node scripts/build-fonts-css.ts` | Regenerates `src/styles/fonts.css` (web fonts and their fallback faces) after a font package update; a unit test fails until it is run |
 
