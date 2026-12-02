@@ -130,7 +130,7 @@ The editor changes data, never markup: dates live in one file, links in one file
 
 | # | Item | Owner | Needed by |
 |---|---|---|---|
-| O1 | IUL IT: how files reach `iul.edu.lb/conferences/hai2027/` (SFTP folder? who holds credentials?), and whether they can set HTTP headers (CSP `frame-ancestors`, HSTS) | Web team to ask IT | 1 Dec 2026 |
+| O1 | IUL IT: how files reach `iul.edu.lb/conferences/hai2027/` (SFTP folder? who holds credentials?), whether they can set HTTP headers (CSP `frame-ancestors`, HSTS), and whether they can add our sitemap to the university's `robots.txt` ([seo-and-social.md](../ux/seo-and-social.md)) | Web team to ask IT | 1 Dec 2026 |
 | O2 | French text of the *Appel à communications* | Organizers via the technical committee chair | 5 Dec 2026 |
 | O3 | Assets: (a) 6–10 landscape photos of the Wardaniyeh campus (exterior, main hall/theatre, a lecture hall), at least 2000 px wide, with permission to publish; (b) the IUL seal as vector (SVG, AI, EPS or PDF); (c) 5–10 photos of past IUL conferences (audience and stage); (d) partner and journal logos as vector when partners are confirmed | B2 to request | 3 Dec 2026 (a–c) |
 | O4 | Approved Latin spellings of committee names (the v4 English and the source index spell four names differently) | Organizers | Before launch |

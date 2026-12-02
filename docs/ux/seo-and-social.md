@@ -30,15 +30,15 @@ JSON-LD is a `<script type="application/ld+json">`: data, not code, so it is all
 - `og:type website`, `og:title`, `og:description` from the page metadata; `og:locale ar_LB` (Arabic) / `en_US` (English) with `og:locale:alternate`.
 - `og:image`: one card per language, 1200 × 630 PNG, ≤ 300 KB (WhatsApp drops larger images), absolute URL. `twitter:card summary_large_image`.
 - Card design: navy background, the logo mark and the conference title in the language's display face (IBM Plex Sans Arabic / IBM Plex Sans), dates and "IUL · Wardaniyeh" below. Gold appears only in the mark itself (no gold rule). Text kept inside the central 1000 × 500 safe area because WhatsApp and LinkedIn crop differently. No photo (it would shrink to noise at thumbnail size).
-- Cards are generated at build time from one SVG template per language and committed as static PNGs (no runtime image service).
+- Cards are drawn by `pnpm og-cards` (`scripts/og-cards.ts`) from one HTML template, in Chromium with the site's own WOFF2 faces, and committed as static PNGs in `public/og/` (no runtime image service). Chromium rather than an SVG rasterizer, because the Arabic title needs real text shaping. Rerun it when the title, the dates or the mark change. The French page uses the English card until it has its own.
 - Before launch: check previews in WhatsApp (Android and iOS), LinkedIn Post Inspector, Facebook Sharing Debugger.
 
 ## Sitemap and robots
 
-- `sitemap.xml` with `xhtml:link` alternates for each language pair, generated at build.
-- Because the site lives in a subfolder, `robots.txt` at `iul.edu.lb/robots.txt` belongs to the university, not us. Ask IUL IT (PRD O1) to add `Sitemap: https://iul.edu.lb/conferences/hai2027/sitemap.xml` to it, or submit the sitemap in IUL's Google Search Console.
+- `sitemap-index.xml` (pointing at `sitemap-0.xml`) with `xhtml:link` alternates for each language pair, generated at build by `@astrojs/sitemap`. It lists the Arabic and English pages; the root redirect is left out.
+- Because the site lives in a subfolder, `robots.txt` at `iul.edu.lb/robots.txt` belongs to the university, not us. Ask IUL IT (PRD O1) to add `Sitemap: https://iul.edu.lb/conferences/hai2027/sitemap-index.xml` to it, or submit the sitemap in IUL's Google Search Console.
 - Link to the conference from the IUL homepage and news posts (the strongest ranking signal available to us).
 
 ## Favicons
 
-From the logo kit: `favicon.ico` (16/32/48), SVG favicon, 180 px Apple touch icon, 192/512 px icons in a minimal web manifest (name, short name "HAI 2027", theme colour). No service worker.
+From the logo kit: `favicon.ico` (16/32/48), SVG favicon, 180 px Apple touch icon, 192/512 px icons in a minimal web manifest (`public/manifest.webmanifest`: Arabic name, short name "HAI 2027", theme colour, `display: browser`). No service worker.

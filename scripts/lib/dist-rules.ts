@@ -73,10 +73,13 @@ const REFRESH_CONTENT = /^\s*[\d.]*\s*[;,]?\s*(?:url\s*=\s*)?(.*)$/is;
  * Links that may sit before the CSP meta (Astro writes the meta last in <head>).
  * canonical and alternate load nothing. icon loads a same-origin favicon: the browser fetches it
  * after parsing the head, and the meta policy still governs it (checked in Chrome: img-src 'none' blocks it).
+ * apple-touch-icon and manifest name same-origin files that no browser fetches while parsing: the touch icon only
+ * when a visitor adds the site to a home screen, the manifest only when the browser looks for one (manifest-src,
+ * through default-src 'self'). Neither runs code; external-host still holds both URLs to the site.
  * preload stays out on purpose: Chrome fetches a font preload placed before the meta even under
  * font-src 'none' (ADR 0004, 2026-11-27 amendment).
  */
-const LINK_RELS_BEFORE_CSP = new Set(['canonical', 'alternate', 'icon']);
+const LINK_RELS_BEFORE_CSP = new Set(['canonical', 'alternate', 'icon', 'apple-touch-icon', 'manifest']);
 
 /** The only data: URIs the single file may hold in markup: base64 images, on an <img> or the tab icon. */
 const INLINE_IMAGE = /^data:image\/(?:png|jpeg|webp|svg\+xml|x-icon);base64,[A-Za-z0-9+/]+={0,2}$/;

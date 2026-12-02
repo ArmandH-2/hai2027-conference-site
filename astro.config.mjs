@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // `pnpm build:single` (scripts/build-single.ts, ADR 0006) builds the two fallback files into a scratch folder:
@@ -43,6 +44,16 @@ export default defineConfig({
   // Shiki colours code with inline style attributes, which the CSP blocks; the site shows no code.
   markdown: { syntaxHighlight: false },
   security: { csp: single ? false : siteCsp },
+  // sitemap-index.xml and sitemap-0.xml, each page with its language twins as xhtml:link alternates
+  // (docs/ux/seo-and-social.md). Only the pages under ar/ and en/: the root page redirects and the 404 has no address.
+  integrations: single
+    ? []
+    : [
+        sitemap({
+          filter: (page) => /\/(?:ar|en)\//.test(new URL(page).pathname),
+          i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
+        }),
+      ],
   vite: {
     plugins: [tailwindcss()],
     // Never inline a bundled script into the page: script-src is 'self' only, with no hash to maintain.
