@@ -1,8 +1,8 @@
 # HAI 2027 conference website
 
-Public website for the international peer-reviewed conference **Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility** (الإنسانية في عصر الذكاء الاصطناعي: تحوّلات المعرفة وتحديات المسؤولية), Islamic University of Lebanon (IUL), 18–19 March 2027, Wardaniyeh campus.
+Public website for the international peer-reviewed conference **Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility** (الإنسانية في عصر الذكاء الاصطناعي: تحوّلات المعرفة وتحديات المسؤولية), Islamic University of Lebanon (IUL), 17–18 March 2027, Wardaniyeh Branch.
 
-The site presents the conference and sends authors to the official submission system (Microsoft CMT, with a Microsoft Forms link until CMT is verified). It has no backend, no login and no forms of its own, and it collects no personal data.
+The site presents the conference and sends authors to the official submission system (Microsoft CMT). It has no backend, no login and no forms of its own, and it collects no personal data.
 
 ## Status
 

@@ -22,7 +22,7 @@
 | Venue and travel | `/ar/venue/` | `/en/venue/` | المكان والسفر | Live (incl. remote rule) |
 | Register to attend | `/ar/attend/` | `/en/attend/` | التسجيل للحضور | Registration opens soon |
 | Contact | `/ar/contact/` | `/en/contact/` | تواصل معنا | Live |
-| Appel à communications | n/a | n/a | `/fr/` (French only) | Live once O2 text arrives |
+| Appel à communications | n/a | n/a | `/fr/` (French only) | Live |
 | Not found | `/404.html` | n/a | bilingual | Live |
 
 Language equivalence: every Arabic page has an English twin at the same slug. The French page is the twin of *Call for papers* only; on other pages the French link points to `/fr/`.
@@ -74,7 +74,7 @@ There is no "official website" strip (removed 26 Nov 2026, [rulebook V21](../des
 
 1. About line: full conference title, IUL, dates.
 2. Full site map (all pages, both groups): this is also the no-JS navigation.
-3. Contact: the heading "Contact" / «تواصل» and `conferences@iul.edu.lb` as a `mailto:` link. No sentence introducing the address (V21), no copy button (V19), and no phone line until a number is approved (V18). Same position on every page (WCAG 2.2 *Consistent Help*).
+3. Contact: the heading "Contact" / «تواصل» and `conferences@iul.edu.lb` as a `mailto:` link. No sentence introducing the address (V21), no copy button (V19), and no phone line (the coordinators' numbers are on Contact). Same position on every page (WCAG 2.2 *Consistent Help*).
 4. Arabic footer only: the tagline «معرفة تتجدّد… وإنسانية تقود» (design-system §1).
 5. Legal line: "© 2027 Islamic University of Lebanon". The site's privacy facts are recorded in the [architecture overview](../architecture/overview.md), not narrated in the footer (V21).
 

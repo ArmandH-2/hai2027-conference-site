@@ -12,7 +12,7 @@ flowchart LR
   team([Web team])
 
   site[HAI 2027 website<br/>static pages on iul.edu.lb]
-  forms[(Microsoft Forms<br/>interim submission + attendee registration)]
+  forms[(Microsoft Forms<br/>attendee registration)]
   cmt[(Microsoft CMT<br/>submissions and peer review)]
   mail[(conferences@iul.edu.lb<br/>IUL Microsoft 365 mailbox)]
   gh[(GitHub repository + Actions)]
@@ -20,10 +20,8 @@ flowchart LR
 
   author -->|reads| site
   attendee -->|reads| site
-  site -.->|link| forms
   site -.->|link| cmt
   site -.->|mailto link| mail
-  author -->|submits| forms
   author -->|submits| cmt
   attendee -->|registers| forms
   org -->|change requests| team
@@ -74,7 +72,7 @@ flowchart TB
 ## Data flow
 
 - **Reading the site:** browser → IUL server (`GET` static files). IUL's server logs IP addresses and user agents (IUL's existing logging; we add nothing).
-- **Submitting:** visitor clicks a link → the browser navigates to `forms.cloud.microsoft` or `cmt3.research.microsoft.com`. Our site sends no data with the navigation; `rel="noreferrer"` stops the referring URL from being sent.
+- **Submitting:** visitor clicks a link → the browser navigates to `cmt3.research.microsoft.com`. Our site sends no data with the navigation; `rel="noreferrer"` stops the referring URL from being sent.
 - **Registering to attend:** same, to the organizers' Microsoft Form.
 - **Contacting:** `mailto:` opens the visitor's own mail program.
 
@@ -83,7 +81,7 @@ The site stores nothing and sends nothing. There are no cookies, no localStorage
 ## Build-time guarantees (fail the build)
 
 1. Content files match their schemas (dates are ISO dates, every locale has every key, URLs are URLs).
-2. Every external URL in the built HTML has a hostname on the allowlist: `iul.edu.lb`, `forms.cloud.microsoft`, `forms.office.com`, `cmt3.research.microsoft.com`, `privacy.microsoft.com`, `www.openstreetmap.org` / `maps.google.com` (venue link), plus partner domains added with their entries.
+2. Every external URL in the built HTML has a hostname on the allowlist: `iul.edu.lb`, `forms.cloud.microsoft`, `forms.office.com`, `cmt3.research.microsoft.com`, `privacy.microsoft.com`, `www.openstreetmap.org` / `maps.google.com` (venue link), plus partner domains added with their entries. The only other link types are `mailto:` to one `@iul.edu.lb` address and `tel:` to one Lebanese number (`+961`, no extension).
 3. No `<script>` with inline code, no inline `style` attributes, no `http:` URLs, no third-party `src`.
 4. Every page has `lang`, `dir`, title, description, canonical and hreflang.
 
