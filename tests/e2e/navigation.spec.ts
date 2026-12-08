@@ -121,7 +121,7 @@ test.describe('menu dialog (360 px)', () => {
       'Venue and travel',
       'Remote participation',
     ]);
-    await expect(dialog.getByRole('navigation', { name: 'Languages' }).getByRole('link')).toHaveText(['العربية']);
+    await expect(dialog.getByRole('navigation', { name: 'Languages' }).getByRole('link')).toHaveText(['العربية', 'Français']);
 
     // Focus never leaves the dialog for the page behind it (it may pass through the browser's own controls).
     for (let i = 0; i < 25; i++) {

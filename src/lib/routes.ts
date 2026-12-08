@@ -32,8 +32,8 @@ export function pagePath(locale: SiteLocale, page: PageId, hash?: string): strin
 
 /** The single French page; not part of PAGES because it has no Arabic or English twin. */
 export const FR_PATH = `${BASE}fr/`;
-/** Flipped to true when the French text arrives. */
-export const FR_PUBLISHED = false;
+/** The French call for papers is published (PRD O2); false hides every link to it and its hreflang entries. */
+export const FR_PUBLISHED = true;
 
 /** Entries for getStaticPaths of the catch-all route. */
 export function staticPaths(): {

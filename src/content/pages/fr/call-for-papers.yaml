@@ -1,0 +1,147 @@
+# From the administration's official conference page (8 Dec 2026), French section. The article numbers are not on that page;
+# they are the same as on the Arabic and English calls. The page has no verse.
+page: call-for-papers
+title: "Appel à communications · Colloque HAI 2027"
+description: "Appel à communications pour le colloque scientifique international à comité de lecture « L’humanité à l’ère de l’intelligence artificielle »"
+updated: "2026-12-08"
+
+summary: "{date}, campus de l’Université Islamique du Liban, branche de Wardaniyeh. Date limite de soumission des résumés : {deadline}."
+
+invitation:
+  heading: "Invitation et préambule"
+  paragraphs:
+    - "La Faculté des Lettres et des Sciences humaines, la Faculté de Droit, la Faculté des Sciences politiques, administratives et diplomatiques, ainsi que la branche de Tyr de l’Université Islamique du Liban organisent un colloque scientifique international à comité de lecture intitulé « L’humanité à l’ère de l’intelligence artificielle : mutations du savoir et défis de la responsabilité », qui se tiendra le mercredi et le jeudi {date}, sur le campus de l’Université Islamique du Liban, branche de Wardaniyeh."
+    - "L’Université Islamique du Liban invite les chercheurs, universitaires et experts du Liban, du monde arabe et d’ailleurs à présenter leurs travaux et à prendre part à un dialogue scientifique sur les mutations du savoir et la responsabilité humaine à l’ère de l’intelligence artificielle."
+    - "L’Université invite également les universités et centres de recherche libanais, arabes et internationaux à s’associer au colloque en tant que partenaires académiques, afin de favoriser l’échange d’expertises et de développer la coopération scientifique entre les institutions participantes."
+preamble:
+  heading: "Préambule"
+  paragraphs:
+    - "Le développement rapide de l’intelligence artificielle soulève des questions qui dépassent ses capacités techniques pour toucher à ses effets sur l’être humain, son savoir, ses valeurs et ses droits. À mesure que les systèmes intelligents se répandent dans l’enseignement, la recherche, la production de contenus et la prise de décision, il devient nécessaire de comprendre les transformations qui affectent la pensée, la créativité et les relations sociales, et de définir les responsabilités liées à la conception et à l’usage de ces systèmes."
+    - "Les universités occupent une place centrale dans ce débat, à travers la formation des apprenants, la production et la critique du savoir, et le développement d’un usage éclairé de la technologie. Cela exige de faire évoluer les pratiques académiques de manière à préserver l’autonomie de la pensée et l’intégrité scientifique, et à favoriser l’équité dans l’accès aux opportunités d’apprentissage et de recherche."
+    - "Les études humaines et éducatives permettent d’analyser ces transformations dans leurs dimensions culturelles, psychologiques et sociales, tandis que les approches juridiques et politiques contribuent à la protection des droits, à l’organisation de la responsabilité et à l’évaluation des politiques publiques et des décisions assistées par des algorithmes. L’imbrication de ces enjeux appelle un dialogue interdisciplinaire qui relie l’innovation aux besoins et à la dignité de l’être humain."
+headings:
+  question: "Problématique centrale et objectifs"
+  objectives: "Objectifs"
+  themes: "Axes du colloque"
+  conditions: "Conditions de participation"
+  abstract: "Exigences relatives au résumé"
+  fees: "Frais de participation, évaluation et publication"
+  feesList: "Frais"
+  review: "Acceptation, évaluation et publication"
+
+question: "Comment orienter les mutations du savoir à l’ère de l’intelligence artificielle de manière à développer l’enseignement et la recherche scientifique, à préserver l’autonomie et les droits de l’être humain, et à renforcer la responsabilité envers la société ?"
+
+objectives:
+  - "Analyser l’impact de l’intelligence artificielle sur la production, l’apprentissage et la circulation du savoir."
+  - "Explorer les moyens de développer l’enseignement et la recherche scientifique dans une approche qui préserve le rôle et la responsabilité de l’être humain."
+  - "Étudier les transformations culturelles, sociales et psychologiques liées aux systèmes intelligents."
+  - "Débattre des cadres juridiques et des politiques publiques nécessaires pour protéger les droits et encadrer les usages."
+  - "Renforcer le rôle des universités dans le développement et dans la réponse aux besoins de la société."
+  - "Élargir la coopération scientifique entre les institutions académiques et favoriser le dialogue entre chercheurs de différentes disciplines."
+
+themes:
+  - id: 1
+    title: "Axe 1 : L’enseignement et la recherche scientifique dans une perspective humaniste"
+    topics:
+      - "Développer les pratiques pédagogiques à l’aide de l’intelligence artificielle."
+      - "Pensée critique et autonomie de l’apprenant."
+      - "L’évaluation des apprentissages à l’ère des outils de génération automatique."
+      - "Former les enseignants à un usage responsable de la technologie."
+      - "Intégrité académique et fiabilité de la production scientifique."
+      - "Enseignement et apprentissage des langues (arabe, français et anglais) à l’aide de l’IA."
+      - "Apprentissage personnalisé, accompagnement psychopédagogique et éducation inclusive."
+  - id: 2
+    title: "Axe 2 : Savoirs et méthodes en sciences humaines et sociales"
+    topics:
+      - "Philosophie de la connaissance : vérité, compréhension et statut d’auteur à l’ère des modèles génératifs."
+      - "Humanités numériques et méthodes computationnelles en littérature, linguistique, histoire et sciences sociales."
+      - "Histoire, archives et mémoire collective dans l’environnement numérique."
+      - "Applications de l’intelligence artificielle à l’analyse spatiale et à la gestion des crises."
+      - "Désinformation, hypertrucages (deepfakes) et fiabilité des sources."
+      - "Linguistique computationnelle, traitement automatique de la langue arabe et diglossie."
+      - "Méthodes de recherche qualitatives et quantitatives face aux outils d’analyse et de génération automatiques."
+  - id: 3
+    title: "Axe 3 : Valeurs et identité dans l’environnement numérique"
+    topics:
+      - "La dignité humaine et l’éthique de l’interaction avec les systèmes intelligents."
+      - "Les effets psychologiques et sociaux de l’intelligence artificielle."
+      - "Littérature et critique : texte généré, auteur et originalité."
+      - "Traduction automatique, déontologie professionnelle et avenir du traducteur."
+      - "Santé mentale, assistants conversationnels et « compagnie artificielle », et leurs effets sur l’attention et la pensée."
+      - "Jeunesse, famille, fracture numérique et transformations sociales."
+      - "Identité culturelle et sauvegarde du patrimoine dans l’environnement numérique."
+      - "La citoyenneté numérique à la lumière de la pensée humaniste."
+      - "La pensée humaniste et de la Renaissance (Nahda) arabe et islamique (dont la pensée de l’Imam Moussa Sadr) et son rapport à l’être humain et au savoir."
+  - id: 4
+    title: "Axe 4 : L’intelligence artificielle et les mutations juridiques"
+    topics:
+      - "IA et responsabilité juridique : (dimensions civile et pénale – principe de légalité)."
+      - "IA et protection des droits et libertés fondamentaux : (vie privée – égalité – garanties juridiques)."
+      - "IA et justice : (garanties du procès équitable – droits de la défense et preuve – force probante des preuves numériques)."
+      - "IA et mutations des professions juridiques : (avocature – conseil juridique – déontologie)."
+      - "IA et propriété intellectuelle : (protection de la création)."
+      - "IA et son impact sur les contrats : (contrats de travail – consommation)."
+  - id: 5
+    title: "Axe 5 : L’intelligence artificielle et les mutations politiques et stratégiques"
+    topics:
+      - "IA et recomposition des rapports de force dans le système international : (mutations de l’ordre international – équilibres des puissances – rivalité stratégique – souveraineté numérique)."
+      - "IA et diplomatie internationale : (prise de décision – négociations – gestion des crises)."
+      - "IA et influence sur les processus politiques : (opinion publique – élections – transitions démocratiques)."
+      - "IA et guerres modernes : (mutations militaires et stratégiques – défis de la sécurité internationale)."
+      - "IA et cybersécurité : (guerres informationnelles – défis nationaux et internationaux)."
+      - "IA, politiques publiques et gouvernement intelligent : (modernisation de l’administration publique – transparence et redevabilité)."
+  - id: 6
+    title: "Axe 6 : La responsabilité sociétale de l’université à l’ère de l’intelligence artificielle"
+    topics:
+      - "Le leadership universitaire au service d’une transformation numérique responsable."
+      - "L’équité dans l’accès à l’éducation et au savoir."
+      - "La continuité de l’enseignement en situation de crise."
+      - "Les partenariats académiques au service du développement local."
+      - "Préparer les diplômés aux mutations du marché du travail."
+themesNotice: "Les sous-thèmes sont indicatifs. D’autres contributions s’inscrivant dans les six axes et servant la problématique centrale du colloque sont les bienvenues."
+
+conditions:
+  - article: "Article 1."
+    text: "La recherche doit être originale, ni publiée ni acceptée pour publication auparavant, ne pas être en cours d’évaluation simultanément auprès d’un autre colloque ou d’une revue, et ne pas avoir été présentée lors d’un autre colloque."
+  - article: "Article 2."
+    text: "La recherche doit se rattacher à l’un des axes du colloque et reposer sur une problématique précise et une méthodologie claire."
+  - article: "Article 3."
+    text: "Respecter l’éthique de la recherche scientifique, ainsi que les droits des participants aux études et la confidentialité de leurs données."
+  - article: "Article 4."
+    text: "Déclarer l’usage d’outils d’intelligence artificielle dans la préparation de la recherche, selon les consignes transmises aux chercheurs."
+  - article: "Article 5."
+    text: "Les contributions sont acceptées en arabe, en français et en anglais."
+  - article: "Article 6."
+    text: "Le chercheur est responsable de la qualité de la langue, de l’exactitude des références et de la validité des données et des résultats."
+
+abstractRules:
+  - "Le résumé comprend entre 250 et 350 mots."
+  - "Il présente la problématique ou la question principale, l’objectif, la méthodologie et les principaux résultats. Si l’étude est en cours, les résultats attendus doivent être clairement indiqués."
+  - "Il comporte trois à cinq mots-clés."
+  - "Les informations du chercheur sont à compléter : nom, grade universitaire, spécialité, institution de rattachement, pays, adresse électronique, numéro de téléphone et axe choisi."
+  - "Pour les recherches collectives, les informations de tous les chercheurs sont indiquées, avec mention de l’auteur correspondant."
+  - "Lorsque le résumé est soumis sous forme de fichier, utiliser la police Times New Roman, taille 14 pour l’arabe et 12 pour le français et l’anglais."
+  - "Les consignes de rédaction de l’article complet, ainsi que les normes de mise en forme et de référencement, sont envoyées aux auteurs des résumés acceptés avec l’avis d’acceptation."
+
+fees:
+  - "La participation au colloque est gratuite, sans aucuns frais."
+  - "Les participants venant de l’étranger prennent en charge leurs frais de voyage et d’hébergement."
+  - "Les participants seront informés des conditions de publication dans les revues partenaires et des éventuels frais associés."
+review:
+  - "Les résumés sont évalués afin de déterminer leur pertinence pour le colloque et leur conformité aux exigences scientifiques. Le chercheur peut présenter sa communication après l’acceptation du résumé et la réception de l’article complet dans les délais fixés, sous réserve de remplir les conditions de participation."
+  - "Les articles complets font l’objet d’une évaluation scientifique anonyme par des professeurs et experts spécialisés issus d’universités et d’établissements d’enseignement supérieur libanais, arabes et internationaux. Les chercheurs sont informés des résultats de l’évaluation, des modifications demandées et des délais impartis."
+publication:
+  caveat: "L’acceptation du résumé ou la présentation de la recherche lors du colloque ne vaut pas acceptation définitive pour publication."
+  caveatRest: "Aucune recherche n’est publiée qu’après avoir rempli les conditions, effectué toutes les modifications demandées et fait approuver sa version finale."
+  proceedings: "Les recherches remplissant les conditions sont publiées dans les actes du colloque, dotés d’un numéro ISBN."
+
+dateLabels:
+  abstract-deadline: "Date limite de réception des résumés"
+  decision: "Notification aux chercheurs de l’acceptation, du refus ou de la demande de modification des résumés"
+  full-paper-deadline: "Date limite de réception des articles complets"
+  program: "Publication du programme scientifique final et des consignes de présentation"
+  conference: "Tenue du colloque"
+
+datesSection:
+  heading: "Dates importantes"
+  note: "Les remarques d’évaluation des articles complets et les délais de remise des versions révisées sont communiqués directement aux chercheurs ; les dates de publication dans les revues suivent le calendrier propre à chaque revue."
