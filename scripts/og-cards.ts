@@ -47,7 +47,7 @@ body { width: ${CARD.width}px; height: ${CARD.height}px; box-sizing: border-box;
 h1 { margin: 44px 0 0; font-size: ${locale === 'ar' ? 66 : 58}px; line-height: 1.2; font-weight: 700; }
 p { margin: 0; }
 .subtitle { margin-top: 16px; font-size: ${locale === 'ar' ? 36 : 32}px; line-height: 1.3; font-weight: 600; }
-.place { margin-top: auto; font-size: 28px; line-height: 1.3; font-weight: 600; }
+.place { margin-top: auto; font-size: 28px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
 </style></head><body>
 <div class="mark">${MARK}</div>
 <h1>${escape(ui.brand.title)}</h1>

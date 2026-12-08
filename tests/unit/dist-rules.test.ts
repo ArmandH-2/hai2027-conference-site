@@ -211,6 +211,8 @@ describe('urls', () => {
     ['an external srcset candidate', '<img src="/x.png" srcset="/x.png 1x, https://evil.example/x.png 2x" alt="">'],
     ['an external URL in meta content', '<meta property="og:image" content="https://evil.example/x.png">'],
     ['a mailto outside iul.edu.lb', '<a href="mailto:someone@evil.example">x</a>'],
+    ['a tel outside Lebanon', '<a href="tel:+14155550123">x</a>'],
+    ['a tel with a dialing extension', '<a href="tel:+9613729531;ext=1">x</a>'],
   ])('external-host fails on %s', (_, element) => {
     expect(rulesOf(inBody(element))).toEqual(['external-host']);
   });

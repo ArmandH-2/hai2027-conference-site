@@ -1,15 +1,14 @@
-# The steps on Microsoft CMT and the acknowledgment are from the official call (v4, 24 Nov 2026) #en-cmt-requirements.
-# Headings, the Forms step and the order of the page are from docs/ux/page-specs.md (Submit).
+# From the administration's official conference page (8 Dec 2026), English section (CMT submission information: how to submit and the acknowledgment). Headings and the order of the page
+# are from docs/ux/page-specs.md (Submit).
 page: submit
 title: "Submit your abstract · HAI 2027"
 description: "What to prepare before you submit an abstract to the HAI 2027 conference, and where your data goes."
-updated: "2026-12-02"
+updated: "2026-12-08"
 
 heading: "Submit your abstract"
 before: { heading: "Before you start" }
 steps:
   heading: "How to submit"
-  forms: "Keep a screenshot of the confirmation screen."
   cmt:
     - "Create a Microsoft CMT account or sign in."
     - "Open the official conference page in CMT."

@@ -4,6 +4,7 @@ import type {
   AttendContent,
   CallForPapersContent,
   CommitteesContent,
+  ContactContent,
   DatesContent,
   HomeContent,
   PageContent,
@@ -12,7 +13,7 @@ import type {
   VenueContent,
 } from './content-schema';
 import { parityProblems } from './content-schema';
-import type { SiteLocale } from './routes';
+import type { Locale } from './dates';
 
 type ContentOf = {
   home: HomeContent;
@@ -25,7 +26,7 @@ type ContentOf = {
   partners: PartnersContent;
   venue: VenueContent;
   attend: AttendContent;
-  contact: MetaOnlyContent;
+  contact: ContactContent;
 };
 
 let checked: Promise<Map<string, PageContent>> | undefined;
@@ -40,7 +41,8 @@ function pages(): Promise<Map<string, PageContent>> {
   return checked;
 }
 
-export async function pageContent<P extends keyof ContentOf>(locale: SiteLocale, page: P): Promise<ContentOf[P]> {
+/** `fr` has the call for papers only (PRD O2); any other French page fails the build with the message below. */
+export async function pageContent<P extends keyof ContentOf>(locale: Locale, page: P): Promise<ContentOf[P]> {
   const data = (await pages()).get(`${locale}/${page}`);
   if (data?.page !== page) throw new Error(`No content file pages/${locale}/${page}.yaml`);
   return data as ContentOf[P];

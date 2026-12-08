@@ -7,8 +7,8 @@ export const milestones = {
   decision: '2027-01-25',
   fullPaperDeadline: '2027-03-01',
   programPublished: '2027-03-11',
-  conferenceStart: '2027-03-18',
-  conferenceEnd: '2027-03-19',
+  conferenceStart: '2027-03-17',
+  conferenceEnd: '2027-03-18',
 } as const;
 
 /** The milestones in the order the key-dates table lists them (v4 §dates). Their labels live in the content files. */

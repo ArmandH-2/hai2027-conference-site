@@ -3,25 +3,28 @@
 // (docs/ux/page-specs.md, shared states).
 import LastUpdated from '../components/LastUpdated.astro';
 import { t } from '../i18n';
-import type { PageId, SiteLocale } from '../lib/routes';
+import type { Locale } from '../lib/dates';
+import type { PageId } from '../lib/routes';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
-  locale: SiteLocale;
+  locale: Locale;
   page: Exclude<PageId, 'home'>;
   meta: { title: string; description: string; updated: string };
   /** The H1, when the page's own wording differs from its name in the navigation. */
   heading?: string;
 }
 
-const { locale, page, meta, heading = t(locale).pages[page] } = Astro.props;
+const { locale, page, meta, heading } = Astro.props;
+// French is only the call for papers, which BaseLayout knows as its own page id.
+const h1 = heading ?? (locale === 'fr' ? t('fr').pages['call-for-papers'] : t(locale).pages[page]);
 ---
 
-<BaseLayout locale={locale} page={page} title={meta.title} description={meta.description}>
+<BaseLayout locale={locale} page={locale === 'fr' ? 'fr-cfp' : page} title={meta.title} description={meta.description}>
   <slot name="body-start" />
   <main id="main" tabindex="-1" class="wrap page">
     <header class="page-header">
-      <h1>{heading}</h1>
+      <h1>{h1}</h1>
       <slot name="lead" />
     </header>
     <slot />

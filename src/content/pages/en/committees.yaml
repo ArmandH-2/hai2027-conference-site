@@ -1,10 +1,8 @@
-# From the official call (v4, 24 Nov 2026) #en-committee and #en-partnerships (first item). Latin spellings are
-# v4's until the organizers confirm them (PRD O4). The eighth role reads "Information Technology Committee" as in v4
-# English; the Arabic says Media Committee, and the correction waits for the organizers (PRD O5).
+# From the administration's official conference page (8 Dec 2026), English section (supreme committee, and the first item of the partnerships).
 page: committees
 title: "Committees · HAI 2027"
 description: "The supreme committee of the HAI 2027 conference at the Islamic University of Lebanon, and how the scientific committees are formed."
-updated: "2026-12-02"
+updated: "2026-12-08"
 
 supreme:
   heading: "Supreme committee"
@@ -24,12 +22,12 @@ supreme:
       name: "Dr. Ghassan Jaber, Director of the Tyre Branch"
     - role: "Chair, Technical Committee"
       name: "Mr. Mohamad Ali Abdallah"
-    - role: "Chair, Information Technology Committee"
+    - role: "Chair, Media Committee"
       name: "Mr. Mohammad Jaradi"
     - role: "Chair, Organizing Committee"
       name: "Dr. Ahmad Daoud"
-    - role: "Rapporteur and Secretary"
-      name: "Ms. Malak Qaraouni / Ms. Kawthar Nasreddine"
+    - role: "Conference Secretariat"
+      name: "Ms. Malak Qaraouni and Ms. Kawthar Nasreddine"
 scientific:
   heading: "Scientific committees"
-  text: "Scientific committees are formed of professors and experts from local, Arab and international universities and announced on the proposal of the scientific committee chairs."
+  text: "Scientific committees are formed of professors and experts nominated by the committee chairs according to specialization; their names will be announced once they have accepted membership and the committees are formally approved."

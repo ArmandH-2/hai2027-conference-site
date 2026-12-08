@@ -1,5 +1,11 @@
-# The page's copy is in the UI strings (src/i18n) and src/config/site.ts.
+# From the administration's official conference page (8 Dec 2026), English section (inquiries and coordination). The phone numbers are in src/config/site.ts.
 page: contact
 title: "Contact · HAI 2027"
 description: "Contact the organizers of the HAI 2027 conference at the Islamic University of Lebanon."
-updated: "2026-12-02"
+updated: "2026-12-08"
+
+heading: "Inquiries and coordination"
+coordinators:
+  - "Conference Coordinator: Dr. Ghassan Jaber, Director of the Tyre Branch:"
+  - "Dr. Ali Abdo, Faculty of Law and Faculty of Political Science:"
+  - "Ms. Rana Nasreddine, Faculty of Letters and Humanities:"

@@ -1,23 +1,13 @@
 import { milestones } from './dates';
-import { links } from './links';
 
 export const site = {
-  submission: { system: 'forms' as 'forms' | 'cmt' },
   /** The two conference days. */
   conference: { start: milestones.conferenceStart, end: milestones.conferenceEnd },
   contactEmail: 'conferences@iul.edu.lb',
-  phone: null as string | null,
+  /** The three coordinators' numbers, in the order of the lines in the contact content files. */
+  coordinatorPhones: ['+961 3 729 531', '+961 76 041 200', '+961 81 011 202'] as const,
   registrationOpen: false,
 };
 
-/** URL authors are sent to; the active system is switched in one place (site.submission.system). */
-export function submissionUrl(
-  cfg: { submission: { system: 'forms' | 'cmt' } } = site,
-  l: { submissionForms: string; submissionCmt: string | null } = links,
-): string {
-  if (cfg.submission.system === 'forms') return l.submissionForms;
-  if (l.submissionCmt === null) {
-    throw new Error("submission.system is 'cmt' but links.submissionCmt is not set");
-  }
-  return l.submissionCmt;
-}
+/** A phone number as a link: international format, no spaces (the guard accepts nothing else, src/lib/url.ts). */
+export const telHref = (phone: string): string => `tel:${phone.replaceAll(' ', '')}`;

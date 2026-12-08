@@ -25,22 +25,22 @@ describe('formatDate', () => {
 
 describe('formatDateRange', () => {
   it('formats a same-month range per locale', () => {
-    expect(formatDateRange('ar', '2027-03-18', '2027-03-19')).toBe('18 و19 آذار (مارس) 2027');
-    expect(formatDateRange('en', '2027-03-18', '2027-03-19')).toBe('18–19 March 2027');
-    expect(formatDateRange('fr', '2027-03-18', '2027-03-19')).toBe('18–19 mars 2027');
+    expect(formatDateRange('ar', '2027-03-17', '2027-03-18')).toBe('17 و18 آذار (مارس) 2027');
+    expect(formatDateRange('en', '2027-03-17', '2027-03-18')).toBe('17–18 March 2027');
+    expect(formatDateRange('fr', '2027-03-17', '2027-03-18')).toBe('17–18 mars 2027');
   });
   it('uses 1er for a French range starting on the first', () => {
     expect(formatDateRange('fr', '2027-03-01', '2027-03-02')).toBe('1er–2 mars 2027');
   });
   it('names two consecutive days as a pair for running text', () => {
-    expect(formatDateRange('ar', '2027-03-18', '2027-03-19', 'pair')).toBe('18 و19 آذار (مارس) 2027');
-    expect(formatDateRange('en', '2027-03-18', '2027-03-19', 'pair')).toBe('18 and 19 March 2027');
-    expect(formatDateRange('fr', '2027-03-18', '2027-03-19', 'pair')).toBe('18 et 19 mars 2027');
-    expect(() => formatDateRange('en', '2027-03-18', '2027-03-20', 'pair')).toThrow();
+    expect(formatDateRange('ar', '2027-03-17', '2027-03-18', 'pair')).toBe('17 و18 آذار (مارس) 2027');
+    expect(formatDateRange('en', '2027-03-17', '2027-03-18', 'pair')).toBe('17 and 18 March 2027');
+    expect(formatDateRange('fr', '2027-03-17', '2027-03-18', 'pair')).toBe('17 et 18 mars 2027');
+    expect(() => formatDateRange('en', '2027-03-17', '2027-03-20', 'pair')).toThrow();
   });
   it('throws when the dates are in different months or reversed', () => {
     expect(() => formatDateRange('en', '2027-03-30', '2027-04-01')).toThrow();
-    expect(() => formatDateRange('en', '2027-03-19', '2027-03-18')).toThrow();
+    expect(() => formatDateRange('en', '2027-03-18', '2027-03-17')).toThrow();
   });
 });
 

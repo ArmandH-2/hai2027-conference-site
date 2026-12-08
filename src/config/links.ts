@@ -12,8 +12,7 @@ export const ALLOWED_HOSTS = [
 ] as const;
 
 export const links = {
-  submissionForms: 'https://forms.cloud.microsoft/r/qVSQvsQJGm',
-  submissionCmt: null as string | null,
+  submission: 'https://cmt3.research.microsoft.com/HAI2027',
   attendeeForm: null as string | null,
   microsoftPrivacy: 'https://privacy.microsoft.com/privacystatement',
   venueMap:

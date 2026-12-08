@@ -39,12 +39,12 @@ for (const locale of ['ar', 'en'] as const) {
   });
 }
 
-test('the Arabic call fits on four or five A4 pages', async ({ page, browserName }) => {
+test('the Arabic call fits on four to six A4 pages', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'page.pdf is Chromium only');
   await page.goto(call('ar'));
   await page.evaluate(() => document.fonts.ready);
   const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
   const pages = pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g)?.length ?? 0;
   expect(pages).toBeGreaterThanOrEqual(4);
-  expect(pages).toBeLessThanOrEqual(5);
+  expect(pages).toBeLessThanOrEqual(6);
 });

@@ -5,8 +5,8 @@ import { pagePath } from '../../src/lib/routes.ts';
 const BASE = '/conferences/hai2027';
 const home = (locale: 'ar' | 'en') => `${BASE}${pagePath(locale, 'home')}`;
 const DEC_1_BEIRUT = new Date('2026-12-01T12:00:00+02:00');
-// The official sub-topic count of each theme (v4 §themes).
-const TOPICS = [7, 6, 10, 9, 6, 5];
+// The official sub-topic count of each theme (official page, 8 Dec 2026).
+const TOPICS = [7, 7, 9, 6, 6, 5];
 
 for (const locale of ['ar', 'en'] as const) {
   test.describe(`${locale} home`, () => {
@@ -51,8 +51,8 @@ for (const locale of ['ar', 'en'] as const) {
       const event = JSON.parse((await blocks.textContent()) ?? '');
       expect(event).toMatchObject({
         '@type': 'Event',
-        startDate: '2027-03-18',
-        endDate: '2027-03-19',
+        startDate: '2027-03-17',
+        endDate: '2027-03-18',
         isAccessibleForFree: true,
       });
     });

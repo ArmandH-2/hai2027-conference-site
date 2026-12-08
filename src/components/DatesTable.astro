@@ -5,12 +5,12 @@
 import { keyDates } from '../config/dates';
 import { t } from '../i18n';
 import type { CallForPapersContent } from '../lib/content-schema';
-import type { SiteLocale } from '../lib/routes';
+import type { Locale } from '../lib/dates';
 import { isShown, nextWindows } from '../lib/schedule';
 import LocalDate from './LocalDate.astro';
 
 interface Props {
-  locale: SiteLocale;
+  locale: Locale;
   labels: CallForPapersContent['dateLabels'];
 }
 

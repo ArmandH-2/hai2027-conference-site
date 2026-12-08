@@ -1,0 +1,19 @@
+---
+// A sentence from a content file where {date} stands for a day or the conference days, written out as the official
+// call writes it ("17–18 March 2027", "17 et 18 mars 2027") and marked up as <time>. Without {date} it is plain text.
+import type { Locale } from '../lib/dates';
+import LocalDate from './LocalDate.astro';
+
+interface Props {
+  locale: Locale;
+  text: string;
+  iso: string;
+  /** Last day of a range within one month (the conference days). */
+  end?: string | undefined;
+}
+
+const { locale, text, iso, end } = Astro.props;
+const [before, after] = text.split('{date}');
+---
+
+{before}{after !== undefined && <LocalDate locale={locale} iso={iso} end={end} rangeStyle={locale === 'fr' ? 'pair' : 'span'} />}{after}

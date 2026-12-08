@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { submissionUrl } from '../../src/config/site.ts';
+import { links } from '../../src/config/links.ts';
 import { pagePath } from '../../src/lib/routes.ts';
 import { CONTENT_ROUTES } from './routes.ts';
 
@@ -61,7 +61,7 @@ test("the block's button goes straight to the submission form", async ({ page })
   await page.clock.setFixedTime(DEC_1_BEIRUT);
   await page.goto(home('en'));
   const button = shownState(page).getByRole('link', { name: 'Submit an abstract' });
-  await expect(button).toHaveAttribute('href', submissionUrl());
+  await expect(button).toHaveAttribute('href', links.submission);
   await expect(shownState(page).getByRole('link', { name: 'Read the full call for papers' })).toHaveAttribute(
     'href',
     `${BASE}${pagePath('en', 'call-for-papers')}`,

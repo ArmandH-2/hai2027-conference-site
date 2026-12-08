@@ -49,7 +49,7 @@ export const ar = {
   },
   footer: {
     aboutTitle: 'مؤتمر «{title}»',
-    aboutPlace: 'الجامعة الإسلامية في لبنان، الوردانية، {dates}',
+    aboutPlace: 'مجمّع الجامعة الإسلامية في لبنان – فرع الوردانية، {dates}',
     siteMap: 'خريطة الموقع',
     contact: 'تواصل',
     tagline: 'معرفة تتجدّد… وإنسانية تقود',
