@@ -17,9 +17,9 @@ Most visitors arrive from a link shared in WhatsApp groups, email or university 
 
 One JSON-LD block (schema.org `Event`, in the page language) on Home and Call for papers:
 
-- `name`, `description`, `startDate: 2027-03-18`, `endDate: 2027-03-19`
+- `name`, `description`, `startDate: 2027-03-17`, `endDate: 2027-03-18`
 - `eventAttendanceMode: MixedEventAttendanceMode` (in person + remote for researchers abroad), `eventStatus: EventScheduled`
-- `location`: `Place` with name "Islamic University of Lebanon, Wardaniyeh Campus" and a `PostalAddress` (Lebanon)
+- `location`: `Place` with name "Islamic University of Lebanon complex, Wardaniyeh Branch" and a `PostalAddress` (Lebanon)
 - `organizer`: `CollegeOrUniversity` "Islamic University of Lebanon", url `https://iul.edu.lb`
 - `isAccessibleForFree: true`, `inLanguage: ["ar","en","fr"]`
 
@@ -29,13 +29,13 @@ JSON-LD is a `<script type="application/ld+json">`: data, not code, so it is all
 
 - `og:type website`, `og:title`, `og:description` from the page metadata; `og:locale ar_LB` (Arabic) / `en_US` (English) with `og:locale:alternate`.
 - `og:image`: one card per language, 1200 × 630 PNG, ≤ 300 KB (WhatsApp drops larger images), absolute URL. `twitter:card summary_large_image`.
-- Card design: navy background, the logo mark and the conference title in the language's display face (IBM Plex Sans Arabic / IBM Plex Sans), dates and "IUL · Wardaniyeh" below. Gold appears only in the mark itself (no gold rule). Text kept inside the central 1000 × 500 safe area because WhatsApp and LinkedIn crop differently. No photo (it would shrink to noise at thumbnail size).
+- Card design: navy background, the logo mark and the conference title in the language's display face (IBM Plex Sans Arabic / IBM Plex Sans), the venue and dates below. Gold appears only in the mark itself (no gold rule). Text kept inside the central 1000 × 500 safe area because WhatsApp and LinkedIn crop differently. No photo (it would shrink to noise at thumbnail size).
 - Cards are drawn by `pnpm og-cards` (`scripts/og-cards.ts`) from one HTML template, in Chromium with the site's own WOFF2 faces, and committed as static PNGs in `public/og/` (no runtime image service). Chromium rather than an SVG rasterizer, because the Arabic title needs real text shaping. Rerun it when the title, the dates or the mark change. The French page uses the English card until it has its own.
 - Before launch: check previews in WhatsApp (Android and iOS), LinkedIn Post Inspector, Facebook Sharing Debugger.
 
 ## Sitemap and robots
 
-- `sitemap-index.xml` (pointing at `sitemap-0.xml`) with `xhtml:link` alternates for each language pair, generated at build by `@astrojs/sitemap`. It lists the Arabic and English pages; the root redirect is left out.
+- `sitemap-index.xml` (pointing at `sitemap-0.xml`) with `xhtml:link` alternates for each language pair, generated at build by `@astrojs/sitemap`. It lists the Arabic and English pages and the French call; the root redirect is left out. French is not an i18n locale of the plugin (it would pair `/fr/` with the home pages), so `serialize` in `astro.config.mjs` gives the three call-for-papers pages their `fr` alternate.
 - Because the site lives in a subfolder, `robots.txt` at `iul.edu.lb/robots.txt` belongs to the university, not us. Ask IUL IT (PRD O1) to add `Sitemap: https://iul.edu.lb/conferences/hai2027/sitemap-index.xml` to it, or submit the sitemap in IUL's Google Search Console.
 - Link to the conference from the IUL homepage and news posts (the strongest ranking signal available to us).
 

@@ -4,11 +4,11 @@ Status: approved direction 25 Nov 2026; revised mocks approved 26 Nov 2026 ([`do
 
 ## 1. Context
 
-The Islamic University of Lebanon (IUL) hosts the international peer-reviewed conference *Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility* on 18–19 March 2027 at its Wardaniyeh campus. The organizers are the Faculty of Letters and Humanities, the Faculty of Law, the Faculty of Political Science and Diplomacy, and the Tyre branch.
+The Islamic University of Lebanon (IUL) hosts the international peer-reviewed conference *Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility* on 17–18 March 2027 at the Islamic University of Lebanon complex, Wardaniyeh Branch. The organizers are the Faculty of Letters and Humanities, the Faculty of Law, the Faculty of Political, Administrative and Diplomatic Sciences, and the Tyre Branch.
 
-Paper submission, reviewing and accept/reject decisions run on **Microsoft CMT**. CMT is waiting for Microsoft's verification, so authors submit through a **Microsoft Forms** link until then. The website therefore has no backend, no login and no dashboards: it presents the conference and sends people to the right external system.
+Paper submission, reviewing and accept/reject decisions run on **Microsoft CMT** (`https://cmt3.research.microsoft.com/HAI2027`), and the site links authors straight to it. The website therefore has no backend, no login and no dashboards: it presents the conference and sends people to the right external system.
 
-A single-page demo already lives at `iul.edu.lb/wp-content/uploads/2026/11/iul-ai-humanity-conference-2027.html`. We are not bound by its design. Its content (the v4 draft, 24 Nov 2026) is the content source of truth.
+A single-page demo already lives at `iul.edu.lb/wp-content/uploads/2026/11/iul-ai-humanity-conference-2027.html`. We are not bound by its design. Its content (the v4 draft, 24 Nov 2026) was the content source until 8 Dec 2026; since then the administration's official conference page is (decision D11).
 
 The kickoff meeting (19 Nov 2026) also said the university wants to reuse this platform for future IUL conferences.
 
@@ -44,7 +44,7 @@ The kickoff meeting (19 Nov 2026) also said the university wants to reuse this p
 |---|---|---|---|
 | D1 | Site languages | Arabic (default) and English, complete. Plus **one French page**: *Appel à communications* (themes, rules, dates, submit link). Structure allows a full French locale later. | Papers are accepted in AR/FR/EN, so francophone researchers need the call in French. A full third locale triples every update for a three-person team; a half-translated French site would look worse than none. French text must come from the organizers. |
 | D2 | Attendee registration | In scope. A "Register to attend" page exists from launch with a "registration opens soon" state; it later links to a Microsoft Forms run by the organizers (feeds phase-2 QR check-in and certificates). | The organizers pointed at CSNet's *Registrations* page. HAI is free, so registration is for headcount, badges and certificates. The site never stores names. |
-| D3 | Submission link | Interim Microsoft Forms link now; CMT link later. One config value. | CMT awaits Microsoft verification. |
+| D3 | Submission link | Microsoft CMT, one config value (`links.submission`). The interim Microsoft Forms link and the switch between the two were removed on 8 Dec 2026, when the official page named the CMT address. | CMT is the official system; there is nothing left to switch to. |
 | D4 | Hosting target | `iul.edu.lb/conferences/hai2027/`, static files. Upload mechanism to be confirmed by IUL IT (open item O1). | The technical committee chair wants it under the university domain; `/conferences/` lets later conferences sit beside it. |
 | D5 | Who edits after launch | The web team, in the repo. Organizers send changes through the technical committee chair. | No CMS logins to secure; every change reviewed in a pull request. |
 | D6 | Pages at launch | Core call-for-papers set + Program, Keynotes and Partners as **visible "to be announced" pages**. | Chosen by B2 over auto-hidden pages. Trade-off: three placeholder pages make the site look less complete; mitigated by a designed state that says when each will be filled. |
@@ -52,6 +52,7 @@ The kickoff meeting (19 Nov 2026) also said the university wants to reuse this p
 | D8 | Visual direction | "Scholarly editorial" style tile and AR/EN homepage approved ("i like it"). Revised 26 Nov 2026 to the anti-slop rules (`docs/design/anti-slop-rules.md`); the 25 Nov mock is replaced by the mocks approved 26 Nov (`docs/design/mocks/`). | See [design-system.md](../design/design-system.md) and its mocks. |
 | D10 | Content of the single-file fallback (ADR 0006) | One file per language, `hai2027-ar.html` and `hai2027-en.html`: Home's opening and "Attending", then the full call for papers, the Submit sections and the key dates, joined by in-file links. The two files link to each other by file name. Home's question, themes and dates sections are left out, because the call and the dates that follow carry the same text. Nothing links to the other pages, which do not exist on WordPress: "Attending" loses its Venue links and the footer keeps only the contact address. Decided 2 Dec 2026 by B2, following the plan's recommendation (milestone 5). | The live demo already holds the whole call in both languages, so a Home-only file would take content offline. One language per file keeps one direction and one set of fonts per file. |
 | D9 | Relationship to IUL branding | Endorsed sub-brand: the conference keeps its own logo kit; IUL shows through the seal first in the header, the footer and the `iul.edu.lb` domain (the official strip was dropped on 26 Nov 2026 under rulebook V21). The palette is in the seal's blue family, not identical. | The organizer-approved logo gives the conference its own recognisable identity; the university's endorsement carries the trust. Details in design-system.md §1. |
+| D11 | Content source and the conference days | The administration's official conference page (8 Dec 2026, Arabic, English and French) is the source of truth for all content. Wherever the site differs from it, the page is right; where the page lacks something the site has (the verse, the article numbers), the site's text stays. This corrects the conference days from 18–19 March to **Wednesday–Thursday 17–18 March 2027** everywhere (`src/config/dates.ts`, content, JSON-LD, share cards, tests and docs). | The v4 draft was an older draft. The owner decided on 8 Dec 2026 that the official page wins every difference. |
 
 ## 6. Success criteria
 
@@ -80,7 +81,7 @@ flowchart TD
   C --> D{Fits a theme?}
   D -->|No| X[Leave or contact conferences@iul.edu.lb]
   D -->|Yes| S[Submit page: steps + what to prepare]
-  S --> L[Official form on forms.cloud.microsoft<br/>later CMT]
+  S --> L[Official submission site on cmt3.research.microsoft.com]
   F --> L
   H -->|submission block| L
 ```
@@ -131,11 +132,11 @@ The editor changes data, never markup: dates live in one file, links in one file
 | # | Item | Owner | Needed by |
 |---|---|---|---|
 | O1 | IUL IT: how files reach `iul.edu.lb/conferences/hai2027/` (SFTP folder? who holds credentials?), whether they can set HTTP headers (CSP `frame-ancestors`, HSTS), and whether they can add our sitemap to the university's `robots.txt` ([seo-and-social.md](../ux/seo-and-social.md)) | Web team to ask IT | 1 Dec 2026 |
-| O2 | French text of the *Appel à communications* | Organizers via the technical committee chair | 5 Dec 2026 |
+| O2 | French text of the *Appel à communications* | Resolved 8 Dec 2026: the official page has a French section; `/fr/` publishes it | Done |
 | O3 | Assets: (a) 6–10 landscape photos of the Wardaniyeh campus (exterior, main hall/theatre, a lecture hall), at least 2000 px wide, with permission to publish; (b) the IUL seal as vector (SVG, AI, EPS or PDF); (c) 5–10 photos of past IUL conferences (audience and stage); (d) partner and journal logos as vector when partners are confirmed | B2 to request | 3 Dec 2026 (a–c) |
-| O4 | Approved Latin spellings of committee names (the v4 English and the source index spell four names differently) | Organizers | Before launch |
-| O5 | v4 English mistranslation: one supreme committee member is listed as "Chair, Information Technology Committee"; the Arabic says اللجنة الإعلامية (**Media** Committee) | Organizers to confirm | Before launch |
-| O6 | Public phone number (v4: "not yet approved") | Organizers | Optional |
+| O4 | Approved Latin spellings of committee names (the v4 English and the source index spell four names differently) | Resolved 8 Dec 2026: roles and names as the official page writes them, in all three languages | Done |
+| O5 | v4 English mistranslation: one supreme committee member is listed as "Chair, Information Technology Committee"; the Arabic says اللجنة الإعلامية (**Media** Committee) | Resolved 8 Dec 2026: the official English page says "Chair, Media Committee" | Done |
+| O6 | Public phone number (v4: "not yet approved") | Resolved 8 Dec 2026: the official page lists three coordinator numbers, shown on Contact as `tel:` links | Done |
 | O7 | Attendee registration form (Microsoft Forms) and its privacy notice | Organizers | Before registration opens |
 | O8 | Full-paper guidelines and the program (11 Mar 2027) | Organizers | Per key dates |
 | O9 | Keynote speakers and partner institutions/journals | Organizers | When confirmed |

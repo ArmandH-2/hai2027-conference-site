@@ -19,9 +19,9 @@ Academics print calls for papers, annotate them and pin them on department board
 
 ## Verification
 
-Print to PDF from Chrome and Firefox (Windows) and Safari (iOS share → print) for AR, EN and FR. The Arabic call should fit in 4–5 A4 pages; check no theme splits across pages and every URL is complete.
+Print to PDF from Chrome and Firefox (Windows) and Safari (iOS share → print) for AR, EN and FR. The Arabic call should fit in 4–6 A4 pages; check no theme splits across pages and every URL is complete.
 
-`tests/e2e/print.spec.ts` checks what can be measured: the hidden screen furniture, every theme open, the closing addresses printed once, and the Arabic call at 4–5 A4 pages in Chromium's PDF. The rules live in `src/styles/print.css`; the dark theme is limited to screens in `tokens.css`, so a page printed from a dark-themed device is still black on white. Themes open through `::details-content` in CSS and, for browsers without it, a `beforeprint` listener in `src/scripts/themes.ts`.
+`tests/e2e/print.spec.ts` checks what can be measured: the hidden screen furniture, every theme open, the closing addresses printed once, and the Arabic call at 4–6 A4 pages in Chromium's PDF. The rules live in `src/styles/print.css`; the dark theme is limited to screens in `tokens.css`, so a page printed from a dark-themed device is still black on white. Themes open through `::details-content` in CSS and, for browsers without it, a `beforeprint` listener in `src/scripts/themes.ts`.
 
 ## Option for approval (not in scope until approved)
 

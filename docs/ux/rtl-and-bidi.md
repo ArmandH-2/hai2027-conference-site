@@ -24,9 +24,9 @@ Arabic is the default language and is written right to left (RTL). English and F
 ## Dates
 
 - One ISO date per milestone in the content file (`2027-01-12`); words are generated at build time.
-- **Arabic format:** `12 كانون الثاني (يناير) 2027`: day, Levantine month name, the pan-Arab month name in parentheses, year. Lebanese readers use the Syriac-derived names (كانون الثاني, شباط, آذار); readers from the Gulf and Egypt use يناير, فبراير, مارس. v4 already uses this double form. A two-day range: `18 و19 آذار (مارس) 2027`.
-- **English format:** `12 January 2027` (day month year, no ordinal, no weekday); range `18–19 March 2027`.
-- **French format:** `12 janvier 2027`; range `18–19 mars 2027`.
+- **Arabic format:** `12 كانون الثاني (يناير) 2027`: day, Levantine month name, the pan-Arab month name in parentheses, year. Lebanese readers use the Syriac-derived names (كانون الثاني, شباط, آذار); readers from the Gulf and Egypt use يناير, فبراير, مارس. v4 already uses this double form. A two-day range: `17 و18 آذار (مارس) 2027`.
+- **English format:** `12 January 2027` (day month year, no ordinal, no weekday); range `17–18 March 2027`.
+- **French format:** `12 janvier 2027`; range `17–18 mars 2027`.
 - Times: 24-hour (`14:30`), with "Beirut time (UTC+2)" stated once per page, since abroad participants present remotely.
 - Every rendered date is wrapped in `<time datetime="2027-01-12">`.
 - Implementation: a small formatter with the two Arabic month arrays (the `ar-LB` locale in `Intl.DateTimeFormat` returns only the Levantine names); `Intl` for English and French.

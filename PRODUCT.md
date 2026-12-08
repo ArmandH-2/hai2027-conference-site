@@ -24,7 +24,7 @@ Owner: [PRD §4](docs/product/prd.md#4-audiences).
 
 ## Product Purpose
 
-The public website of the international peer-reviewed conference *Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility* (Islamic University of Lebanon, 18–19 March 2027, Wardaniyeh campus). It presents the call for papers and sends people to the right external system. Success is abstracts submitted before the deadline, a conference that reads as credible, and author questions answered without email. Owner: [PRD §2](docs/product/prd.md#2-goals) and [§6](docs/product/prd.md#6-success-criteria).
+The public website of the international peer-reviewed conference *Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility* (Islamic University of Lebanon, 17–18 March 2027, Wardaniyeh Branch). It presents the call for papers and sends people to the right external system. Success is abstracts submitted before the deadline, a conference that reads as credible, and author questions answered without email. Owner: [PRD §2](docs/product/prd.md#2-goals) and [§6](docs/product/prd.md#6-success-criteria).
 
 ## Positioning
 
@@ -37,8 +37,8 @@ Visitors arrive from links shared in WhatsApp groups, email and university socia
 ## Capabilities and Constraints
 
 - Static pages only: no backend, login, forms, cookies, analytics or third-party requests. The site collects no personal data.
-- Arabic (default, right to left) and English are complete; one French call-for-papers page ships only when the organizers send the text.
-- Submission link switches from Microsoft Forms to CMT with one config value.
+- Arabic (default, right to left) and English are complete; one French call-for-papers page, from the official page's French section.
+- The submission link (Microsoft CMT) is one config value.
 - Pages without content yet (program, keynotes, partners, registration) show a designed "to be announced" state, never placeholder text.
 - Undecided, waiting on the organizers: [PRD open items O1–O11](docs/product/prd.md#8-open-items-owner-needed-by) (upload method, French text, photos and vector seal, Latin name spellings, phone, attendee form, guidelines, program, keynotes, partners, seal guidelines, announcing the official URL).
 

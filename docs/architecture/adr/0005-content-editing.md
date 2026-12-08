@@ -5,7 +5,7 @@
 
 ## Context
 
-After launch the content changes often until March 2027: the CMT link replaces the Forms link, the attendee form appears, the program, keynotes and partners arrive, dates may move. Changes come from the technical committee (not developers) through the technical committee chair. The owner decided the web team makes the edits (PRD D5).
+After launch the content changes often until March 2027: the attendee form appears, the program, keynotes and partners arrive, dates may move. Changes come from the technical committee (not developers) through the technical committee chair. The owner decided the web team makes the edits (PRD D5).
 
 ## Options
 
@@ -17,10 +17,10 @@ After launch the content changes often until March 2027: the CMT link replaces t
 
 Option 1.
 
-- `src/config/site.ts`: conference-wide facts, including **`submission.system`** (`forms` | `cmt`), the submission URL, the attendee registration URL (or `null` → "opens soon"), contact email.
-- `src/config/links.ts`: every external URL and the hostname allowlist.
+- `src/config/site.ts`: conference-wide facts, including the coordinators' phone numbers, the attendee registration URL (or `null` → "opens soon") and the contact email.
+- `src/config/links.ts`: every external URL (the CMT submission link among them) and the hostname allowlist.
 - `src/content/dates.yaml`: milestones as ISO dates; labels per locale.
-- `src/content/pages/{ar,en}/…`: page text, one file per page per language; `src/content/fr/call-for-papers.md`.
+- `src/content/pages/{ar,en}/…`: page text, one file per page per language; `src/content/pages/fr/call-for-papers.yaml` (the French call, same schema).
 - `src/content/people.yaml`: committees and (later) keynotes, with Arabic and Latin names.
 - `src/content/program.yaml`: sessions (March).
 
