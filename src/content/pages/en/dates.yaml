@@ -1,9 +1,9 @@
-# The note is from the official call (v4, 24 Nov 2026) #en-dates; the dates and their labels are in
+# From the administration's official conference page (8 Dec 2026), English section (key dates, the note under them); the dates and their labels are in
 # src/config/dates.ts and call-for-papers.yaml.
 page: dates
 title: "Key dates · HAI 2027"
 description: "Key dates of the HAI 2027 conference: abstract deadline, decisions, full papers, program and conference days."
-updated: "2026-12-02"
+updated: "2026-12-08"
 
 intro: "All deadlines are Beirut time (UTC+2)."
 note: "Review comments on full papers and deadlines for revised versions are sent to researchers directly. Journal publication dates follow each journal’s approved schedule."

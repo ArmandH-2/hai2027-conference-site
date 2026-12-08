@@ -17,7 +17,6 @@ for (const route of CONTENT_ROUTES) {
     const mail = footer.locator('a[href^="mailto:"]');
     await expect(mail).toHaveAttribute('href', `mailto:${site.contactEmail}`);
     await expect(mail.locator('bdi[lang="en"][dir="ltr"]')).toHaveText(site.contactEmail);
-    if (site.phone === null) await expect(footer.locator('a[href^="tel:"]')).toHaveCount(0);
 
     // The site map is the no-JS navigation: it holds a link to every page of this locale.
     const map = page.locator('nav#site-map');

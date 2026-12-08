@@ -1,14 +1,15 @@
 ---
 import { milestones } from '../config/dates';
-import { submissionUrl } from '../config/site';
+import { links } from '../config/links';
 import { t } from '../i18n';
+import type { Locale } from '../lib/dates';
 import { pagePath } from '../lib/routes';
 import { panelState, type PanelState } from '../lib/schedule';
 import ExternalAction from './ExternalAction.astro';
 import LocalDate from './LocalDate.astro';
 
 interface Props {
-  locale: 'ar' | 'en';
+  locale: Locale;
   /**
    * How the sticky submit bar treats this block (src/scripts/submit-bar.ts): `lead` keeps the bar away until the
    * block has scrolled away; `none` is for a copy the bar ignores (the side column on wide screens).
@@ -16,9 +17,12 @@ interface Props {
   watch?: 'lead' | 'none';
   /** Smaller padding, for the side column. */
   compact?: boolean;
-  /** The text link before the conference, when the block sits on the call itself (which it would otherwise link to). */
-  link?: { href: string; label: string };
-  /** False where the Program page does not exist beside the block (the single-file fallback, ADR 0006). */
+  /**
+   * The text link before the conference, when the block sits on the call itself (which it would otherwise link to).
+   * The French call has neither this nor the call link: the site has no other French page.
+   */
+  link?: { href: string; label: string } | undefined;
+  /** False where the Program page does not exist beside the block (the single-file fallback, ADR 0006, and French). */
   programLink?: boolean;
 }
 
@@ -43,8 +47,8 @@ const builtState = panelState(new Date(), milestones);
 const pieces = (template: string) => template.split(/\{(date|decision)\}/);
 
 // Until the conference, the call is what authors read next; from then on, the program, where there is one.
-const program = programLink ? { href: pagePath(locale, 'program'), label: ui.panel.program } : null;
-const call = link ?? { href: pagePath(locale, 'call-for-papers'), label: ui.submit.readCall };
+const program = programLink && locale !== 'fr' ? { href: pagePath(locale, 'program'), label: ui.panel.program } : null;
+const call = locale === 'fr' ? null : (link ?? { href: pagePath(locale, 'call-for-papers'), label: t(locale).submit.readCall });
 const nextRead = (state: PanelState) => (state === 'program' || state === 'past' ? program : call);
 ---
 
@@ -76,7 +80,7 @@ const nextRead = (state: PanelState) => (state === 'program' || state === 'past'
             />
           )}
         </p>
-        {state === 'open' && <ExternalAction href={submissionUrl()} label={ui.submit.action} variant="on-navy" />}
+        {state === 'open' && <ExternalAction href={links.submission} label={ui.submit.action} variant="on-navy" />}
         {nextRead(state) && <a href={nextRead(state)?.href}>{nextRead(state)?.label}</a>}
       </div>
     ))

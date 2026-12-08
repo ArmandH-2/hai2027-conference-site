@@ -1,17 +1,18 @@
-# Copied from the official call (v4, 24 Nov 2026), sections #en-intro (with the verse), #en-problem, #en-themes, #en-conditions, #en-abstract,
-# #en-fees, #en-dates.
+# Copied from the administration's official conference page (8 Dec 2026), English section. The verse and the article
+# numbers are not on that page; they stay from the earlier draft (v4, 24 Nov 2026).
 page: call-for-papers
 title: "Call for papers · HAI 2027 Conference"
 description: "Call for papers: Humanity in the Age of Artificial Intelligence"
-updated: "2026-12-02"
+updated: "2026-12-08"
 
-summary: "{date}, Islamic University of Lebanon, Wardaniyeh. Abstracts are due by {deadline} (Beirut time)."
+summary: "{date}, Islamic University of Lebanon complex, Wardaniyeh Branch. Abstracts are due by {deadline} (Beirut time)."
 
 invitation:
   heading: "Invitation and preamble"
   paragraphs:
-    - "The Faculty of Letters and Humanities, the Faculty of Law, the Faculty of Political Science and Diplomacy, and the Tyre Branch of the Islamic University of Lebanon are organizing a refereed international scientific conference titled “Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility.”"
-    - "The Islamic University of Lebanon invites researchers, academics and experts from Lebanon, the Arab world and beyond to contribute their research and join a scholarly dialogue on the transformation of knowledge and human responsibility in the age of artificial intelligence. Local, Arab and international universities are also invited to collaborate in producing the conference, making it an international venue for cultural, intellectual and scientific exchange."
+    - "The Faculty of Letters and Humanities, the Faculty of Law, the Faculty of Political, Administrative and Diplomatic Sciences, and the Tyre Branch of the Islamic University of Lebanon are organizing a refereed international scientific conference titled “Humanity in the Age of Artificial Intelligence: Transformations of Knowledge and Challenges of Responsibility,” to be held on Wednesday and Thursday, {date}, at the Islamic University of Lebanon complex, Wardaniyeh Branch."
+    - "The Islamic University of Lebanon invites researchers, academics and experts from Lebanon, the Arab world and beyond to contribute their research and join a scholarly dialogue on the transformation of knowledge and human responsibility in the age of artificial intelligence."
+    - "The University also invites Lebanese, Arab and international universities and research centers to join the conference as academic partners, fostering the exchange of expertise and the development of research cooperation among participating institutions."
 preamble:
   heading: "Preamble"
   paragraphs:
@@ -62,8 +63,9 @@ themes:
       - "Philosophy of knowledge: truth, understanding and authorship in the era of generative models."
       - "Digital humanities and computational methods in literature, linguistics, history and the social sciences."
       - "History, archives and collective memory in the digital environment."
-      - "Geography and space: GIS, remote sensing, planning, the environment and crisis management."
+      - "Applications of artificial intelligence in spatial analysis and crisis management."
       - "Disinformation, deepfakes and the reliability of sources."
+      - "Computational linguistics, automatic processing of Arabic and linguistic diglossia."
       - "Qualitative and quantitative research methods in light of automated analysis and generation tools."
   - id: 3
     title: "Theme 3: Values and identity in the digital environment"
@@ -71,7 +73,6 @@ themes:
       - "Human dignity and the ethics of interacting with intelligent systems."
       - "The psychological and social effects of artificial intelligence."
       - "Literature and criticism: generated text, the author and originality."
-      - "Computational linguistics, automatic processing of Arabic and linguistic diglossia."
       - "Machine translation, professional ethics and the future of the translator."
       - "Mental health, conversational assistants and “artificial companionship,” and the effect on attention and thinking."
       - "Youth, family, the digital divide and social change."
@@ -79,26 +80,23 @@ themes:
       - "Digital citizenship in light of humanist thought."
       - "Arab and Islamic Renaissance and humanist thought, including the thought of Imam Musa al-Sadr, and its relation to the human being and knowledge."
   - id: 4
-    title: "Theme 4: Protecting rights and governing artificial intelligence"
+    title: "Theme 4: Artificial intelligence and legal transformations"
     topics:
-      - "Legislative frameworks and legal liability."
-      - "Protecting privacy and personal data."
-      - "Intellectual property in generated content."
-      - "Civil and criminal liability for harm caused by intelligent systems, cybercrime and digital evidence."
-      - "AI, the judiciary and arbitration: predictive justice and fair-trial guarantees."
-      - "Smart contracts, e-commerce and consumer rights."
-      - "Labor law and workers’ rights under automation."
-      - "Human rights and algorithmic non-discrimination."
-      - "Accountability for algorithmic decisions."
+      - "AI and legal liability: civil and criminal dimensions, and the principle of legality."
+      - "AI and the protection of fundamental rights and freedoms: privacy, equality and legal safeguards."
+      - "AI and the judiciary: fair-trial guarantees, rights of the defense and evidence, and the probative value of digital evidence."
+      - "AI and the transformation of the legal professions: advocacy, legal consulting and professional ethics."
+      - "AI and intellectual property: protecting creativity."
+      - "AI and its impact on contracts: employment and consumer contracts."
   - id: 5
-    title: "Theme 5: Artificial intelligence, international relations and diplomacy"
+    title: "Theme 5: Artificial intelligence and political and strategic transformations"
     topics:
-      - "Public policy and digital sovereignty."
-      - "Algorithms, public opinion, political participation and elections."
-      - "Digital diplomacy, negotiation and crisis analysis."
-      - "Global AI governance, international competition, and the position of Arab and developing countries."
-      - "Cybersecurity, information warfare, international humanitarian law and autonomous weapons."
-      - "Public administration and smart government."
+      - "AI and the reshaping of power balances in the international system: shifts in the international order, balances of power, strategic competition and digital sovereignty."
+      - "AI and international diplomacy: decision-making, negotiation and crisis management."
+      - "AI and its influence on political processes: public opinion, elections and democratic transitions."
+      - "AI and modern warfare: military and strategic transformations, and international security challenges."
+      - "AI and cybersecurity: information warfare, and national and international challenges."
+      - "AI, public policy and smart government: developing public administration, transparency and accountability."
   - id: 6
     title: "Theme 6: The university’s social responsibility in the age of artificial intelligence"
     topics:

@@ -1,11 +1,11 @@
 ---
 // Small muted line at the end of the main content (page-specs, shared states): skippable metadata (rulebook V16).
 import { t } from '../i18n';
-import type { SiteLocale } from '../lib/routes';
+import type { Locale } from '../lib/dates';
 import LocalDate from './LocalDate.astro';
 
 interface Props {
-  locale: SiteLocale;
+  locale: Locale;
   iso: string;
 }
 

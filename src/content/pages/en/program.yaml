@@ -1,5 +1,5 @@
 # The page's copy is in the UI strings (src/i18n) and src/config/site.ts.
 page: program
 title: "Program · HAI 2027"
-description: "The scientific program of the HAI 2027 conference, 18–19 March 2027, is published on 11 March 2027."
-updated: "2026-12-02"
+description: "The scientific program of the HAI 2027 conference, 17–18 March 2027, is published on 11 March 2027."
+updated: "2026-12-08"

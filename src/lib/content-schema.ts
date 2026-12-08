@@ -1,6 +1,6 @@
-// Schemas of the page content files (src/content/pages/{ar,en}/*.yaml) and the check that the two languages
-// carry the same pages and the same themes. The files are copied from the official call (v4), so the schemas
-// pin the shapes and counts that copying could get wrong.
+// Schemas of the page content files (src/content/pages/{ar,en}/*.yaml, plus fr/call-for-papers.yaml) and the check
+// that the languages carry the same pages and the same themes. The files are copied from the administration's
+// official conference page, so the schemas pin the shapes and counts that copying could get wrong.
 import { z } from 'astro/zod';
 import { KEY_DATE_IDS } from '../config/dates';
 
@@ -64,10 +64,13 @@ const callForPapersSchema = z.strictObject({
   ...meta,
   /** One line under the H1: {date} is the conference days, {deadline} the abstract deadline. */
   summary: text.includes('{date}').includes('{deadline}'),
-  invitation: z.strictObject({ heading: text, paragraphs: z.array(text).length(2) }),
+  invitation: z.strictObject({ heading: text, paragraphs: z.array(text).length(3) }),
   preamble: z.strictObject({ heading: text, paragraphs: z.array(text).length(3) }),
-  /** Al-Mutanabbi's verse: the two hemistichs in Arabic, then the English translation (English page only). */
-  verse: z.strictObject({ hemistichs: z.tuple([text, text]), translation: text.optional(), attribution: text }),
+  /**
+   * Al-Mutanabbi's verse: the two hemistichs in Arabic, then the English translation (English page only). The official
+   * French section has no verse, so the French page has none.
+   */
+  verse: z.strictObject({ hemistichs: z.tuple([text, text]), translation: text.optional(), attribution: text }).optional(),
   headings: z.strictObject({
     question: text,
     objectives: text,
@@ -78,8 +81,8 @@ const callForPapersSchema = z.strictObject({
     feesList: text,
     review: text,
   }),
-  /** Label of the text link from the closing call to action to the Submit page. */
-  submitPageLink: text,
+  /** Label of the text link from the closing call to action to the Submit page; the French page has no Submit page. */
+  submitPageLink: text.optional(),
   question: text,
   themes: z
     .array(themeSchema)
@@ -101,6 +104,8 @@ const callForPapersSchema = z.strictObject({
   }),
   /** The label of every key date, by milestone id; the dates themselves are in src/config/dates.ts. */
   dateLabels: z.strictObject(Object.fromEntries(KEY_DATE_IDS.map((id) => [id, text])) as Record<(typeof KEY_DATE_IDS)[number], typeof text>),
+  /** Only the French page, which has no Key dates page of its own: the heading and the note under the table. */
+  datesSection: z.strictObject({ heading: text, note: text }).optional(),
 });
 
 const submitSchema = z.strictObject({
@@ -111,14 +116,12 @@ const submitSchema = z.strictObject({
   before: section,
   steps: z.strictObject({
     heading: text,
-    /** The one step that is not obvious while Microsoft Forms is the channel. */
-    forms: text,
-    /** The exact sequence on Microsoft CMT (v4 §cmt-requirements). */
+    /** The exact sequence on Microsoft CMT, as the official page gives it. */
     cmt: z.array(text).length(5),
   }),
   data: section,
   fullPaper: section,
-  /** Microsoft's own English wording, required while CMT is used; shown in English on both languages. */
+  /** Microsoft's own English wording, required because the conference uses CMT; shown in English on both languages. */
   cmtAcknowledgment: z.strictObject({ heading: text, text }),
 });
 
@@ -129,10 +132,21 @@ const datesSchema = z.strictObject({
   note: text,
 });
 
-/** Pages whose copy is all in the UI strings and config today (to-be-announced states, the contact address). */
+/** Pages whose copy is all in the UI strings and config today (the to-be-announced states). */
 const metaOnlySchema = z.strictObject({
-  page: z.enum(['program', 'keynotes', 'contact']),
+  page: z.enum(['program', 'keynotes']),
   ...meta,
+});
+
+const contactSchema = z.strictObject({
+  page: z.literal('contact'),
+  ...meta,
+  heading: text,
+  /**
+   * The coordinators as the official page lists them, each line up to its phone number, which follows from
+   * site.coordinatorPhones (src/config/site.ts) in the same order.
+   */
+  coordinators: z.array(text).length(3),
 });
 
 const committeesSchema = z.strictObject({
@@ -177,6 +191,7 @@ export const pageSchema = z.discriminatedUnion('page', [
   submitSchema,
   datesSchema,
   metaOnlySchema,
+  contactSchema,
   committeesSchema,
   partnersSchema,
   venueSchema,
@@ -189,24 +204,30 @@ export type CallForPapersContent = z.infer<typeof callForPapersSchema>;
 export type SubmitContent = z.infer<typeof submitSchema>;
 export type DatesContent = z.infer<typeof datesSchema>;
 export type MetaOnlyContent = z.infer<typeof metaOnlySchema>;
+export type ContactContent = z.infer<typeof contactSchema>;
 export type CommitteesContent = z.infer<typeof committeesSchema>;
 export type PartnersContent = z.infer<typeof partnersSchema>;
 export type VenueContent = z.infer<typeof venueSchema>;
 export type AttendContent = z.infer<typeof attendSchema>;
 
 const LOCALES = ['ar', 'en'] as const;
+/** French exists only as the call for papers (PRD O2). */
+const FRENCH_PAGE = 'call-for-papers';
+
+const themeShape = (data: CallForPapersContent) => data.themes.map((theme) => `${theme.id}:${theme.topics.length}`).join(' ');
 
 /**
- * Problems that would make the Arabic and English sites differ: a page in one language only, or themes whose
- * ids or sub-topic counts do not match. `entries` are content entries with ids such as "ar/home".
+ * Problems that would make the languages differ: a page in one language only, or themes whose ids or sub-topic
+ * counts do not match. `entries` are content entries with ids such as "ar/home". French is held to the Arabic
+ * themes, since it has no other page to compare.
  */
 export function parityProblems(entries: readonly { id: string; data: PageContent }[]): string[] {
   const problems: string[] = [];
-  const byLocale = new Map<string, Map<string, PageContent>>(LOCALES.map((locale) => [locale, new Map()]));
+  const byLocale = new Map<string, Map<string, PageContent>>([...LOCALES, 'fr'].map((locale) => [locale, new Map()]));
   for (const { id, data } of entries) {
     const [locale, ...rest] = id.split('/');
     const pages = byLocale.get(locale ?? '');
-    if (!pages || rest.join('/') !== data.page) {
+    if (!pages || rest.join('/') !== data.page || (locale === 'fr' && data.page !== FRENCH_PAGE)) {
       problems.push(`${id}: expected pages/{ar,en}/${data.page}.yaml`);
       continue;
     }
@@ -221,11 +242,15 @@ export function parityProblems(entries: readonly { id: string; data: PageContent
       continue;
     }
     if (arPage.page === 'call-for-papers' && enPage.page === 'call-for-papers') {
-      const shape = (data: CallForPapersContent) => data.themes.map((theme) => `${theme.id}:${theme.topics.length}`).join(' ');
-      if (shape(arPage) !== shape(enPage)) {
-        problems.push(`call-for-papers: themes differ (ar ${shape(arPage)}; en ${shape(enPage)})`);
+      if (themeShape(arPage) !== themeShape(enPage)) {
+        problems.push(`call-for-papers: themes differ (ar ${themeShape(arPage)}; en ${themeShape(enPage)})`);
       }
     }
+  }
+
+  const [arCall, frCall] = [ar!.get(FRENCH_PAGE), byLocale.get('fr')!.get(FRENCH_PAGE)];
+  if (arCall?.page === 'call-for-papers' && frCall?.page === 'call-for-papers' && themeShape(arCall) !== themeShape(frCall)) {
+    problems.push(`call-for-papers: themes differ (ar ${themeShape(arCall)}; fr ${themeShape(frCall)})`);
   }
   return problems;
 }

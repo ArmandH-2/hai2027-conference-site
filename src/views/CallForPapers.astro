@@ -1,26 +1,32 @@
 ---
 // Call for papers (docs/ux/page-specs.md): the complete, printable call. Long-form reading column; from 960 px a side
-// column keeps the deadline and the section list in reach.
+// column keeps the deadline and the section list in reach. The French call (PRD O2) is this page in French: it has
+// no Submit page to link to, and it carries the key dates itself, since the site has no French Key dates page.
+import DatesTable from '../components/DatesTable.astro';
 import ExternalAction from '../components/ExternalAction.astro';
 import LocalDate from '../components/LocalDate.astro';
 import SubmissionBlock from '../components/SubmissionBlock.astro';
 import CallSections from '../components/sections/CallSections.astro';
 import { milestones } from '../config/dates';
-import { submissionUrl } from '../config/site';
+import { links } from '../config/links';
 import { t } from '../i18n';
 import ContentPage from '../layouts/ContentPage.astro';
 import { pageContent } from '../lib/content';
-import { pagePath, type SiteLocale } from '../lib/routes';
+import type { Locale } from '../lib/dates';
+import { FR_PATH, pagePath } from '../lib/routes';
 import { isShown } from '../lib/schedule';
 
 interface Props {
-  locale: SiteLocale;
+  locale: Locale;
 }
 
 const { locale } = Astro.props;
 const ui = t(locale);
 const call = await pageContent(locale, 'call-for-papers');
 const { headings } = call;
+// The links to the site's own pages; the French call has no twin of them.
+const submitPage = locale === 'fr' || !call.submitPageLink ? null : { href: pagePath(locale, 'submit'), label: call.submitPageLink };
+const homePath = locale === 'fr' ? FR_PATH : pagePath(locale, 'home');
 // "… {date} … {deadline} …" in either order: text at even indexes, placeholder names at odd ones.
 const summary = call.summary.split(/\{(date|deadline)\}/);
 
@@ -37,6 +43,7 @@ const sections = [
   { id: 'conditions', label: headings.conditions },
   { id: 'abstract', label: headings.abstract },
   { id: 'fees', label: headings.fees },
+  ...(call.datesSection ? [{ id: 'dates', label: call.datesSection.heading }] : []),
 ];
 ---
 
@@ -58,6 +65,15 @@ const sections = [
   <div class="call">
     <div class="call__body">
       <CallSections locale={locale} />
+      {
+        call.datesSection && (
+          <section class="section" aria-labelledby="dates">
+            <h2 id="dates">{call.datesSection.heading}</h2>
+            <DatesTable locale={locale} labels={call.dateLabels} />
+            <p>{call.datesSection.note}</p>
+          </section>
+        )
+      }
     </div>
 
     <aside class="call__aside">
@@ -66,7 +82,7 @@ const sections = [
           locale={locale}
           watch="none"
           compact
-          link={{ href: pagePath(locale, 'submit'), label: call.submitPageLink }}
+          link={submitPage ?? undefined}
         />
         <nav aria-labelledby="on-this-page">
           <h2 id="on-this-page" class="call__toc-heading">{ui.onThisPage}</h2>
@@ -91,13 +107,13 @@ const sections = [
     data-show-until={milestones.abstractDeadline}
     hidden={!isShown(new Date(), null, milestones.abstractDeadline)}
   >
-    <ExternalAction href={submissionUrl()} label={ui.submit.action} variant="primary" />
-    <a href={pagePath(locale, 'submit')}>{call.submitPageLink}</a>
+    <ExternalAction href={links.submission} label={ui.submit.action} variant="primary" />
+    {submitPage && <a href={submitPage.href}>{submitPage.label}</a>}
   </div>
 
   <div class="print-only call__print">
-    <p>{ui.print.submitAt} <a href={submissionUrl()} rel="noreferrer" dir="ltr">{submissionUrl()}</a></p>
-    <p>{ui.print.website} <a href={pagePath(locale, 'home')} dir="ltr">{websiteLabel}</a></p>
+    <p>{ui.print.submitAt} <a href={links.submission} rel="noreferrer" dir="ltr">{links.submission}</a></p>
+    <p>{ui.print.website} <a href={homePath} dir="ltr">{websiteLabel}</a></p>
   </div>
 </ContentPage>
 

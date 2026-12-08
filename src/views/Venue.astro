@@ -2,7 +2,7 @@
 // Venue and travel (docs/ux/page-specs.md): where to go, how to get there, who may take part remotely (#remote, linked
 // from Home and the navigation), and who pays for travel. A map link, never an embed (no third-party requests).
 import ExternalAction from '../components/ExternalAction.astro';
-import LocalDate from '../components/LocalDate.astro';
+import DatedText from '../components/DatedText.astro';
 import { links } from '../config/links';
 import { site } from '../config/site';
 import ContentPage from '../layouts/ContentPage.astro';
@@ -18,13 +18,12 @@ const venue = await pageContent(locale, 'venue');
 const home = await pageContent(locale, 'home');
 const call = await pageContent(locale, 'call-for-papers');
 const { start, end } = site.conference;
-const [beforeDate, afterDate] = home.attending.inPerson.split('{date}');
 ---
 
 <ContentPage locale={locale} page="venue" meta={venue}>
   <section class="section" aria-labelledby="venue">
     <h2 id="venue">{venue.venue.heading}</h2>
-    <p>{beforeDate}<LocalDate locale={locale} iso={start} end={end} rangeStyle="pair" />{afterDate}</p>
+    <p><DatedText locale={locale} text={home.attending.inPerson} iso={start} end={end} /></p>
   </section>
 
   <section class="section" aria-labelledby="getting-there">

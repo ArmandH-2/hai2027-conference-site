@@ -1,15 +1,15 @@
-# From the official call (v4, 24 Nov 2026) #en-intro, #en-participation and the hero patronage line, set as in the
-# approved Home mock. The question, themes, dates and publication notice come from call-for-papers.yaml.
+# From the administration's official conference page (8 Dec 2026), English section (hero and attending lines). The question, themes, dates and
+# publication notice come from call-for-papers.yaml.
 page: home
 title: "Humanity in the Age of Artificial Intelligence · IUL 2027"
-description: "A refereed international conference at the Islamic University of Lebanon, Wardaniyeh: themes, key dates and abstract submission."
-updated: "2026-11-24"
+description: "A refereed international conference at the Islamic University of Lebanon complex, Wardaniyeh Branch: themes, key dates and abstract submission."
+updated: "2026-12-08"
 
 hero:
-  organizers: "The Faculty of Letters and Humanities, the Faculty of Law, the Faculty of Political Science and Diplomacy, and the Tyre Branch of the Islamic University of Lebanon are organizing a refereed international scientific conference, under the patronage of His Excellency the President of the Islamic University of Lebanon, Prof. Hassan Lakiss."
+  organizers: "The Faculty of Letters and Humanities, the Faculty of Law, the Faculty of Political, Administrative and Diplomatic Sciences, and the Tyre Branch of the Islamic University of Lebanon are organizing a refereed international scientific conference, under the patronage of His Excellency the President of the Islamic University of Lebanon, Prof. Hassan Lakiss."
   facts:
     date: "Date"
-    venue: { term: "Venue", value: "Islamic University of Lebanon, Wardaniyeh Campus" }
+    venue: { term: "Venue", value: "Islamic University of Lebanon complex, Wardaniyeh Branch" }
     fees: "Fees"
     languages: { term: "Paper languages", value: "Arabic, French and English" }
 
@@ -27,7 +27,7 @@ dates:
 
 attending:
   heading: "Attending"
-  inPerson: "The conference is held in person at the Main Campus of the Islamic University of Lebanon, Wardaniyeh, on {date}."
+  inPerson: "The conference is held in person at the Islamic University of Lebanon complex, Wardaniyeh Branch, on Wednesday and Thursday, {date}."
   venueLink: { label: "Venue and travel" }
   remote: "Remote participation via Zoom is available exclusively to researchers based outside Lebanon, under technical and organizational arrangements that will be communicated to them later."
   remoteLink: { label: "Remote participation rules", hash: "remote" }

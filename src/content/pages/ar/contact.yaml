@@ -1,5 +1,11 @@
-# The page's copy is in the UI strings (src/i18n) and src/config/site.ts.
+# From the administration's official conference page (8 Dec 2026), Arabic section (inquiries and coordination). The phone numbers are in src/config/site.ts.
 page: contact
 title: "تواصل معنا · مؤتمر الإنسانية في عصر الذكاء الاصطناعي"
 description: "التواصل مع منظّمي مؤتمر الإنسانية في عصر الذكاء الاصطناعي في الجامعة الإسلامية في لبنان."
-updated: "2026-12-02"
+updated: "2026-12-08"
+
+heading: "للاستفسار والتنسيق"
+coordinators:
+  - "منسّق المؤتمر: د. غسان جابر – مدير فرع صور:"
+  - "د. علي عبدو – كلية الحقوق وكلية العلوم السياسية:"
+  - "أ. رنا ناصر الدين – كلية الآداب والعلوم الإنسانية:"

@@ -24,6 +24,19 @@ describe('isAllowedUrl', () => {
     ['https://forms.cloud.microsoft:443/r/x', true],
     ['mailto:conferences@iul.edu.lb,other@evil.example', false],
     ['mailto:conferences%40iul.edu.lb', false],
+    ['tel:+9613729531', true],
+    ['tel:+96176041200', true],
+    ['tel:+96181011202', true],
+    ['tel:03729531', false],
+    ['tel:+14155550123', false],
+    ['tel:+9613729531;ext=1', false],
+    ['tel:+9613729531,,1', false],
+    ['tel:+9613729531?x=1', false],
+    ['tel:+9613729531#x', false],
+    ['tel:+961 3 729 531', false],
+    ['tel:+961372953a', false],
+    ['tel:+961123456', false],
+    ['tel:+96112345678901', false],
   ])('isAllowedUrl(%s) is %s', (u, ok) => expect(isAllowedUrl(u, A)).toBe(ok));
 });
 

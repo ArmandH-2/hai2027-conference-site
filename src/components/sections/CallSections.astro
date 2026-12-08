@@ -5,11 +5,13 @@ import LegalArticles from '../LegalArticles.astro';
 import Notice from '../Notice.astro';
 import ThemeList from '../ThemeList.astro';
 import Verse from '../Verse.astro';
+import DatedText from '../DatedText.astro';
+import { site } from '../../config/site';
 import { pageContent } from '../../lib/content';
-import type { SiteLocale } from '../../lib/routes';
+import type { Locale } from '../../lib/dates';
 
 interface Props {
-  locale: SiteLocale;
+  locale: Locale;
   /** The sections' heading level; their subheadings take the next one. */
   level?: 2 | 3;
 }
@@ -17,16 +19,17 @@ interface Props {
 const { locale, level = 2 } = Astro.props;
 const call = await pageContent(locale, 'call-for-papers');
 const { headings } = call;
+const { start, end } = site.conference;
 const H = `h${level}` as 'h2' | 'h3';
 const Sub = `h${level + 1}` as 'h3' | 'h4';
 ---
 
 <section class="section" aria-labelledby="invitation">
   <H id="invitation">{call.invitation.heading}</H>
-  {call.invitation.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  {call.invitation.paragraphs.map((paragraph) => <p><DatedText locale={locale} text={paragraph} iso={start} end={end} /></p>)}
   <Sub>{call.preamble.heading}</Sub>
   {call.preamble.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-  <Verse {...call.verse} />
+  {call.verse && <Verse {...call.verse} />}
 </section>
 
 <section class="section" aria-labelledby="question">

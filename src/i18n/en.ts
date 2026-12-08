@@ -49,7 +49,7 @@ export const en = {
   },
   footer: {
     aboutTitle: '{title}',
-    aboutPlace: 'Islamic University of Lebanon, Wardaniyeh, {dates}',
+    aboutPlace: 'Islamic University of Lebanon complex, Wardaniyeh Branch, {dates}',
     siteMap: 'Site map',
     contact: 'Contact',
     tagline: 'Knowledge renewed, humanity leading',

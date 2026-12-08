@@ -7,7 +7,7 @@ const theme = (id: number, topics: number) => ({ id, title: `Theme ${id}`, topic
 const cfp = (topicCounts: number[]) =>
   ({ page: 'call-for-papers', themes: topicCounts.map((n, i) => theme(i + 1, n)) }) as unknown as PageContent;
 const home = { page: 'home' } as PageContent;
-const official = [7, 6, 10, 9, 6, 5];
+const official = [7, 7, 9, 6, 6, 5];
 
 const site = [
   { id: 'ar/home', data: home },
@@ -26,15 +26,25 @@ describe('content parity', () => {
   });
 
   it('reports themes whose sub-topic counts differ between languages', () => {
-    const changed = site.map((e) => (e.id === 'en/call-for-papers' ? { ...e, data: cfp([7, 6, 9, 9, 6, 5]) } : e));
+    const changed = site.map((e) => (e.id === 'en/call-for-papers' ? { ...e, data: cfp([7, 7, 8, 6, 6, 5]) } : e));
     expect(parityProblems(changed)).toEqual([
-      'call-for-papers: themes differ (ar 1:7 2:6 3:10 4:9 5:6 6:5; en 1:7 2:6 3:9 4:9 5:6 6:5)',
+      'call-for-papers: themes differ (ar 1:7 2:7 3:9 4:6 5:6 6:5; en 1:7 2:7 3:8 4:6 5:6 6:5)',
     ]);
   });
 
   it('reports themes missing from one language', () => {
     const changed = site.map((e) => (e.id === 'ar/call-for-papers' ? { ...e, data: cfp(official.slice(0, 5)) } : e));
     expect(parityProblems(changed)).toHaveLength(1);
+  });
+
+  it('accepts a French call for papers with the same themes', () => {
+    expect(parityProblems([...site, { id: 'fr/call-for-papers', data: cfp(official) }])).toEqual([]);
+  });
+
+  it('reports French themes that differ from the Arabic ones', () => {
+    expect(parityProblems([...site, { id: 'fr/call-for-papers', data: cfp([7, 7, 9, 6, 5, 5]) }])).toEqual([
+      'call-for-papers: themes differ (ar 1:7 2:7 3:9 4:6 5:6 6:5; fr 1:7 2:7 3:9 4:6 5:5 6:5)',
+    ]);
   });
 
   it('reports a file whose name or folder does not match its page', () => {

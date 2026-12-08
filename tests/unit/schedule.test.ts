@@ -6,7 +6,7 @@ const m = {
   abstractDeadline: '2027-01-12',
   decision: '2027-01-25',
   fullPaperDeadline: '2027-03-01',
-  conferenceEnd: '2027-03-19',
+  conferenceEnd: '2027-03-18',
 };
 
 describe('beirutToday', () => {
@@ -41,8 +41,8 @@ describe('panelState', () => {
     ['2027-01-26T08:00:00Z', 'full-paper'],
     ['2027-03-01T10:00:00Z', 'full-paper'],
     ['2027-03-02T08:00:00Z', 'program'],
-    ['2027-03-19T10:00:00Z', 'program'],
-    ['2027-03-20T08:00:00Z', 'past'],
+    ['2027-03-18T10:00:00Z', 'program'],
+    ['2027-03-19T08:00:00Z', 'past'],
   ] as const)('at %s is %s', (now, expected) => {
     expect(panelState(new Date(now), m)).toBe(expected);
   });
@@ -71,10 +71,10 @@ describe('nextWindows', () => {
     expect(nextOn('2026-12-01T10:00:00Z')).toEqual(['abstract-deadline']);
     expect(nextOn('2027-01-12T20:00:00Z')).toEqual(['abstract-deadline']);
     expect(nextOn('2027-01-13T08:00:00Z')).toEqual(['decision']);
-    expect(nextOn('2027-03-19T10:00:00Z')).toEqual(['conference']);
+    expect(nextOn('2027-03-18T10:00:00Z')).toEqual(['conference']);
   });
 
   it('marks none once the conference is over', () => {
-    expect(nextOn('2027-03-20T08:00:00Z')).toEqual([]);
+    expect(nextOn('2027-03-19T08:00:00Z')).toEqual([]);
   });
 });
