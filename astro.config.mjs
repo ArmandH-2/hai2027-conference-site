@@ -26,9 +26,19 @@ const siteCsp = {
   ],
 };
 
+const site = 'https://iul.edu.lb';
+const base = '/conferences/hai2027/';
+
+/** The call for papers in each language, for the sitemap: the same set every hreflang list carries. */
+const callForPapers = [
+  { lang: 'ar', path: 'ar/call-for-papers/' },
+  { lang: 'en', path: 'en/call-for-papers/' },
+  { lang: 'fr', path: 'fr/' },
+].map(({ lang, path }) => ({ lang, url: new URL(base + path, site).href }));
+
 export default defineConfig({
-  site: 'https://iul.edu.lb',
-  base: '/conferences/hai2027/',
+  site,
+  base,
   output: 'static',
   outDir: single ? './dist-single/build' : './dist',
   trailingSlash: single ? 'ignore' : 'always',
@@ -45,14 +55,16 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   security: { csp: single ? false : siteCsp },
   // sitemap-index.xml and sitemap-0.xml, each page with its language twins as xhtml:link alternates
-  // (docs/ux/seo-and-social.md). Only the pages under ar/ and en/: the root page redirects and the 404 has no address.
-  // The French call (FR_PUBLISHED in src/lib/routes.ts) joins both lists when it is published.
+  // (docs/ux/seo-and-social.md). Only the pages under ar/, en/ and fr/: the root page redirects and the 404 has no
+  // address. French is not an i18n locale here: the plugin pairs pages by the path after the locale, so /fr/ would
+  // become a twin of the two home pages. The call for papers is the one page with a French twin, set in `serialize`.
   integrations: single
     ? []
     : [
         sitemap({
-          filter: (page) => /\/(?:ar|en)\//.test(new URL(page).pathname),
+          filter: (page) => /\/(?:ar|en|fr)\//.test(new URL(page).pathname),
           i18n: { defaultLocale: 'ar', locales: { ar: 'ar', en: 'en' } },
+          serialize: (item) => (callForPapers.some(({ url }) => url === item.url) ? { ...item, links: callForPapers } : item),
         }),
       ],
   vite: {

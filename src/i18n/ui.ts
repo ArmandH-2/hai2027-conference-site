@@ -84,3 +84,19 @@ export interface UiStrings {
   /** The 404 page shows both languages, Arabic first. */
   notFound: { message: string };
 }
+
+/**
+ * The strings of the French call for papers, the only page in French (PRD O2). Its header and footer speak English
+ * (they are the English site's), and it has no menu, Submit page or other pages, so it needs only these.
+ * Where the official French page words something (the deadlines, the button), the string is that wording.
+ */
+export interface FrenchStrings {
+  pages: Pick<UiStrings['pages'], 'call-for-papers'>;
+  submit: Pick<UiStrings['submit'], 'action'>;
+  print: UiStrings['print'];
+  status: UiStrings['status'];
+  panel: UiStrings['panel'];
+  dates: UiStrings['dates'];
+  updated: UiStrings['updated'];
+  onThisPage: UiStrings['onThisPage'];
+}

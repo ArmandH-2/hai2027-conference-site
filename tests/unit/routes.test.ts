@@ -18,9 +18,9 @@ describe('pagePath', () => {
 });
 
 describe('FR_PATH', () => {
-  it('is the French page under the base, unpublished until the text arrives', () => {
+  it('is the French call for papers under the base, published', () => {
     expect(FR_PATH).toBe('/conferences/hai2027/fr/');
-    expect(FR_PUBLISHED).toBe(false);
+    expect(FR_PUBLISHED).toBe(true);
   });
 });
 

@@ -18,15 +18,17 @@ test('the skip link is the first Tab stop and moves focus to the main content', 
 });
 
 test.describe('language links', () => {
-  test('an English page offers Arabic, each name in its own language', async ({ page }) => {
+  test('an English page offers Arabic and French, each name in its own language', async ({ page }) => {
     await page.goto(`${BASE}/en/dates/`);
     const arabic = page.getByRole('link', { name: 'العربية' });
     await expect(arabic).toHaveAttribute('lang', 'ar');
     await expect(arabic).toHaveAttribute('hreflang', 'ar');
     await expect(arabic).toHaveAttribute('dir', 'rtl');
     await expect(arabic).toHaveAttribute('href', `${BASE}/ar/dates/`);
-    // French is unpublished, so no link for it.
-    await expect(page.getByRole('link', { name: 'Français' })).toHaveCount(0);
+    const french = page.getByRole('link', { name: 'Français' });
+    await expect(french).toHaveAttribute('lang', 'fr');
+    await expect(french).toHaveAttribute('hreflang', 'fr');
+    await expect(french).toHaveAttribute('href', `${BASE}/fr/`);
   });
 
   test('switching keeps the page, in both directions', async ({ page }) => {
