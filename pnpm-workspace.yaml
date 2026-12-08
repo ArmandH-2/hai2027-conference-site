@@ -9,3 +9,10 @@ overrides:
   # minimatch 10, GHSA-g3hv-75wg-m249. glob 14 keeps the plain `glob(path)` call linkinator makes.
   # Remove this once a linkinator release depends on glob >= 14.0.2.
   linkinator>glob: 14.0.6
+auditConfig:
+  ignoreGhsas:
+    # glob <= 14.0.5 (moderate): an absolute `ignore` pattern is bypassed when the root or cwd path contains braces.
+    # Reached only through @lhci/cli > chrome-launcher 0.13 > rimraf 3 > glob 7, a CI-only tool that ships nothing to
+    # visitors and runs on paths without braces. No upstream fix: @lhci/cli 0.16.1 (latest) still needs rimraf 3, and
+    # forcing glob 14 would break rimraf 3's callback API. Accepted risk, ADR 0008; re-check by 2027-01-15.
+    - GHSA-c6wh-w8c3-cv3g
