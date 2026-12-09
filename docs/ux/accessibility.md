@@ -15,7 +15,7 @@ Target: WCAG 2.2 level AA on every page in Arabic, English and French. The audie
 | Target size | 44 × 44 px minimum for standalone targets. | 2.5.8 |
 | Consistent help | Contact email in the same footer position on every page. | 3.2.6 |
 | Language | `lang` on `<html>` and on every inline foreign phrase. | 3.1.1, 3.1.2 |
-| Motion | Only hover/press feedback, ≤ 180 ms; nothing animates under `prefers-reduced-motion`. No auto-advancing content, no seconds-ticking countdown. | 2.2.2, 2.3.3 |
+| Motion | Only hover/press feedback, ≤ 180 ms; nothing animates under `prefers-reduced-motion`. No auto-advancing content, no countdown. | 2.2.2, 2.3.3 |
 | Time limits | None. | 2.2.1 |
 | Links | Link text says where it goes ("Read the full call for papers"), never "click here". No caption under a link or button says what it does or where it goes ([rulebook V21](../design/anti-slop-rules.md)); the label does that. All links open in the same tab (new tabs disorient screen-reader and older users). | 2.4.4, 3.2.5 |
 
@@ -25,10 +25,9 @@ Target: WCAG 2.2 level AA on every page in Arabic, English and French. The audie
 - Landmarks: `header`, `nav` (labelled "Main" / "Footer"), `main`, `aside` (submission block, labelled), `footer`.
 - One `h1` per page; headings in order, no skipped levels. The official subtitle is part of the `h1`, not a separate heading.
 - Lists are lists, tables are tables (`<th scope>`). The DatesTable stays a real `<table>` at every width; the hero facts are a `<dl>`; the committee becomes a `<dl>` on phones instead of a restyled table.
-- Disclosure menus: `<button aria-expanded aria-controls>`; mobile menu is a native `<dialog>` (focus trap, Esc, focus returns to the opener).
+- Navigation is seven plain links; the mobile menu is a native `<dialog>` (focus trap, Esc, focus returns to the opener). There are no disclosure menus.
 - Accordions (the ThemeList on Home, themes on phones on Call for papers) are native `<details>/<summary>`.
-- Icons appear only on actions (menu, close, disclosure, print, download) and are `aria-hidden="true"`; each sits beside visible text that carries the meaning. No icon-only buttons.
-- Days-left is plain text, not a live region (it does not tick).
+- Icons appear only on actions (menu, close, print, download) and are `aria-hidden="true"`; each sits beside visible text that carries the meaning. No icon-only buttons.
 - Images: meaningful `alt` in the page language; the logo `alt` is the conference name, not "logo". The site has no decorative images.
 
 ## Testing (definition of done for each page)

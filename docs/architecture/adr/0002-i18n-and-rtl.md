@@ -42,3 +42,5 @@ Decision (approved by the owner on 26 Nov 2026): Arabic moves from the unprefixe
 - **hreflang:** `x-default` points to the Arabic page under `/ar/`.
 
 Consequences: the route table and its tests change (`pagePath('ar', …)` gains `ar/`), the root page is generated on its own, and the built-site guard treats the root redirect page as a special case (canonical, `noindex`, no hreflang).
+
+Update 2026-12-09: the site has no text that changes with a number (the days-left countdown is gone), so `src/lib/plural.ts` was deleted and the plurals bullet above is unused. Use `Intl.PluralRules` again if a count returns.

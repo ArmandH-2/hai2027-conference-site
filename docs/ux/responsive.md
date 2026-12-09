@@ -14,7 +14,7 @@ Mobile-first CSS: base styles target a 360 px phone; breakpoints add layout. Mea
 
 These are the only breakpoints Tailwind knows (`phablet:`, `tablet:`, `laptop:`, `desktop:`, and `@variant` in CSS), set in `src/styles/global.css`.
 
-Content max width 1200 px. Reading text max about 65 characters (set as `42ch` for Arabic Naskh: Naskh's `ch` unit is narrow, and 42ch renders about 62 to 65 Arabic characters per line, measured in the mocks).
+Content max width 1200 px. Reading text max about 65 to 75 characters. Latin text is set as `58ch`: IBM Plex Serif's `ch` (the width of a zero) is wider than its average letter, so `65ch` gave about 86-character lines in French and `58ch` keeps lines under about 80 (changed 9 Dec 2026). Arabic Naskh is set as `42ch`: Naskh's `ch` unit is narrow, and 42ch Naskh's `ch` unit is narrow, and 42ch renders about 62 to 65 Arabic characters per line, measured in the mocks).
 
 ## Rules
 

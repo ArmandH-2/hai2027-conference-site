@@ -31,3 +31,5 @@ Process: change request → branch → edit one file → PR (CI runs schemas, li
 - Organizers depend on the web team for every change; target turnaround is one working day (PRD success criteria).
 - No admin logins exist, so there is nothing to phish or brute-force.
 - A deploy runbook (`docs/runbooks/deploy.md`) and a content-change runbook are written by the implementation work once the hosting answer (PRD O1) is known.
+
+Update 2026-12-09: `src/config/site.ts` holds no attendee registration URL (the Register to attend page is not built until a form exists, PRD D12), and `contactEmail` is `null` until IUL confirms the mailbox (PRD O1). Keynote and Partners pages likewise wait for content.

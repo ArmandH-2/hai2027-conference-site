@@ -40,3 +40,5 @@ The owner asked for "max professionalism, no components or stuff that scream AI"
 Decision: **Starwind UI is dropped.** Buttons and tables are styled directly on native `<a>`, `<button>` and `<table>` elements with our tokens; accordions stay native `<details>` and the mobile menu a native `<dialog>`. Tabler Icons stays as the only icon set, now limited to action icons (design-system §5).
 
 Consequences: two small, reviewed style blocks replace a copied library and its `tailwind-variants` and `tailwind-merge` dependencies. Accessibility rests on native element behaviour plus our axe and keyboard tests (ADR 0007). The original reason for choosing a library ("proper, maintained libraries instead of hand-made UI") still holds for anything with real behaviour: if a future need goes beyond native HTML, a maintained library is evaluated first.
+
+Update 2026-12-09: the disclosure navigation menus named above no longer exist. The header is seven flat links and `src/scripts/disclosure.ts` was deleted (PRD D12). Native `<details>` accordions remain for themes.
