@@ -13,7 +13,7 @@ Target: WCAG 2.2 level AA on every page in Arabic, English and French. The audie
 | Focus | 2 px teal-700 outline, 3 px offset, on every interactive element; never removed. | 2.4.7, 2.4.13 (AAA, met) |
 | Focus not obscured | Sticky header is not sticky (scrolls away); the mobile submit bar reserves its height with `scroll-padding-bottom`. | 2.4.11 |
 | Target size | 44 × 44 px minimum for standalone targets. | 2.5.8 |
-| Consistent help | Contact email in the same footer position on every page. | 3.2.6 |
+| Consistent help | The Contact page link in the same header and footer position on every page (the contact email joins the footer once confirmed, PRD O1). | 3.2.6 |
 | Language | `lang` on `<html>` and on every inline foreign phrase. | 3.1.1, 3.1.2 |
 | Motion | Only hover/press feedback, ≤ 180 ms; nothing animates under `prefers-reduced-motion`. No auto-advancing content, no countdown. | 2.2.2, 2.3.3 |
 | Time limits | None. | 2.2.1 |

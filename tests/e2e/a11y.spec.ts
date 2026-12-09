@@ -20,7 +20,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`axe, ${colorScheme} scheme`, () => {
     test.use({ colorScheme });
 
-    for (const route of CONTENT_ROUTES) {
+    // Every Arabic and English page, and the French call with its own frame.
+    for (const route of [...CONTENT_ROUTES, `${ROOT}fr/`]) {
       test(route, async ({ page }) => {
         await page.goto(route);
         const { violations } = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
