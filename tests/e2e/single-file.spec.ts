@@ -13,7 +13,7 @@ const fileOf = (locale: 'ar' | 'en') =>
 /** The faces each file must draw with, loaded from the file itself. */
 const FONTS = {
   ar: ['IBM Plex Sans Arabic', 'Noto Naskh Arabic', 'IBM Plex Sans'],
-  en: ['IBM Plex Sans', 'IBM Plex Serif', 'Noto Naskh Arabic'],
+  en: ['IBM Plex Sans', 'IBM Plex Serif'],
 };
 
 /** Serves the two files at their WordPress address and records every other request, which is then refused. */
@@ -57,6 +57,8 @@ for (const locale of LOCALES) {
       expect(webFonts.filter((face) => face.status === 'error')).toEqual([]);
       const loaded = new Set(webFonts.filter((face) => face.status === 'loaded').map((face) => face.family));
       for (const family of FONTS[locale]) expect(loaded, family).toContain(family);
+      // The English file carries no Arabic face at all, since no English page draws one.
+      if (locale === 'en') expect(webFonts.map((face) => face.family).filter((family) => family.includes('Arabic'))).toEqual([]);
     });
 
     test('joins its parts with in-file links and leads to the other language', async ({ page }) => {

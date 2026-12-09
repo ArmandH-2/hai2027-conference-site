@@ -317,14 +317,12 @@
     cursor: pointer;
   }
 
-  /* Footer (docs/ux/sitemap-and-navigation.md, "Footer"). From 768 px the three site-map columns are a subgrid
-     of the footer grid, so their headings share one row (one baseline) and their lists line up below. */
+  /* Footer (docs/ux/sitemap-and-navigation.md, "Footer"). */
   .site-footer {
     padding-block: var(--space-16) var(--space-8);
   }
 
-  .site-footer h2,
-  .site-footer h3 {
+  .site-footer h2 {
     color: var(--on-navy);
     font-size: var(--fs-h3);
     line-height: var(--lh-h3);

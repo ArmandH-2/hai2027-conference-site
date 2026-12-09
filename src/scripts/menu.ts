@@ -12,7 +12,7 @@ if (dialog && menuButton && fallback) {
   menuButton.addEventListener('click', () => dialog.showModal());
   dialog.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
   // The panel fills the dialog box, so a click that targets the dialog itself landed on the backdrop.
-  // A link inside the dialog closes it too: a same-page anchor such as #remote would otherwise scroll behind the open modal.
+  // A link inside the dialog closes it too: a same-page anchor would otherwise scroll behind the open modal.
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog || (event.target as Element).closest('a')) dialog.close();
   });
