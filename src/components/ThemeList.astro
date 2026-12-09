@@ -1,6 +1,7 @@
 ---
 // design-system §6 ThemeList: the 6 themes in one column at every width, each a native <details> with the
-// official ordinal and title as its summary and the full sub-topic list as its body.
+// official ordinal and title as its summary and the full sub-topic list as its body. Where the themes fold, one is
+// open at a time: opening a theme closes the one that was open (the shared `name` of exclusive <details>).
 import type { CallForPapersContent } from '../lib/content-schema';
 import Icon from './Icon.astro';
 
@@ -23,7 +24,7 @@ const Heading = `h${headingLevel}` as 'h3' | 'h4';
   {
     themes.map((theme) => (
       <li id={anchored ? `theme-${theme.id}` : undefined}>
-        <details open={anchored} data-theme={anchored ? theme.id : undefined}>
+        <details open={anchored} name={anchored ? undefined : 'themes'} data-theme={anchored ? theme.id : undefined}>
           <summary>
             {anchored ? <Heading>{theme.title}</Heading> : theme.title}
             <Icon name="chevron-down" class="theme-list__chevron" />
