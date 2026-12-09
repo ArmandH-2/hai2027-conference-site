@@ -53,6 +53,11 @@
     list-style: decimal;
   }
 
+  /* Bullets are muted, as in the theme list; numbers carry order, so they keep the text colour. */
+  ul.reading-list > li::marker {
+    color: var(--muted);
+  }
+
   /* §6 LegalArticles: the article number opens the item, no marker. */
   .legal-articles {
     display: grid;
