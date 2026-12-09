@@ -14,7 +14,7 @@ const dates = await pageContent(locale, 'dates');
 const call = await pageContent(locale, 'call-for-papers');
 ---
 
-<ContentPage locale={locale} page="dates" meta={dates}>
+<ContentPage locale={locale} page="dates" meta={dates} showUpdated>
   <p slot="lead">{dates.intro}</p>
   <section class="section">
     <DatesTable locale={locale} labels={call.dateLabels} />

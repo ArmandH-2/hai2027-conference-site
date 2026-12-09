@@ -14,32 +14,20 @@ const block = (page: Page) => page.locator('[data-submission-block]');
 const bar = (page: Page) => page.locator('[data-submit-bar]');
 const shownState = (page: Page) => block(page).locator('[data-panel-state]:visible');
 
-test('on 1 December 2026 the block is open with 42 days left, in body size', async ({ page }) => {
+test('on 1 December 2026 the block is open and names the deadline, with no countdown', async ({ page }) => {
   await page.clock.setFixedTime(DEC_1_BEIRUT);
   await page.goto(home('ar'));
   await expect(shownState(page)).toHaveCount(1);
   await expect(shownState(page)).toHaveAttribute('data-panel-state', 'open');
-
-  const days = block(page).locator('[data-days-until]');
-  await expect(days).toHaveText('(42 يومًا متبقيًا)');
-  const [daysSize, bodySize] = await days.evaluate((el) => [
-    getComputedStyle(el).fontSize,
-    getComputedStyle(document.body).fontSize,
-  ]);
-  expect(daysSize).toBe(bodySize);
+  await expect(shownState(page)).toContainText('باب تقديم الملخصات مفتوح حتى 12 كانون الثاني (يناير) 2027');
+  await expect(shownState(page)).not.toContainText('متبق');
 });
 
-for (const [locale, text] of [
-  ['ar', '(اليوم آخر يوم لاستلام الملخصات)'],
-  ['en', '(Today is the last day to submit abstracts)'],
-] as const) {
-  test(`on the deadline day the ${locale} block says it is the last day`, async ({ page }) => {
-    await page.clock.setFixedTime(JAN_12_NOON_BEIRUT);
-    await page.goto(home(locale));
-    await expect(shownState(page)).toHaveAttribute('data-panel-state', 'open');
-    await expect(block(page).locator('[data-days-until]')).toHaveText(text);
-  });
-}
+test('on the deadline day the block is still open', async ({ page }) => {
+  await page.clock.setFixedTime(JAN_12_NOON_BEIRUT);
+  await page.goto(home('en'));
+  await expect(shownState(page)).toHaveAttribute('data-panel-state', 'open');
+});
 
 test.describe('a visitor in Los Angeles', () => {
   test.use({ timezoneId: 'America/Los_Angeles', viewport: { width: 360, height: 640 } });
@@ -113,10 +101,6 @@ test('without JavaScript the block shows the absolute deadline and the bar alway
   // The build-time state; the build runs before the deadline, so it is the open one.
   await expect(shownState(page)).toHaveAttribute('data-panel-state', 'open');
   await expect(shownState(page).locator('time[datetime="2027-01-12"]')).toHaveText('12 January 2027');
-  const days = block(page).locator('[data-days-until]');
-  await expect(days).toBeHidden();
-  await expect(days).toHaveText('');
-  await expect(block(page)).not.toContainText('()');
 
   await expect(bar(page)).toBeVisible();
   await context.close();

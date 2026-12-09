@@ -1,6 +1,6 @@
 ---
-// Frame of every page after Home: the H1, the page's sections, then "Last updated" from its content file
-// (docs/ux/page-specs.md, shared states).
+// Frame of every page after Home: the H1 and the page's sections. Pages whose content changes over the season (the
+// call and the key dates) end with "Last updated" from their content file (docs/ux/page-specs.md, shared states).
 import LastUpdated from '../components/LastUpdated.astro';
 import { t } from '../i18n';
 import type { Locale } from '../lib/dates';
@@ -13,9 +13,11 @@ interface Props {
   meta: { title: string; description: string; updated: string };
   /** The H1, when the page's own wording differs from its name in the navigation. */
   heading?: string;
+  /** Show "Last updated": only where a reader needs to know the text is current. */
+  showUpdated?: boolean;
 }
 
-const { locale, page, meta, heading } = Astro.props;
+const { locale, page, meta, heading, showUpdated = false } = Astro.props;
 // French is only the call for papers, which BaseLayout knows as its own page id.
 const h1 = heading ?? (locale === 'fr' ? t('fr').pages['call-for-papers'] : t(locale).pages[page]);
 ---
@@ -28,6 +30,6 @@ const h1 = heading ?? (locale === 'fr' ? t('fr').pages['call-for-papers'] : t(lo
       <slot name="lead" />
     </header>
     <slot />
-    <LastUpdated locale={locale} iso={meta.updated} />
+    {showUpdated && <LastUpdated locale={locale} iso={meta.updated} />}
   </main>
 </BaseLayout>

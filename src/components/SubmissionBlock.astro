@@ -69,16 +69,6 @@ const nextRead = (state: PanelState) => (state === 'program' || state === 'past'
               <LocalDate locale={locale} {...dateOf[state]} />
             ),
           )}
-          {/* Filled and shown by the schedule script; without JavaScript the date above says it all. */}
-          {state === 'open' && (
-            <span
-              class="submission__days"
-              data-days-until={milestones.abstractDeadline}
-              data-forms={JSON.stringify(ui.dates.daysLeft)}
-              data-last-day={ui.dates.lastDay}
-              hidden
-            />
-          )}
         </p>
         {state === 'open' && <ExternalAction href={links.submission} label={ui.submit.action} variant="on-navy" />}
         {nextRead(state) && <a href={nextRead(state)?.href}>{nextRead(state)?.label}</a>}

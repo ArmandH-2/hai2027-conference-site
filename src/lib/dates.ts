@@ -21,19 +21,22 @@ function parseIso(iso: string): { year: number; month: number; day: number } {
   throw new Error(`Invalid ISO date: ${iso}`);
 }
 
+/** A no-break space binds the day to its month, so a line never ends on a bare day number ("12 / January"). */
+const NBSP = '\u00A0';
+
 export function formatDate(locale: Locale, iso: string): string {
   const { year, month, day } = parseIso(iso);
-  if (locale === 'ar') return `${day} ${levantine[month - 1]} (${standard[month - 1]}) ${year}`;
+  if (locale === 'ar') return `${day}${NBSP}${levantine[month - 1]} (${standard[month - 1]}) ${year}`;
   const text = intlFormats[locale].format(Date.UTC(year, month - 1, day));
-  return locale === 'fr' ? text.replace(/^1 /, '1er ') : text;
+  return (locale === 'fr' ? text.replace(/^1 /, '1er ') : text).replace(' ', NBSP);
 }
 
-/** How running text joins two consecutive days ("on 18 and 19 March"); Arabic always writes them this way. */
+/** How running text joins two consecutive days ("on 17 and 18 March"); Arabic always writes them this way. */
 const pairJoiners: Record<Locale, string> = { ar: ' و', en: ' and ', fr: ' et ' };
 
 /**
- * A range within one month. `span` is the compact form for facts and tables ("18–19 March 2027"); `pair` names two
- * consecutive days the way the official call's sentences do ("18 and 19 March 2027").
+ * A range within one month. `span` is the compact form for facts and tables ("17–18 March 2027"); `pair` names two
+ * consecutive days the way the official call's sentences do ("17 and 18 March 2027").
  */
 export function formatDateRange(locale: Locale, startIso: string, endIso: string, style: 'span' | 'pair' = 'span'): string {
   const start = parseIso(startIso);
@@ -45,7 +48,7 @@ export function formatDateRange(locale: Locale, startIso: string, endIso: string
     throw new Error(`A pair must be two consecutive days: ${startIso} to ${endIso}`);
   }
   // The start date is only its day number; the shared month and year come from the end date.
-  const startDay = formatDate(locale, startIso).split(' ')[0];
+  const startDay = formatDate(locale, startIso).split(/\s/)[0];
   const joiner = style === 'pair' || locale === 'ar' ? pairJoiners[locale] : '–';
   return `${startDay}${joiner}${formatDate(locale, endIso)}`;
 }

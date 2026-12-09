@@ -7,7 +7,6 @@ import { singleFileName, singleFileUrl } from '../../src/config/single-file.ts';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const LOCALES = ['ar', 'en'] as const;
-const DEC_1_BEIRUT = new Date('2026-12-01T12:00:00+02:00');
 const fileOf = (locale: 'ar' | 'en') =>
   readFileSync(new URL(`../../dist-single/${singleFileName(locale)}`, import.meta.url));
 
@@ -58,15 +57,6 @@ for (const locale of LOCALES) {
       expect(webFonts.filter((face) => face.status === 'error')).toEqual([]);
       const loaded = new Set(webFonts.filter((face) => face.status === 'loaded').map((face) => face.family));
       for (const family of FONTS[locale]) expect(loaded, family).toContain(family);
-    });
-
-    test('counts the days to the abstract deadline', async ({ page }) => {
-      await serve(page);
-      await page.clock.setFixedTime(DEC_1_BEIRUT);
-      await page.goto(singleFileUrl(locale));
-      await expect(page.locator('[data-days-until]')).toHaveText(
-        locale === 'ar' ? '(42 يومًا متبقيًا)' : '(42 days left)',
-      );
     });
 
     test('joins its parts with in-file links and leads to the other language', async ({ page }) => {

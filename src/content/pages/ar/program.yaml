@@ -1,5 +1,5 @@
-# The page's copy is in the UI strings (src/i18n) and src/config/site.ts.
+# The page's copy is in the UI strings (src/i18n) and its date in src/config/dates.ts.
 page: program
 title: "البرنامج · مؤتمر الإنسانية في عصر الذكاء الاصطناعي"
-description: "البرنامج العلمي لمؤتمر الإنسانية في عصر الذكاء الاصطناعي، يُصدر في 11 آذار (مارس) 2027."
+description: "البرنامج العلمي لمؤتمر الإنسانية في عصر الذكاء الاصطناعي، يُنشر في 11 آذار (مارس) 2027."
 updated: "2026-12-08"

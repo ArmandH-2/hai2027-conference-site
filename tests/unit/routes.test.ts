@@ -28,7 +28,7 @@ describe('staticPaths', () => {
   const paths = staticPaths();
 
   it('has one entry per page and locale', () => {
-    expect(paths).toHaveLength(22);
+    expect(paths).toHaveLength(16);
     expect(paths).toHaveLength(PAGES.length * 2);
   });
 

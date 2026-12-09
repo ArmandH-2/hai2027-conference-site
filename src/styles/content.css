@@ -94,8 +94,10 @@
     transform: rotate(180deg);
   }
 
+  /* The theme rows span the column; the sub-topics are reading text, so they stop at the measure. */
   .theme-list details ul {
     display: grid;
+    max-inline-size: var(--measure);
     gap: var(--space-2);
     padding-block-end: var(--space-6);
     list-style: disc;
@@ -185,39 +187,21 @@
     }
   }
 
-  /* Home 5 and 6: two columns from 960 px. */
-  .home-dates,
-  .home-attend {
+  /* Home 5: two columns from 960 px. */
+  .home-dates {
     display: grid;
     gap: var(--space-8);
 
     @variant laptop {
+      grid-template-columns: 7fr 5fr;
       gap: var(--space-16);
     }
   }
 
-  .home-dates {
-    @variant laptop {
-      grid-template-columns: 7fr 5fr;
-    }
-  }
-
-  .home-attend {
-    @variant laptop {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .home-dates__notes,
-  .home-attend > div {
+  .home-dates__notes {
     display: grid;
     gap: var(--space-4);
     align-content: start;
   }
 
-  .home-attend a {
-    justify-self: start;
-    font-family: var(--font-display);
-    font-weight: 600;
-  }
 }

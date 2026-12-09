@@ -1,13 +1,11 @@
 ---
-import { staticPaths, type PageId } from '../lib/routes';
-import Announced from '../views/Announced.astro';
-import Attend from '../views/Attend.astro';
+import { staticPaths } from '../lib/routes';
 import CallForPapers from '../views/CallForPapers.astro';
 import Committees from '../views/Committees.astro';
 import Contact from '../views/Contact.astro';
 import Dates from '../views/Dates.astro';
 import Home from '../views/Home.astro';
-import Partners from '../views/Partners.astro';
+import Program from '../views/Program.astro';
 import Submit from '../views/Submit.astro';
 import Venue from '../views/Venue.astro';
 
@@ -15,20 +13,18 @@ export const getStaticPaths = staticPaths;
 
 const { locale, page } = Astro.props;
 
-// One view per page; Program and Keynote speakers share the to-be-announced view.
+// One view per page.
 const views = {
   home: Home,
   'call-for-papers': CallForPapers,
   submit: Submit,
   dates: Dates,
+  program: Program,
   committees: Committees,
-  partners: Partners,
   venue: Venue,
-  attend: Attend,
   contact: Contact,
 } as const;
-const View = page === 'program' || page === 'keynotes' ? null : views[page as Exclude<PageId, 'program' | 'keynotes'>];
+const View = views[page];
 ---
 
-{View ? <View locale={locale} /> : <Announced locale={locale} page={page as 'program' | 'keynotes'} />}
-
+<View locale={locale} />

@@ -1,14 +1,12 @@
 import { getCollection } from 'astro:content';
 import type {
-  MetaOnlyContent,
-  AttendContent,
   CallForPapersContent,
   CommitteesContent,
   ContactContent,
   DatesContent,
   HomeContent,
   PageContent,
-  PartnersContent,
+  ProgramContent,
   SubmitContent,
   VenueContent,
 } from './content-schema';
@@ -20,12 +18,9 @@ type ContentOf = {
   'call-for-papers': CallForPapersContent;
   submit: SubmitContent;
   dates: DatesContent;
-  program: MetaOnlyContent;
-  keynotes: MetaOnlyContent;
+  program: ProgramContent;
   committees: CommitteesContent;
-  partners: PartnersContent;
   venue: VenueContent;
-  attend: AttendContent;
   contact: ContactContent;
 };
 

@@ -1,17 +1,17 @@
 export type SiteLocale = 'ar' | 'en';
 
-/** Every page, in the order an author needs them. The one list that navigation, sitemap and tests read. */
+/**
+ * Every page, in the order an author needs them. The one list that navigation, sitemap and tests read.
+ * Keynote speakers, Partners and Register to attend come back when the organizers supply their content (PRD D12).
+ */
 export const PAGES = [
   'home',
   'call-for-papers',
   'submit',
   'dates',
   'program',
-  'keynotes',
   'committees',
-  'partners',
   'venue',
-  'attend',
   'contact',
 ] as const;
 

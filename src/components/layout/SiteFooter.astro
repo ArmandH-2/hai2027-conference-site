@@ -14,38 +14,36 @@ interface Props {
 }
 
 const { locale, page, siteMap = true } = Astro.props;
-// The French page has no strings of its own yet, so its footer speaks English.
-const uiLocale = locale === 'fr' ? 'en' : locale;
-const ui = t(uiLocale);
-const items = navItems(ui, uiLocale, page ?? 'home');
-const current = (isCurrent: boolean) => (page !== null && isCurrent ? 'page' : undefined);
+const ui = t(locale);
+// The French call has no site of its own to map: its footer names the conference and the university only.
+const map =
+  siteMap && locale !== 'fr'
+    ? [
+        { href: pagePath(locale, 'home'), label: t(locale).nav.links.home, current: page === 'home' },
+        ...navItems(t(locale), locale, page ?? 'home').map((link) => ({ ...link, current: link.current && page !== null })),
+      ]
+    : null;
+const current = (isCurrent: boolean) => (isCurrent ? 'page' : undefined);
 
-// Home is not in the navigation list (the brand links to it), but the site map names every page, by its page
-// title ("Key dates") rather than the shorter navigation label ("Dates").
-const home = { page: 'home' as const, href: pagePath(uiLocale, 'home'), current: page === 'home' };
-const mainLinks = [home, ...items.flatMap((item) => (item.kind === 'link' ? [item] : []))].map((link) => ({
-  ...link,
-  label: ui.pages[link.page],
-}));
-const groups = items.flatMap((item) => (item.kind === 'group' ? [item] : []));
-
+// French sets a space before the colon; Arabic and English do not.
+const fullTitle = `${ui.brand.title}${locale === 'fr' ? ' : ' : ': '}${ui.brand.subtitle}`;
 const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');
 ---
 
 <footer class="site-footer surface-navy">
   <div class="wrap">
-    <div class:list={['site-footer__grid', !siteMap && 'site-footer__grid--no-map']}>
+    <div class="site-footer__grid">
       <div class="site-footer__about">
-        <p class="site-footer__title">{ui.footer.aboutTitle.replace('{title}', `${ui.brand.title}: ${ui.brand.subtitle}`)}</p>
-        <p>{beforeDates}<LocalDate locale={uiLocale} iso={site.conference.start} end={site.conference.end} />{afterDates}</p>
-        {locale === 'ar' && <p>{ui.footer.tagline}</p>}
+        <p class="site-footer__title">{ui.footer.aboutTitle.replace('{title}', fullTitle)}</p>
+        <p>{beforeDates}<LocalDate locale={locale} iso={site.conference.start} end={site.conference.end} />{afterDates}</p>
+        {locale === 'ar' && <p>{t('ar').footer.tagline}</p>}
       </div>
-      {siteMap && (
-      <nav id="site-map" class="site-footer__map" aria-label={ui.footer.siteMap}>
-        <h2>{ui.footer.siteMap}</h2>
+      {map && (
+      <nav id="site-map" class="site-footer__map" aria-label={t(locale as 'ar' | 'en').footer.siteMap}>
+        <h2>{t(locale as 'ar' | 'en').footer.siteMap}</h2>
         <ul>
           {
-            mainLinks.map((link) => (
+            map.map((link) => (
               <li>
                 <a href={link.href} aria-current={current(link.current)}>
                   {link.label}
@@ -57,36 +55,24 @@ const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');
             FR_PUBLISHED && (
               <li>
                 <a href={FR_PATH} lang="fr" hreflang="fr">
-                  {ui.footer.frenchCall}
+                  {t(locale as 'ar' | 'en').footer.frenchCall}
                 </a>
               </li>
             )
           }
         </ul>
-        {
-          groups.map((group) => (
-            <>
-              <h3>{group.label}</h3>
-              <ul>
-                {group.links.map((link) => (
-                  <li>
-                    <a href={link.href} aria-current={current(link.current)}>
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ))
-        }
       </nav>
       )}
-      <div class="site-footer__contact">
-        <h2>{ui.footer.contact}</h2>
-        <p>
-          <a href={`mailto:${site.contactEmail}`}><bdi lang="en" dir="ltr">{site.contactEmail}</bdi></a>
-        </p>
-      </div>
+      {
+        site.contactEmail && (
+          <div class="site-footer__contact">
+            <h2>{ui.footer.contact}</h2>
+            <p>
+              <a href={`mailto:${site.contactEmail}`}><bdi lang="en" dir="ltr">{site.contactEmail}</bdi></a>
+            </p>
+          </div>
+        )
+      }
     </div>
     <div class="site-footer__legal">
       <p>{ui.footer.copyright}</p>

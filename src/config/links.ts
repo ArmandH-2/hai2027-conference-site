@@ -6,15 +6,12 @@ export const ALLOWED_HOSTS = [
   'forms.cloud.microsoft',
   'forms.office.com',
   'cmt3.research.microsoft.com',
-  'privacy.microsoft.com',
   'www.openstreetmap.org',
   'maps.google.com',
 ] as const;
 
 export const links = {
   submission: 'https://cmt3.research.microsoft.com/HAI2027',
-  attendeeForm: null as string | null,
-  microsoftPrivacy: 'https://privacy.microsoft.com/privacystatement',
   venueMap:
     'https://www.openstreetmap.org/search?query=Islamic%20University%20of%20Lebanon%20Wardaniyeh',
   iul: 'https://iul.edu.lb/',

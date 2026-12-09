@@ -1,7 +1,7 @@
 ---
 import { t } from '../../i18n';
 import { navItems } from '../../lib/navigation';
-import { pagePath, type PageId, type SiteLocale } from '../../lib/routes';
+import { FR_PATH, pagePath, type PageId, type SiteLocale } from '../../lib/routes';
 import Brand from './Brand.astro';
 import LanguageLinks from './LanguageLinks.astro';
 import MainNav from './MainNav.astro';
@@ -13,21 +13,20 @@ interface Props {
 }
 
 const { locale, page } = Astro.props;
-// The French page has no strings or pages of its own yet, so its header speaks English.
-const uiLocale = locale === 'fr' ? 'en' : locale;
-const ui = t(uiLocale);
-const items = navItems(ui, uiLocale, page);
+// The French call is the only French page: its header is the brand, in French, and the language links, with no menu
+// of pages it cannot offer in French.
+const nav = locale === 'fr' ? null : { ui: t(locale), items: navItems(t(locale), locale, page) };
 ---
 
 <header class="site-header">
   <div class="wrap">
     <div class="site-header__bar">
-      <Brand locale={uiLocale} href={pagePath(uiLocale, 'home')} />
+      <Brand locale={locale} href={locale === 'fr' ? FR_PATH : pagePath(locale, 'home')} />
       <div class="site-header__actions">
         <LanguageLinks locale={locale} page={page} />
-        <MobileMenu locale={locale} page={page} items={items} />
+        {nav && <MobileMenu locale={locale as SiteLocale} page={page} items={nav.items} />}
       </div>
     </div>
-    <MainNav label={ui.nav.label} items={items} />
+    {nav && <MainNav label={nav.ui.nav.label} items={nav.items} />}
   </div>
 </header>

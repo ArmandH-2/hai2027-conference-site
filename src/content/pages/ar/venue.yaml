@@ -1,13 +1,16 @@
-# From the administration's official conference page (8 Dec 2026), Arabic section (venue and format). The in-person sentence is Home's
-# (home.yaml) and the travel line the call's (call-for-papers.yaml), so each is written once.
+# From the administration's official conference page (8 Dec 2026), Arabic section (venue and format). The travel line is the
+# call's (call-for-papers.yaml), so it is written once. The remote paragraph drops the «و» that joins it to the
+# sentence before it on the official page, since here it opens its own section.
 page: venue
 title: "المكان والسفر · مؤتمر الإنسانية في عصر الذكاء الاصطناعي"
 description: "مكان انعقاد مؤتمر الإنسانية في عصر الذكاء الاصطناعي في مجمّع الجامعة الإسلامية في لبنان – فرع الوردانية، ومن يحق له المشاركة عن بُعد."
 updated: "2026-12-08"
 
-venue: { heading: "مكان الانعقاد" }
-gettingThere: { heading: "الوصول إلى الجامعة", mapLink: "فرع الوردانية على OpenStreetMap" }
+venue:
+  heading: "مكان الانعقاد"
+  text: "يُعقد المؤتمر حضوريًا في مجمّع الجامعة الإسلامية في لبنان – فرع الوردانية، يومَي الأربعاء والخميس {date}."
+gettingThere: { heading: "الوصول إلى الجامعة", mapLink: "موقع فرع الوردانية على الخريطة (OpenStreetMap)" }
 remote:
   heading: "المشاركة عن بُعد"
-  text: "وتُتاح المشاركة عن بُعد عبر تقنية Zoom حصرًا للباحثين الموجودين خارج لبنان، وفق ترتيبات فنية وتنظيمية تُبلَّغ إليهم لاحقًا. ويجري التنسيق المباشر مع المشاركين القادمين من خارج لبنان بشأن المعلومات والترتيبات اللوجستية المتعلقة بحضورهم."
+  text: "تُتاح المشاركة عن بُعد عبر تقنية Zoom حصرًا للباحثين الموجودين خارج لبنان، وفق ترتيبات فنية وتنظيمية تُبلَّغ إليهم لاحقًا. ويجري التنسيق المباشر مع المشاركين القادمين من خارج لبنان بشأن المعلومات والترتيبات اللوجستية المتعلقة بحضورهم."
 travel: { heading: "السفر والإقامة" }

@@ -1,7 +1,6 @@
 ---
 // Committees (docs/ux/page-specs.md): the supreme committee as role and name pairs. A table on wide screens and a
 // definition list on phones, so the pairing survives for screen readers at every width.
-import TbaParagraph from '../components/TbaParagraph.astro';
 import ContentPage from '../layouts/ContentPage.astro';
 import { pageContent } from '../lib/content';
 import type { SiteLocale } from '../lib/routes';
@@ -49,6 +48,6 @@ const { supreme, scientific, ...meta } = await pageContent(locale, 'committees')
 
   <section class="section" aria-labelledby="scientific">
     <h2 id="scientific">{scientific.heading}</h2>
-    <TbaParagraph locale={locale} text={scientific.text} />
+    <p>{scientific.text}</p>
   </section>
 </ContentPage>

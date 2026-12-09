@@ -1,6 +1,6 @@
 ---
-// Venue and travel (docs/ux/page-specs.md): where to go, how to get there, who may take part remotely (#remote, linked
-// from Home and the navigation), and who pays for travel. A map link, never an embed (no third-party requests).
+// Venue and travel (docs/ux/page-specs.md): where to go, how to get there, who may take part remotely, and who pays
+// for travel. A map link, never an embed (no third-party requests).
 import ExternalAction from '../components/ExternalAction.astro';
 import DatedText from '../components/DatedText.astro';
 import { links } from '../config/links';
@@ -15,7 +15,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const venue = await pageContent(locale, 'venue');
-const home = await pageContent(locale, 'home');
 const call = await pageContent(locale, 'call-for-papers');
 const { start, end } = site.conference;
 ---
@@ -23,7 +22,7 @@ const { start, end } = site.conference;
 <ContentPage locale={locale} page="venue" meta={venue}>
   <section class="section" aria-labelledby="venue">
     <h2 id="venue">{venue.venue.heading}</h2>
-    <p><DatedText locale={locale} text={home.attending.inPerson} iso={start} end={end} /></p>
+    <p><DatedText locale={locale} text={venue.venue.text} iso={start} end={end} /></p>
   </section>
 
   <section class="section" aria-labelledby="getting-there">

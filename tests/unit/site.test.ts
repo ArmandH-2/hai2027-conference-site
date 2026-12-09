@@ -6,7 +6,9 @@ import { isAllowedUrl } from '../../src/lib/url';
 it('sends authors to the conference page on Microsoft CMT', () =>
   expect(links.submission).toBe('https://cmt3.research.microsoft.com/HAI2027'));
 
-it('contact email is on the IUL domain', () => expect(site.contactEmail).toMatch(/@iul\.edu\.lb$/));
+it('contact email, once confirmed, is on the IUL domain', () => {
+  if (site.contactEmail !== null) expect(site.contactEmail).toMatch(/@iul\.edu\.lb$/);
+});
 
 describe('coordinator phones', () => {
   it('has the three numbers of the official page', () => expect(site.coordinatorPhones).toHaveLength(3));

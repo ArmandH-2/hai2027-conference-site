@@ -100,7 +100,7 @@ const robots = isPreview ? 'noindex, nofollow' : 'index, follow';
   <body>
     {/* Body, not head: Astro writes the CSP meta last in <head>, and only a preload after it is governed by the policy (ADR 0004). */}
     {locale === 'ar' && <link rel="preload" as="font" type="font/woff2" href={naskhUrl} crossorigin />}
-    <SkipLink locale={locale === 'fr' ? 'en' : locale} />
+    <SkipLink locale={locale} />
     {twin && <SiteHeader locale={locale} page={twin} />}
     {locale === 'ar' && twin && <LanguageSuggestion page={twin} />}
     <slot />
@@ -112,7 +112,6 @@ const robots = isPreview ? 'noindex, nofollow' : 'index, follow';
         missing. The submit bar's script runs before the schedule script, as it did as the bar's own script. */}
     <script>
       import '../scripts/menu';
-      import '../scripts/disclosure';
       import '../scripts/submit-bar';
       import '../scripts/schedule';
     </script>

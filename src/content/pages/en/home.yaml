@@ -1,7 +1,7 @@
-# From the administration's official conference page (8 Dec 2026), English section (hero and attending lines). The question, themes, dates and
+# From the administration's official conference page (8 Dec 2026), English section (hero and remote-participation lines). The question, themes, dates and
 # publication notice come from call-for-papers.yaml.
 page: home
-title: "Humanity in the Age of Artificial Intelligence · IUL 2027"
+title: "Humanity in the Age of Artificial Intelligence · Islamic University of Lebanon"
 description: "A refereed international conference at the Islamic University of Lebanon complex, Wardaniyeh Branch: themes, key dates and abstract submission."
 updated: "2026-12-08"
 
@@ -27,7 +27,5 @@ dates:
 
 attending:
   heading: "Attending"
-  inPerson: "The conference is held in person at the Islamic University of Lebanon complex, Wardaniyeh Branch, on Wednesday and Thursday, {date}."
-  venueLink: { label: "Venue and travel" }
   remote: "Remote participation via Zoom is available exclusively to researchers based outside Lebanon, under technical and organizational arrangements that will be communicated to them later."
-  remoteLink: { label: "Remote participation rules", hash: "remote" }
+  venueLink: { label: "Venue and travel" }

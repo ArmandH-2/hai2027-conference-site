@@ -2,7 +2,7 @@
 # are from docs/ux/page-specs.md (Submit).
 page: submit
 title: "Submit your abstract · HAI 2027"
-description: "What to prepare before you submit an abstract to the HAI 2027 conference, and where your data goes."
+description: "What to prepare before you submit an abstract to the HAI 2027 conference, and how to submit it on Microsoft CMT."
 updated: "2026-12-08"
 
 heading: "Submit your abstract"
@@ -15,8 +15,6 @@ steps:
     - "Select Create New Submission."
     - "Enter the paper title, abstract, author information, and appropriate conference theme."
     - "Upload the required manuscript, review the information, and submit it before the deadline."
-data: { heading: "Where your data goes" }
-fullPaper: { heading: "Full paper" }
 cmtAcknowledgment:
   heading: "Microsoft CMT acknowledgment"
   text: "The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support."

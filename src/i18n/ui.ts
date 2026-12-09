@@ -1,11 +1,8 @@
 import type { PageId } from '../lib/routes';
 import type { PanelState } from '../lib/schedule';
 
-/** One string per plural category, with `{n}` for the count. `other` is the fallback every language needs. */
-export type Plural = { other: string } & Partial<Record<Intl.LDMLPluralRule, string>>;
-
 /**
- * Every fixed UI string, once per locale. Placeholders in braces ({date}, {domain}, {n}) are filled by components;
+ * Every fixed UI string, once per locale. Placeholders in braces ({date}, {dates}) are filled by components;
  * dates themselves come from the content files, never from here.
  */
 export interface UiStrings {
@@ -30,13 +27,11 @@ export interface UiStrings {
   };
   nav: {
     label: string;
-    groups: { about: string; attend: string };
-    /** Short labels for the navigation bar and menu. */
+    /** Short labels for the navigation bar, the menu and the footer site map. */
     links: Record<PageId, string>;
-    remote: string;
   };
   menu: { open: string; close: string };
-  /** Full page titles, used by the footer sitemap and as page headings. */
+  /** Full page titles, used as page headings. */
   pages: Record<PageId, string>;
   footer: {
     /** {title} is the full conference title with its subtitle, {dates} the formatted dates. */
@@ -53,8 +48,6 @@ export interface UiStrings {
     action: string;
     readCall: string;
     reminderLabel: string;
-    /** {domain} is the host of the active submission system. */
-    securityNote: string;
   };
   /** The closing lines of the printed call (docs/ux/print.md), each followed by the address. */
   print: { submitAt: string; website: string };
@@ -65,32 +58,29 @@ export interface UiStrings {
   dates: {
     columns: { date: string; event: string };
     next: string;
-    daysLeft: Plural;
-    lastDay: string;
   };
   tba: {
     /** {date} is the publication date. */
     program: string;
-    keynotes: string;
-    fullPaper: string;
-    registration: string;
   };
   /** {date} is the date of the content file. */
   updated: { label: string };
   /** Label of the in-page contents list on long pages. */
   onThisPage: string;
-  /** Under a link to a Microsoft form that collects personal data (Submit, Register to attend). */
-  privacy: { formNote: string; policyLink: string };
   /** The 404 page shows both languages, Arabic first. */
   notFound: { message: string };
 }
 
 /**
- * The strings of the French call for papers, the only page in French (PRD O2). Its header and footer speak English
- * (they are the English site's), and it has no menu, Submit page or other pages, so it needs only these.
- * Where the official French page words something (the deadlines, the button), the string is that wording.
+ * The strings of the French call for papers, the only page in French (PRD O2). It has no menu, Submit page or other
+ * pages, so its frame is the brand, the language links and a footer without a site map, all in French.
+ * Where the official French page words something (the title, the deadlines, the button), the string is that wording.
  */
 export interface FrenchStrings {
+  skip: UiStrings['skip'];
+  brand: UiStrings['brand'];
+  lang: Pick<UiStrings['lang'], 'groupLabel' | 'ar' | 'en' | 'fr'>;
+  footer: Pick<UiStrings['footer'], 'aboutTitle' | 'aboutPlace' | 'contact' | 'copyright'>;
   pages: Pick<UiStrings['pages'], 'call-for-papers'>;
   submit: Pick<UiStrings['submit'], 'action'>;
   print: UiStrings['print'];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertAllowedUrls, domainOf, isAllowedUrl } from '../../src/lib/url';
+import { assertAllowedUrls, isAllowedUrl } from '../../src/lib/url';
 
 const A = ['forms.cloud.microsoft', 'iul.edu.lb'] as const;
 
@@ -49,4 +49,3 @@ describe('assertAllowedUrls', () => {
     expect(() => assertAllowedUrls({ a: 'https://iul.edu.lb/', b: null }, A)).not.toThrow());
 });
 
-it('domainOf', () => expect(domainOf('https://forms.cloud.microsoft/r/x')).toBe('forms.cloud.microsoft'));

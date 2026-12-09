@@ -1,7 +1,7 @@
-# Copied from the administration's official conference page (8 Dec 2026), English section. The verse and the article
-# numbers are not on that page; they stay from the earlier draft (v4, 24 Nov 2026).
+# Copied from the administration's official conference page (8 Dec 2026), English section. The article numbers are not
+# on that page; they stay from the earlier draft (v4, 24 Nov 2026).
 page: call-for-papers
-title: "Call for papers · HAI 2027 Conference"
+title: "Call for papers · HAI 2027"
 description: "Call for papers: Humanity in the Age of Artificial Intelligence"
 updated: "2026-12-08"
 
@@ -19,12 +19,6 @@ preamble:
     - "The rapid development of artificial intelligence raises questions that go beyond its technical capabilities to its effect on people, their knowledge, values and rights. As intelligent systems spread across education, research, content production and decision-making, we need to understand the changes affecting thought, creativity and social relations, and to define who is responsible for developing and using these systems."
     - "Universities hold a central place in this debate through preparing learners, producing and critiquing knowledge, and building the capacity for informed use of technology. This calls for academic practices that protect independent thinking and scholarly integrity, and that promote fair access to learning and research opportunities."
     - "Humanistic and educational studies allow these changes to be analyzed in their cultural, psychological and social dimensions, while legal and political approaches examine the protection of rights, the allocation of responsibility, and the assessment of public policy and algorithm-assisted decisions. Because these issues overlap, they require interdisciplinary dialogue that links innovation to human needs and dignity."
-verse:
-  hemistichs:
-    - "أعزُّ مكانٍ في الدُّنى سَرْجُ سابحٍ"
-    - "وخيرُ جليسٍ في الزّمانِ كتابُ"
-  translation: "“The noblest seat in the world is the saddle of a swift steed, and the best companion through all time is a book.”"
-  attribution: "Al-Mutanabbi, 10th-century Arab poet"
 headings:
   question: "Central question and objectives"
   objectives: "Objectives"
@@ -141,6 +135,9 @@ publication:
   caveat: "Acceptance of an abstract, or presentation of a paper at the conference, is not final acceptance for publication."
   caveatRest: "A paper is published only after it meets all requirements, all requested revisions are made, and its final version is approved."
   proceedings: "Eligible papers are published in the conference proceedings with an ISBN."
+  journals:
+    - "Participating refereed journals, whether for free or supported publication, will be announced in a later circular."
+    - "Papers selected for scientific excellence under published criteria will be announced during the conference and nominated for publication in refereed journals. The conference covers publication fees for supported papers within the approved budget, provided the journal’s requirements are met and the paper receives final acceptance."
 
 dateLabels:
   abstract-deadline: "Deadline for receiving abstracts"
