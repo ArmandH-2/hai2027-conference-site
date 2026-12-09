@@ -40,7 +40,7 @@ Navy carries text and structure, `--action` is the one colour for everything cli
 | Token | Light | Role | Why | Contrast |
 |---|---|---|---|---|
 | `--paper` | `#F3F7FC` | Page background | Near-white tinted toward the logo navy (OKLCH 0.975 / 0.008 / 252): less glare than pure white for long reading, and the hue comes from the brand. Replaced the warm off-white `#FAF8F3` on 3 Dec 2026: cream paper is the most recognised generated look (Impeccable and Hallmark both flag it) | n/a |
-| `--surface` | `#FFFFFF` | Header, open disclosure menu, menu dialog | Lifts the floating parts off paper | n/a |
+| `--surface` | `#FFFFFF` | Header, menu dialog | Lifts the floating parts off paper | n/a |
 | `--tint` | `#EAF0F6` | Hover background | One step darker than paper on the same navy hue (OKLCH 0.952 / 0.010 / 252) | n/a |
 | `--ink` | `#17242E` | Body text | Softer than black, less halation | 14.7:1 |
 | `--heading` / `--navy` | `#0F2A47` | Headings, submission block, footer | Logo ink | 13.5:1 (14.6 on white) |
@@ -91,14 +91,14 @@ Scale (ratio 1.25, root 16 px), 6 sizes per script:
 
 Line heights and the small-text weight are set per script (`--lh-*`, `--fw-small` in the `:lang()` blocks of `tokens.css`). Arabic gets about 0.3 more line height than Latin at every step because its letters reach further above and below the line and carry vowel marks there; small text keeps that gap (1.8 against 1.5), so a table header in Arabic is not cramped. Its weight follows the Small row: 600 in Arabic, 500 in Latin.
 
-Rules: at most 7 sizes per script, all from this scale; headings `text-wrap: balance`; reading width ≤ 65 characters; no letter-spacing on Arabic; no Arabic italic; no all-caps and no wide letter-spacing anywhere (rulebook V20).
+Rules: at most 7 sizes per script, all from this scale; headings `text-wrap: balance`; reading width: `58ch` for Latin (IBM Plex Serif's `ch` is wider than its letters, so `65ch` ran to about 86 characters in French), `42ch` for Arabic; no letter-spacing on Arabic; no Arabic italic; no all-caps and no wide letter-spacing anywhere (rulebook V20).
 
 ## 4. Space, grid, shape, depth, motion
 
 - **Spacing:** 4 px base: 4, 8, 12, 16, 24, 32, 48, 64, 96. Sections 64 px apart on phones, 96 px from 960 px. Siblings use flex/grid `gap`, not margins. No one-off values.
 - **Grid:** 1200 px max content width, 12 columns, 16 px gutters on phones, 32 px from 768 px. Breakpoints in [responsive.md](../ux/responsive.md).
-- **Radii:** exactly 2 values. **4 px** for small controls (buttons, the menu button, disclosure toggles). **8 px** for surfaces (the submission block, the bordered notice box, the open disclosure menu, the menu dialog). No pill radius anywhere.
-- **Elevation:** none on in-page content; borders and space separate things. One shadow level, `0 1px 2px / 0 2px 8px` navy at 5–6%, only for things that float above the page: the open disclosure menu and the menu dialog. The submission block has no shadow.
+- **Radii:** exactly 2 values. **4 px** for small controls (buttons, the menu button). **8 px** for surfaces (the submission block, the bordered notice box, the menu dialog). No pill radius anywhere.
+- **Elevation:** none on in-page content; borders and space separate things. One shadow level, `0 1px 2px / 0 2px 8px` navy at 5–6%, only for things that float above the page: the menu dialog. The submission block has no shadow.
 - **Motion:** 180 ms `cubic-bezier(.2,.7,.2,1)` for colour and a 1 px press on buttons; menus fade in 120 ms. Nothing moves on scroll, nothing loops, no preloader. Under `prefers-reduced-motion` everything is instant. Principle: motion only confirms an action the visitor took (rulebook V11).
 
 ## 5. Iconography: Tabler Icons
@@ -110,7 +110,7 @@ Icons appear only where they speed up recognition of an action (rulebook V9). Fa
 | Action | Icon |
 |---|---|
 | Open the menu | `menu-2` |
-| Disclosure state (nav menus, `<details>`) | `chevron-down` |
+| Disclosure state (`<details>`) | `chevron-down` |
 | Close the menu dialog | `x` |
 | Print, if a print action exists | `printer` |
 | Download, if a download exists | `file-download` |
@@ -125,19 +125,17 @@ Base: native HTML elements styled with our tokens through Tailwind, and no compo
 |---|---|---|---|
 | Button | `<a>` for links, `<button>` for actions, our classes | primary (action), secondary (outline), on-navy (action-on-navy); hover, pressed, focus | Min height 48 px; one primary per view; no arrows |
 | ExternalAction | Button | n/a | A plain button link to an external system. No caption under it (V21). At build it asserts the URL's hostname is on the allowlist, so a wrong link fails the build |
-| SubmissionBlock | ours | open, closed, next milestone; full (Home) and compact (side column, sticky bar) | The page's one bold object. Navy, 8 px radius, no shadow. Contents in order: one status sentence (with at most a small "(N days left)" in body size), the primary button "Submit an abstract" / «تقديم ملخص», one text link. No pill, no display number, no caption under the button. |
+| SubmissionBlock | ours | open, closed, next milestone; full (Home) and compact (side column, sticky bar) | The page's one bold object. Navy, 8 px radius, no shadow. Contents in order: one status sentence (no days-left count), the primary button "Submit an abstract" / «تقديم ملخص», one text link. No pill, no display number, no caption under the button. |
 | DefinitionList | ours (`<dl>`) | n/a | Hero facts: Date, Venue, Fees, Paper languages. Term in the display face, value in body colour at body size. No icons. |
 | DatesTable | native `<table>` | next milestone | A real `<table>`: columns Date and What happens, `<th scope="col">`, each date in `<time datetime>`. The next milestone's row is bold and carries the visible word "next" («التالي») so the state does not rest on weight alone. Computed at build, updated by the schedule script. |
 | ThemeList | ours (`<ul>` of native `<details>`) | closed, open | The 6 themes in one column at every width. Summary: the official ordinal and title (v4 wording, «المحور الأول: …» / "Theme 1: …"). Body: the full sub-topic list. Forced open in print. |
 | Notice | plain text | paragraph, bordered | A plain paragraph with the key clause in bold, or, when it must stand apart, a full 1 px `--line` border box with 8 px radius. No side stripe, no tint. Used for the publication caveat and the remote rule. |
-| To be announced | plain text | n/a | A plain paragraph saying what will appear and when (a date if the organizers gave one, else "once confirmed"), then the contact email as a `mailto:` link. No card, no pill, no dashed border. |
+| Not yet published | plain text | n/a | One sentence with the date, when the organizers gave one (Program). With no date there is no page (PRD D12). No card, no pill, no dashed border. |
 | Accordion | native `<details>` | closed, open | ThemeList; themes on phones on Call for papers; forced open in print |
 | Table | native `<table>` | n/a | DatesTable, Program, committee on desktop |
 | Mobile menu | native `<dialog>`, full-height panel | n/a | Focus trap and Esc from the platform |
-| Disclosure nav | APG disclosure pattern (our component) | collapsed, expanded | No hover-open |
 | SiteHeader, LanguageLinks, SiteFooter | ours | current page | Current page: 2 px `--action` underline plus `aria-current`. The language links sit in the header |
 | LegalArticles | ours (`<ol>`, list markers off) | n/a | The legal number is the item's own opening text, inline: «المادة الأولى.» / "Article 1." Not a label above the item. |
-| Verse | ours (`<figure>`) | n/a | Al-Mutanabbi on Call for papers |
 
 Removed on 26 Nov 2026 (rulebook V1 to V7, V19): Status pill, Card, Notice with a side stripe, ThemeCard, Steps, Timeline, CopyText. Removed later the same day (V21): OfficialStrip and the domain caption under external buttons.
 

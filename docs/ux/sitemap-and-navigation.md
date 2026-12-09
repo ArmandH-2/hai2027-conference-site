@@ -15,15 +15,14 @@
 | Call for papers | `/ar/call-for-papers/` | `/en/call-for-papers/` | دعوة للمشاركة | Live |
 | Submit | `/ar/submit/` | `/en/submit/` | التقديم | Live |
 | Key dates | `/ar/dates/` | `/en/dates/` | المواعيد الأساسية | Live |
-| Program | `/ar/program/` | `/en/program/` | البرنامج | To be announced (11 Mar 2027) |
-| Keynote speakers | `/ar/keynotes/` | `/en/keynotes/` | المتحدثون الرئيسيون | To be announced |
+| Program | `/ar/program/` | `/en/program/` | البرنامج | Dated sentence (published 11 Mar 2027) |
 | Committees | `/ar/committees/` | `/en/committees/` | اللجان | Live (supreme committee) |
-| Partners and journals | `/ar/partners/` | `/en/partners/` | الشركاء والمجلات | To be announced |
 | Venue and travel | `/ar/venue/` | `/en/venue/` | المكان والسفر | Live (incl. remote rule) |
-| Register to attend | `/ar/attend/` | `/en/attend/` | التسجيل للحضور | Registration opens soon |
 | Contact | `/ar/contact/` | `/en/contact/` | تواصل معنا | Live |
 | Appel à communications | n/a | n/a | `/fr/` (French only) | Live |
 | Not found | `/404.html` | n/a | bilingual | Live |
+
+Eight pages per language, 16 in all, plus `/fr/`. Keynote speakers, Partners and journals, and Register to attend are not built until the organizers supply their content (PRD D12); each returns with its own page and a navigation entry then.
 
 Language equivalence: every Arabic page has an English twin at the same slug. The French page is the twin of *Call for papers* only; on other pages the French link points to `/fr/`.
 
@@ -31,34 +30,36 @@ Language equivalence: every Arabic page has an English twin at the same slug. Th
 
 Targets below are written as slugs; each page links within its own language prefix (`/ar/…` or `/en/…`).
 
-Seven items, two of them disclosure menus. Order is the order an author needs things; it reads right-to-left in Arabic and left-to-right in English.
+Seven flat links, no dropdowns. Home is reached by the brand (the seal and conference mark), so it has no item. Order is the order an author needs things; it reads right-to-left in Arabic and left-to-right in English.
 
 | # | Arabic | English | Target |
 |---|---|---|---|
-| 1 | عن المؤتمر ▾ | About ▾ | Committees · Keynote speakers · Partners and journals |
-| 2 | دعوة للمشاركة | Call for papers | `/call-for-papers/` |
-| 3 | التقديم | Submit | `/submit/` |
+| 1 | دعوة للمشاركة | Call for papers | `/call-for-papers/` |
+| 2 | التقديم | Submit | `/submit/` |
+| 3 | المواعيد الأساسية | Key dates | `/dates/` |
 | 4 | البرنامج | Program | `/program/` |
-| 5 | المواعيد | Dates | `/dates/` |
-| 6 | الحضور ▾ | Attend ▾ | Register to attend · Venue and travel · Remote participation (`/venue/#remote`) |
-| 7 | تواصل | Contact | `/contact/` |
+| 5 | اللجان | Committees | `/committees/` |
+| 6 | المكان | Venue | `/venue/` |
+| 7 | تواصل معنا | Contact | `/contact/` |
+
+One name per page in the frame: the footer site map and the mobile menu use these same labels, read from the same list (`src/lib/navigation.ts`).
 
 Plus, always reachable: the **Submit** item in the navigation (the header's only submit entry, decided 26 Nov 2026), the **sticky submit bar** below 960 px (on Home only once the submission block has scrolled away; not on the Submit page, where it leads), and the **language links** in the header.
 
 Why this shape:
-- CSNet's eight flat items work in English; Arabic labels run wider than their English twins, so eight flat items overflow before 1140 px. Grouping the three "who is involved" pages under *About* and the three "being there" pages under *Attend* keeps seven top-level targets.
-- Submit and Call for papers stay top-level because they serve the site's main goal.
+- Seven flat links fit the header from 1140 px in both languages, so nothing needs grouping. The earlier design grouped pages under *About* and *Attend* disclosure menus to fit eleven pages; with eight, the groups hid links for no gain, and the audit of 9 Dec 2026 removed them (PRD D12; the disclosure-navigation script is deleted).
+- Submit and Call for papers come first because they serve the site's main goal.
 
 ### Behaviour
 
-- **Desktop (≥ 1140 px):** horizontal nav. Disclosure menus follow the WAI-ARIA *Disclosure Navigation Menu* pattern: a `<button aria-expanded>` toggles a list of links. They open on click or Enter/Space, not on hover (hover menus fail older users with unsteady pointers). Esc closes and returns focus to the button.
-- **Below 1140 px:** a "Menu / القائمة" button opens a full-height panel (native `<dialog>` with `showModal()`, which gives focus trapping and Esc for free). The panel lists all pages: Home and the five direct items first, then the pages of each group under its heading (the footer site map's order), plus the language links. A visible Close button, Esc and a click on the backdrop close it; focus returns to the Menu button.
-- **Current page:** `aria-current="page"` and a 2 px underline in `--action`, the same colour as every link. Gold stays inside the logo ([anti-slop rules](../design/anti-slop-rules.md) §3). When the current page sits inside a disclosure group (About, Attend), the group's button carries the same underline, so the visitor sees where they are while the list is closed.
-- **No JavaScript:** desktop disclosure lists render expanded under their headings in the footer sitemap; the menu button links to the footer sitemap (`#site-map`). Nothing is unreachable without JS.
+- **Desktop (≥ 1140 px):** a horizontal row of the seven links, plain anchors.
+- **Below 1140 px:** a "Menu / القائمة" button opens a full-height panel (native `<dialog>` with `showModal()`, which gives focus trapping and Esc for free). The panel lists Home first, then the seven links (the footer site map's order), plus the language links. A visible Close button, Esc and a click on the backdrop close it; focus returns to the Menu button.
+- **Current page:** `aria-current="page"` and a 2 px underline in `--action`, the same colour as every link. Gold stays inside the logo ([anti-slop rules](../design/anti-slop-rules.md) §3).
+- **No JavaScript:** the menu button links to the footer site map (`#site-map`). Nothing is unreachable without JS.
 
 ## Header (every page)
 
-The IUL seal, the conference mark and the live title, the language links at the header's end, and the navigation. The language links show at every width, beside the Menu control on narrow screens, so a visitor in the wrong language can switch from the first screen. The live title shows from 768 px.
+The IUL seal, the conference mark and the live title, the language links at the header's end, and the navigation. The language links show at every width, beside the Menu control on narrow screens, so a visitor in the wrong language can switch from the first screen. The live title shows from 768 px. On `/fr/` the header is French (the brand title «L'humanité à l'ère de l'intelligence artificielle», the language links) and has no menu, since there are no other French pages.
 
 There is no "official website" strip (removed 26 Nov 2026, [rulebook V21](../design/anti-slop-rules.md)). A cloned site copies such a sentence word for word, so it tells a visitor nothing the browser's address bar doesn't. Why that is acceptable for security: [threat model T2](../architecture/threat-model.md).
 
@@ -73,15 +74,15 @@ There is no "official website" strip (removed 26 Nov 2026, [rulebook V21](../des
 ## Footer (every page)
 
 1. About line: full conference title, IUL, dates.
-2. Full site map (all pages, both groups): this is also the no-JS navigation.
-3. Contact: the heading "Contact" / «تواصل» and `conferences@iul.edu.lb` as a `mailto:` link. No sentence introducing the address (V21), no copy button (V19), and no phone line (the coordinators' numbers are on Contact). Same position on every page (WCAG 2.2 *Consistent Help*).
+2. Full site map (Home and the seven navigation pages, same labels as the header): this is also the no-JS navigation. `/fr/` has no site map.
+3. Contact: the heading "Contact" / «تواصل» and the conference email as a `mailto:` link, shown only once `site.contactEmail` is set. It is `null` until IUL confirms the mailbox exists (PRD O1, D12), so today the block is absent. No sentence introducing the address (V21), no copy button (V19), and no phone line (the coordinators' numbers are on Contact).
 4. Arabic footer only: the tagline «معرفة تتجدّد… وإنسانية تقود» (design-system §1).
-5. Legal line: "© 2027 Islamic University of Lebanon". The site's privacy facts are recorded in the [architecture overview](../architecture/overview.md), not narrated in the footer (V21).
+5. Legal line: "© 2026 Islamic University of Lebanon" (in French on `/fr/`). The site's privacy facts are recorded in the [architecture overview](../architecture/overview.md), not narrated in the footer (V21).
 
 ## Persistent "dates + submit" element
 
 Taken from CSNet's always-visible important-dates box, adapted:
-- **Home, desktop:** the navy submission block in the hero (status sentence with the deadline and, at most, a small days-left note; submit button; link to the full call).
+- **Home, desktop:** the navy submission block in the hero (status sentence with the deadline; submit button; link to the full call).
 - **Inner pages, desktop ≥ 960 px:** a compact version of the same block in a side column on *Call for papers*, *Submit* and *Dates*. Other pages rely on the Submit item in the navigation.
 - **Where each submit control goes:** The sticky bar and the nav's Submit item go to the Submit page; the submission block's button goes straight to the form.
 - **All pages, below 960 px:** a sticky bottom bar with the next deadline and a link to the Submit page. Pages reserve its height (`scroll-padding-bottom`) so it never hides a focused element (WCAG 2.2 *Focus Not Obscured*). On Home the bar stays hidden while the submission block is on screen or still below it; on Call for papers it hides while the closing call to action is on screen (a small script; without JavaScript the bar always shows). The Submit page has no bar, since the bar links to it (decided 2 Dec 2026). The bar leaves after the abstract deadline (12 January 2027, Beirut time), since its job is getting abstracts in.

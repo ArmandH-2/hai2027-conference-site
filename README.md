@@ -6,7 +6,7 @@ The site presents the conference and sends authors to the official submission sy
 
 ## Status
 
-All pages are built, in Arabic under `/ar/` and English under `/en/`: Home, the call for papers, Submit, key dates, program, keynotes, committees, partners, venue, attending and contact. Also built: share cards, a sitemap with language alternates, a print stylesheet for the call, and a single-file fallback for WordPress while the `/conferences/hai2027/` folder does not exist yet ([ADR 0006](docs/architecture/adr/0006-hosting-and-deploy.md)). Deploying to `iul.edu.lb` waits on IUL IT (PRD O1). Progress per milestone: the [implementation plan](docs/plans/2026-11-25-implementation-plan.md).
+Eight pages are built in each of Arabic (`/ar/`) and English (`/en/`), 16 in all, plus the French call at `/fr/`: Home, the call for papers, Submit, key dates, program, committees, venue and contact. Keynote speakers, partners and registration pages return when the organizers supply their content (PRD D12). Also built: share cards, a sitemap with language alternates, a print stylesheet for the call, and a single-file fallback for WordPress while the `/conferences/hai2027/` folder does not exist yet ([ADR 0006](docs/architecture/adr/0006-hosting-and-deploy.md)). Deploying to `iul.edu.lb` waits on IUL IT (PRD O1). Progress per milestone: the [implementation plan](docs/plans/2026-11-25-implementation-plan.md).
 
 ### Releases
 

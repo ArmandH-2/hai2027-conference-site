@@ -22,7 +22,7 @@ For every element (section, label, icon, colour, border, animation, sentence), w
 | V2 | **Pills and badges with dots** ("• Open", "• Next", "• To be announced", "NEW") | Status as a plain sentence in the text: "Abstract submission is open until 12 January 2027." At most one status statement per page, and only for a live status. |
 | V3 | **A coloured bar on one side of a box** (left or top stripe on a card or notice) | A full thin border, a tinted background, or plain bold text. Most notices need no box at all. |
 | V4 | **Grids of identical cards** (icon or label on top, title, a few lines, "+ 4 more") | Content set as text: lists, tables, headings with paragraphs. A card only for an object that is separately clickable and genuinely self-contained. Never cards inside cards. |
-| V5 | **Big-number hero / stat tiles** (huge "49" + small "days left", rows of figures) | The deadline as a date in a sentence. A countdown, if kept at all, is a line of text, not a display number. |
+| V5 | **Big-number hero / stat tiles** (huge "49" + small "days left", rows of figures) | The deadline as a date in a sentence. No countdown at all (removed 9 Dec 2026, PRD D12); never a display number. |
 | V6 | **1-2-3 step rows** with large numerals | Use numbers only when order matters and the steps aren't already shown somewhere else. Our steps are the key dates, so show them once, as a table. |
 | V7 | **Horizontal dot timelines / steppers** | A table: date, what happens. The official call already presents the dates as a table. |
 | V8 | **Arrows bolted onto links** ("Venue and travel →") | Underlined link text that says where it goes. No arrow glyphs on links or buttons. |
@@ -31,7 +31,7 @@ For every element (section, label, icon, colour, border, animation, sentence), w
 | V11 | Scroll-triggered fade/slide-in, hover lift on cards, count-up numbers, pulsing or blinking dots, marquees, parallax, decorative motion of any kind | Content visible on load. Motion only as feedback to an action (hover colour, focus, open/close), ≤ 200 ms, off under `prefers-reduced-motion`. |
 | V12 | Emoji anywhere | Words, or a Tabler icon where V9 allows one. |
 | V13 | Invented imagery: AI illustrations, stock "people at laptops", 3D shapes, robots and brains, decorative circuit linework | Real photos of the Wardaniyeh campus and past IUL conferences once supplied. Until then, no imagery. Typography carries the page. |
-| V14 | **"Coming soon" / "To be announced" cards on the Home page** | Home shows only real, available content. The TBA pages exist (decision D6) and say plainly when they will be filled, but Home doesn't advertise them. |
+| V14 | **"Coming soon" / "To be announced" cards on the Home page** | Home shows only real, available content. Pages without content are not built (decision D12; Program is one dated sentence), and Home doesn't advertise them. |
 | V15 | Identical section rhythm: every section = centred heading + grey intro line + grid, separated only by alternating background colours | Sections shaped by their content: a table for dates, a list for themes, prose for conditions. One section clearly leads; others support it. |
 | V16 | Small light-grey text for anything the reader needs (patronage, organisers, conditions) | Body colour at body size. Muted colour only for metadata that can be skipped. |
 | V17 | Two equal-weight buttons side by side ("Submit" / "Learn more") | One primary action per view. Secondary paths are text links. |

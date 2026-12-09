@@ -18,7 +18,7 @@ Owner: [PRD §4](docs/product/prd.md#4-audiences).
 
 - **Prospective authors** (primary): faculty and doctoral researchers in Arabic literature, humanities, law and political science, in Lebanon, the Arab region and abroad. Job: understand the call and submit an abstract by 12 January 2027. Many are senior, non-technical, and reading on a phone after following a WhatsApp link.
 - **Accepted authors:** need the full-paper deadline, guidelines, program and venue, and certainty that a page is current.
-- **Attendees:** students, faculty, judges and guests; need date, venue, directions and free registration.
+- **Attendees:** students, faculty, judges and guests; need date, venue, directions and the program.
 - **Partner institutions and journals:** judge the conference's seriousness.
 - **Organizers and the web team:** change a date or link safely in one place.
 
@@ -39,7 +39,7 @@ Visitors arrive from links shared in WhatsApp groups, email and university socia
 - Static pages only: no backend, login, forms, cookies, analytics or third-party requests. The site collects no personal data.
 - Arabic (default, right to left) and English are complete; one French call-for-papers page, from the official page's French section.
 - The submission link (Microsoft CMT) is one config value.
-- Pages without content yet (program, keynotes, partners, registration) show a designed "to be announced" state, never placeholder text.
+- Pages without content are not built until the organizers supply it (keynotes, partners, registration; PRD D12). Program is one dated sentence. No placeholder text.
 - Undecided, waiting on the organizers: [PRD open items O1–O11](docs/product/prd.md#8-open-items-owner-needed-by) (upload method, French text, photos and vector seal, Latin name spellings, phone, attendee form, guidelines, program, keynotes, partners, seal guidelines, announcing the official URL).
 
 ## Brand Commitments
@@ -58,7 +58,7 @@ Endorsed sub-brand of the Islamic University of Lebanon: the conference keeps it
 2. Trust is shown, not claimed: the university's domain in the address bar, the seal and the plain official content do the work.
 3. One source per fact: dates, links and people live once and render everywhere.
 4. Arabic is the original, not a translation; English is its equal.
-5. Honest gaps over filler: an unannounced item says what will appear and when.
+5. Honest gaps over filler: an item with a known date says so in one sentence; an item with none has no page yet.
 
 ## Accessibility & Inclusion
 

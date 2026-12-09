@@ -31,19 +31,13 @@ Arabic is the default language and is written right to left (RTL). English and F
 - Every rendered date is wrapped in `<time datetime="2027-01-12">`.
 - Implementation: a small formatter with the two Arabic month arrays (the `ar-LB` locale in `Intl.DateTimeFormat` returns only the Levantine names); `Intl` for English and French.
 
-## Plurals and counts
+## Counts
 
-Arabic has 6 plural categories. Counts like "days left" use `Intl.PluralRules('ar')`:
+The site shows no counts that change with a number (the "days left" countdown and its plural-forms helper were removed on 9 Dec 2026, PRD D12). Arabic has 6 plural categories; if a count returns, use `Intl.PluralRules('ar')` with one string per category, and never concatenate Arabic words in a component.
 
-| n | Category | Days left |
-|---|---|---|
-| 1 | one | يوم واحد متبقٍّ |
-| 2 | two | يومان متبقيان |
-| 3–10 | few | 3 أيام متبقية |
-| 11–99 | many | 48 يومًا متبقيًا |
-| 100+ | other | 100 يوم متبقٍّ |
+## Dates and line breaks
 
-Strings live in the locale file as one entry per category; components never concatenate Arabic words.
+A date binds its day to the month with a no-break space, so no line ends on a bare day number ("12 كانون الثاني" and "12 January" stay together).
 
 ## Mixed-direction text (bidi)
 
@@ -67,4 +61,4 @@ Strings live in the locale file as one entry per category; components never conc
 - Every page in AR and EN at 360 px and 1366 px.
 - No arrow glyphs on links or buttons; nothing positioned with `left`/`right`.
 - Every email, URL and product name inside Arabic text renders with punctuation on the correct side.
-- Dates show both month names; counts use the right plural form at 1, 2, 3, 11 and 100.
+- Dates show both month names, and no line ends on a bare day number.

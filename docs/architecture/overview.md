@@ -12,18 +12,14 @@ flowchart LR
   team([Web team])
 
   site[HAI 2027 website<br/>static pages on iul.edu.lb]
-  forms[(Microsoft Forms<br/>attendee registration)]
   cmt[(Microsoft CMT<br/>submissions and peer review)]
-  mail[(conferences@iul.edu.lb<br/>IUL Microsoft 365 mailbox)]
   gh[(GitHub repository + Actions)]
   iul[(IUL web server<br/>serves /conferences/hai2027/)]
 
   author -->|reads| site
   attendee -->|reads| site
   site -.->|link| cmt
-  site -.->|mailto link| mail
   author -->|submits| cmt
-  attendee -->|registers| forms
   org -->|change requests| team
   team -->|edits content, reviews PRs| gh
   gh -->|build artefact| team
@@ -40,8 +36,8 @@ flowchart LR
 | Astro build | Astro (static output), Tailwind v4, Tabler Icons, Fontsource | Renders `dist/` per locale; validates content; checks links | No |
 | CI | GitHub Actions | Build, tests, axe, Lighthouse budgets, link check, secret scan, dependency audit, CodeQL | No (no deploy secrets in CI unless ADR 0006's option B is chosen) |
 | Static site | HTML/CSS/JS/fonts/images on the IUL server under `/conferences/hai2027/` | What visitors download | No |
-| Browser runtime | ~1 KB scripts | Menu dialog, disclosure menus, days-left, next milestone | No (nothing stored, nothing sent) |
-| Microsoft Forms / CMT | SaaS, IUL tenant / Microsoft Research | Collect submissions, registrations; review | Yes, outside our system |
+| Browser runtime | ~1 KB scripts | Menu dialog, current submission state, next milestone | No (nothing stored, nothing sent) |
+| Microsoft CMT | SaaS, Microsoft Research | Collect submissions; review | Yes, outside our system |
 
 ## Trust boundaries
 
@@ -56,8 +52,8 @@ flowchart TB
   subgraph TB3[Boundary 3: visitor's browser]
     page[Rendered page]
   end
-  subgraph TB4[Boundary 4: Microsoft, controlled by IUL tenant admins / Microsoft]
-    ms[Forms / CMT]
+  subgraph TB4[Boundary 4: Microsoft, controlled by Microsoft]
+    ms[CMT]
   end
   dist -->|manual or scripted upload| served
   served -->|HTTPS| page
@@ -73,15 +69,14 @@ flowchart TB
 
 - **Reading the site:** browser → IUL server (`GET` static files). IUL's server logs IP addresses and user agents (IUL's existing logging; we add nothing).
 - **Submitting:** visitor clicks a link → the browser navigates to `cmt3.research.microsoft.com`. Our site sends no data with the navigation; `rel="noreferrer"` stops the referring URL from being sent.
-- **Registering to attend:** same, to the organizers' Microsoft Form.
-- **Contacting:** `mailto:` opens the visitor's own mail program.
+- **Contacting:** the site lists the coordinators' phone numbers as `tel:` links. A `mailto:` link for the conference mailbox is added only once IUL confirms the address (PRD O1, D12).
 
 The site stores nothing and sends nothing. There are no cookies, no localStorage, no analytics.
 
 ## Build-time guarantees (fail the build)
 
 1. Content files match their schemas (dates are ISO dates, every locale has every key, URLs are URLs).
-2. Every external URL in the built HTML has a hostname on the allowlist: `iul.edu.lb`, `forms.cloud.microsoft`, `forms.office.com`, `cmt3.research.microsoft.com`, `privacy.microsoft.com`, `www.openstreetmap.org` / `maps.google.com` (venue link), plus partner domains added with their entries. The only other link types are `mailto:` to one `@iul.edu.lb` address and `tel:` to one Lebanese number (`+961`, no extension).
+2. Every external URL in the built HTML has a hostname on the allowlist: `iul.edu.lb`, `forms.cloud.microsoft`, `forms.office.com`, `cmt3.research.microsoft.com`, `www.openstreetmap.org` / `maps.google.com` (venue link), plus partner domains added with their entries. The only other link types are `mailto:` to one `@iul.edu.lb` address and `tel:` to one Lebanese number (`+961`, no extension).
 3. No `<script>` with inline code, no inline `style` attributes, no `http:` URLs, no third-party `src`.
 4. Every page has `lang`, `dir`, title, description, canonical and hreflang.
 

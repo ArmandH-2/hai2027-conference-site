@@ -51,3 +51,5 @@ The PRD's success criteria and the UX docs set checkable targets: zero axe viola
 - Screenshot goldens must be regenerated in CI when the design changes on purpose.
 - CodeQL, code-scanning upload, branch protection and secret-scanning push protection are free because the repository is public (made public on 25 Nov 2026 for that reason, after a history scan). The CodeQL workflow and the detector's SARIF upload depend on that; if the repository ever goes private on the free plan, they must be removed and `main` protection becomes a team rule.
 - The owner waived an automated AI pull-request review for this static site on 26 Nov 2026, and every CI job above stays. The code review and the security review run on every branch diff before merge stand in for it.
+
+Update 2026-12-09: the plurals unit tests were removed with `src/lib/plural.ts`.

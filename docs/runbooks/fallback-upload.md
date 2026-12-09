@@ -76,7 +76,7 @@ A different hash means something between WordPress and the visitor changed the f
 Then open both URLs in a browser, on a phone and on a computer:
 
 - the page is styled, in its fonts;
-- the submission block shows the days left;
+- the submission block shows the deadline;
 - the language link opens the other file;
 - the navigation links jump to the call, Submit and the key dates;
 - the developer console (F12) shows no Content Security Policy errors.
