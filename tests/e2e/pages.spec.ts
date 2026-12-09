@@ -29,6 +29,32 @@ for (const locale of LOCALES) {
     await expect(themes(page).first()).toHaveAttribute('open', '');
   });
 
+  // Where the themes fold, one is open at a time. Opening the second closes the first, which sits above it, and the
+  // heading the reader clicked stays where it was instead of jumping up by the first theme's height.
+  for (const [where, route, viewport] of [
+    ['Home', 'home', { width: 1280, height: 900 }],
+    ['the call on a phone', 'call-for-papers', { width: 360, height: 740 }],
+  ] as const) {
+    test(`on ${where}, opening a theme closes the open one and keeps the clicked heading in place (${locale})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`${BASE}/${locale}/${route === 'home' ? '' : `${route}/`}`);
+      const all = page.locator('.theme-list > li > details');
+      if (!(await all.first().evaluate((details: HTMLDetailsElement) => details.open))) {
+        await all.first().locator('summary').click();
+      }
+      const second = all.nth(1).locator('summary');
+      await second.evaluate((summary) => window.scrollTo(0, summary.getBoundingClientRect().top + window.scrollY - 400));
+      const before = await second.evaluate((summary) => summary.getBoundingClientRect().top);
+      await second.click();
+      await expect(all.nth(1)).toHaveAttribute('open', '');
+      await expect(page.locator('.theme-list > li > details[open]')).toHaveCount(1);
+      const after = await second.evaluate((summary) => summary.getBoundingClientRect().top);
+      expect(Math.abs(after - before)).toBeLessThan(2);
+    });
+  }
+
   test(`call for papers: the sticky bar steps aside for the closing call to action (${locale}, 360 px)`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(`${BASE}/${locale}/call-for-papers/`);
