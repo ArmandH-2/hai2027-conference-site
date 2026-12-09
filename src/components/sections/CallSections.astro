@@ -4,7 +4,6 @@
 import LegalArticles from '../LegalArticles.astro';
 import Notice from '../Notice.astro';
 import ThemeList from '../ThemeList.astro';
-import Verse from '../Verse.astro';
 import DatedText from '../DatedText.astro';
 import { site } from '../../config/site';
 import { pageContent } from '../../lib/content';
@@ -29,7 +28,6 @@ const Sub = `h${level + 1}` as 'h3' | 'h4';
   {call.invitation.paragraphs.map((paragraph) => <p><DatedText locale={locale} text={paragraph} iso={start} end={end} /></p>)}
   <Sub>{call.preamble.heading}</Sub>
   {call.preamble.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-  {call.verse && <Verse {...call.verse} />}
 </section>
 
 <section class="section" aria-labelledby="question">
@@ -70,4 +68,5 @@ const Sub = `h${level + 1}` as 'h3' | 'h4';
   {call.review.map((paragraph) => <p>{paragraph}</p>)}
   <Notice lead={call.publication.caveat} rest={call.publication.caveatRest} />
   <p>{call.publication.proceedings}</p>
+  {call.publication.journals.map((line) => <p>{line}</p>)}
 </section>

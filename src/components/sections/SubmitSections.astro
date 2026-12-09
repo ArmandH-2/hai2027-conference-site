@@ -1,16 +1,8 @@
 ---
-// The Submit page's sections, from "before you submit" to the contact address: on the Submit page, and inside the
-// single-file fallback one heading level down (ADR 0006).
-import ExternalAction from '../ExternalAction.astro';
-import MailLink from '../MailLink.astro';
-import TbaParagraph from '../TbaParagraph.astro';
-import { milestones } from '../../config/dates';
-import { links } from '../../config/links';
-import { t } from '../../i18n';
+// The Submit page's sections: what to prepare, the steps on Microsoft CMT, and the acknowledgment CMT requires. On the
+// Submit page, and inside the single-file fallback one heading level down (ADR 0006).
 import { pageContent } from '../../lib/content';
 import type { SiteLocale } from '../../lib/routes';
-import { isShown } from '../../lib/schedule';
-import { domainOf } from '../../lib/url';
 
 interface Props {
   locale: SiteLocale;
@@ -20,20 +12,17 @@ interface Props {
 
 const { locale, level = 2 } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
-const ui = t(locale);
 const submit = await pageContent(locale, 'submit');
 const call = await pageContent(locale, 'call-for-papers');
-// The address authors should see in their browser, from the link itself (threat model T2).
-const [beforeDomain, afterDomain] = ui.submit.securityNote.split('{domain}');
-// The last abstract rule is about the full paper, which has its own section here.
-const before = call.abstractRules.slice(0, -1);
 ---
 
 <section class="section" aria-labelledby="before">
   <H id="before">{submit.before.heading}</H>
   <ul class="reading-list">
-    {before.map((item) => <li>{item}</li>)}
+    {call.abstractRules.slice(0, -1).map((item) => <li>{item}</li>)}
   </ul>
+  {/* The last rule says how the full paper follows; the call sets it the same way, under its list. */}
+  <p>{call.abstractRules.at(-1)}</p>
 </section>
 
 <section class="section" aria-labelledby="steps">
@@ -43,34 +32,9 @@ const before = call.abstractRules.slice(0, -1);
   </ol>
 </section>
 
-<section class="section" aria-labelledby="data">
-  <H id="data">{submit.data.heading}</H>
-  <p>{ui.privacy.formNote}</p>
-  <p>
-    <ExternalAction href={links.microsoftPrivacy} label={ui.privacy.policyLink} variant="link" />
-  </p>
-  <p>{beforeDomain}<bdi dir="ltr">{domainOf(links.submission)}</bdi>{afterDomain}</p>
-</section>
-
-<section
-  class="section"
-  aria-labelledby="full-paper"
-  data-show-until={milestones.decision}
-  hidden={!isShown(new Date(), null, milestones.decision)}
->
-  <H id="full-paper">{submit.fullPaper.heading}</H>
-  {/* The contact address follows in its own section. */}
-  <TbaParagraph locale={locale} text={ui.tba.fullPaper} email={false} />
-</section>
-
 <section class="section" aria-labelledby="cmt">
   <H id="cmt">{submit.cmtAcknowledgment.heading}</H>
   <p lang="en" dir="ltr">
     {submit.cmtAcknowledgment.text}
   </p>
-</section>
-
-<section class="section" aria-labelledby="help">
-  <H id="help">{ui.footer.contact}</H>
-  <p><MailLink /></p>
 </section>

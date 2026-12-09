@@ -2,7 +2,7 @@
 # are from docs/ux/page-specs.md (Submit).
 page: submit
 title: "التقديم · مؤتمر الإنسانية في عصر الذكاء الاصطناعي"
-description: "ما يلزم تحضيره قبل تقديم ملخص إلى مؤتمر الإنسانية في عصر الذكاء الاصطناعي، وأين تذهب بياناتك."
+description: "ما يلزم تحضيره قبل تقديم ملخص إلى مؤتمر الإنسانية في عصر الذكاء الاصطناعي، وخطوات التقديم عبر Microsoft CMT."
 updated: "2026-12-08"
 
 heading: "التقديم"
@@ -15,8 +15,6 @@ steps:
     - "اختيار Create New Submission."
     - "إدخال عنوان البحث والملخص وبيانات المؤلفين واختيار المحور المناسب."
     - "رفع الملف المطلوب، مراجعة البيانات، ثم إرسال المشاركة قبل الموعد النهائي."
-data: { heading: "أين تذهب بياناتك" }
-fullPaper: { heading: "الورقة البحثية الكاملة" }
 cmtAcknowledgment:
   heading: "إقرار Microsoft CMT"
   text: "The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support."

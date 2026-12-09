@@ -17,21 +17,16 @@ export const ar = {
   },
   nav: {
     label: 'التنقل الرئيسي',
-    groups: { about: 'عن المؤتمر', attend: 'الحضور' },
     links: {
       home: 'الرئيسية',
       'call-for-papers': 'دعوة للمشاركة',
       submit: 'التقديم',
-      dates: 'المواعيد',
+      dates: 'المواعيد الأساسية',
       program: 'البرنامج',
-      keynotes: 'المتحدثون الرئيسيون',
       committees: 'اللجان',
-      partners: 'الشركاء والمجلات',
-      venue: 'المكان والسفر',
-      attend: 'التسجيل للحضور',
-      contact: 'تواصل',
+      venue: 'المكان',
+      contact: 'تواصل معنا',
     },
-    remote: 'المشاركة عن بُعد',
   },
   menu: { open: 'القائمة', close: 'إغلاق' },
   pages: {
@@ -40,11 +35,8 @@ export const ar = {
     submit: 'التقديم',
     dates: 'المواعيد الأساسية',
     program: 'البرنامج',
-    keynotes: 'المتحدثون الرئيسيون',
     committees: 'اللجان',
-    partners: 'الشركاء والمجلات',
     venue: 'المكان والسفر',
-    attend: 'التسجيل للحضور',
     contact: 'تواصل معنا',
   },
   footer: {
@@ -53,15 +45,13 @@ export const ar = {
     siteMap: 'خريطة الموقع',
     contact: 'تواصل',
     tagline: 'معرفة تتجدّد… وإنسانية تقود',
-    copyright: '© 2027 الجامعة الإسلامية في لبنان',
+    copyright: '© 2026 الجامعة الإسلامية في لبنان',
     frenchCall: 'Appel à communications',
   },
   submit: {
     action: 'تقديم ملخص',
     readCall: 'اقرأ دعوة المشاركة كاملة',
     reminderLabel: 'تذكير بموعد تقديم الملخصات',
-    securityNote:
-      'لا يطلب هذا الموقع كلمة مرور أبدًا. قدّم الملخص عبر النموذج المرتبط بهذه الصفحة فقط، على {domain}، وتجاهل أي رسالة بريد تطلب منك التقديم في مكان آخر.',
   },
   print: { submitAt: 'رابط التقديم:', website: 'الموقع الإلكتروني:' },
   status: {
@@ -81,26 +71,11 @@ export const ar = {
   dates: {
     columns: { date: 'التاريخ', event: 'الحدث' },
     next: 'التالي',
-    daysLeft: {
-      one: 'يوم واحد متبقٍّ',
-      two: 'يومان متبقيان',
-      few: '{n} أيام متبقية',
-      many: '{n} يومًا متبقيًا',
-      other: '{n} يوم متبقٍّ',
-    },
-    lastDay: 'اليوم آخر يوم لاستلام الملخصات',
   },
   tba: {
-    program: 'يُصدر البرنامج العلمي النهائي وتعليمات العروض في {date}.',
-    keynotes: 'يُعلن عن المتحدثين الرئيسيين فور تأكيد مشاركتهم.',
-    fullPaper: 'تُرسل التعليمات مع إشعار القبول وتُنشر هنا.',
-    registration: 'يُفتح باب التسجيل فور اعتماد المنظمين للنموذج.',
+    program: 'يُنشر البرنامج العلمي النهائي وتعليمات العروض في {date}.',
   },
   updated: { label: 'آخر تحديث: {date}' },
   onThisPage: 'في هذه الصفحة',
-  privacy: {
-    formNote: 'تدير Microsoft النموذج لصالح الجامعة الإسلامية في لبنان، ولا يطّلع هذا الموقع على ما تُدخله ولا يحفظه.',
-    policyLink: 'بيان الخصوصية لدى Microsoft',
-  },
-  notFound: { message: 'هذه الصفحة غير موجودة.' },
+  notFound: { message: 'الصفحة غير موجودة.' },
 } satisfies UiStrings;

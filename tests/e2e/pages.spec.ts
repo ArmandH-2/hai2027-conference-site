@@ -54,7 +54,7 @@ for (const locale of LOCALES) {
     await expect(page.locator('dl.committee')).toBeVisible();
   });
 
-  test(`venue has the remote participation section the navigation links to (${locale})`, async ({ page }) => {
+  test(`venue has its remote participation section (${locale})`, async ({ page }) => {
     await page.goto(`${BASE}/${locale}/venue/#remote`);
     await expect(page.locator('h2#remote')).toBeVisible();
   });

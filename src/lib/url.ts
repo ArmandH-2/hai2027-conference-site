@@ -46,8 +46,3 @@ export function assertAllowedUrls(
     throw new Error(`URLs not on the hostname allowlist: ${bad.join(', ')}`);
   }
 }
-
-/** Hostname for display next to a link, so visitors see where it leads. */
-export function domainOf(url: string): string {
-  return new URL(url).hostname;
-}

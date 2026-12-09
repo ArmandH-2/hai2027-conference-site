@@ -1,32 +1,22 @@
 ---
-// Home's "Attending" section: in person, and remotely for researchers outside Lebanon. The single-file fallback
-// shows it without the links, because the Venue page does not exist beside it (ADR 0006).
-import DatedText from '../DatedText.astro';
-import { site } from '../../config/site';
+// Home's "Attending" section: who may take part remotely, with the link to the Venue page (the venue and days are in
+// the hero facts). The single-file fallback shows it without the link, because the Venue page does not exist beside
+// it (ADR 0006).
 import { pageContent } from '../../lib/content';
 import { pagePath, type SiteLocale } from '../../lib/routes';
 
 interface Props {
   locale: SiteLocale;
-  /** Links to the Venue page and its #remote section. */
+  /** The link to the Venue page. */
   links?: boolean;
 }
 
 const { locale, links = true } = Astro.props;
 const home = await pageContent(locale, 'home');
-const { start, end } = site.conference;
 ---
 
 <section class="section" aria-labelledby="attending-heading">
   <h2 id="attending-heading">{home.attending.heading}</h2>
-  <div class="home-attend">
-    <div>
-      <p><DatedText locale={locale} text={home.attending.inPerson} iso={start} end={end} /></p>
-      {links && <a href={pagePath(locale, 'venue')}>{home.attending.venueLink.label}</a>}
-    </div>
-    <div>
-      <p>{home.attending.remote}</p>
-      {links && <a href={pagePath(locale, 'venue', home.attending.remoteLink.hash)}>{home.attending.remoteLink.label}</a>}
-    </div>
-  </div>
+  <p>{home.attending.remote}</p>
+  {links && <p><a href={pagePath(locale, 'venue')}>{home.attending.venueLink.label}</a></p>}
 </section>

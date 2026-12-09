@@ -13,10 +13,15 @@ for (const route of CONTENT_ROUTES) {
     const footer = page.locator('footer.site-footer');
     const isArabic = route.startsWith(`${BASE}/ar/`);
 
-    // The contact link carries the configured address, wrapped for bidi isolation.
+    // The contact link carries the configured address, wrapped for bidi isolation; with no confirmed address
+    // (src/config/site.ts) there is no mailto: link anywhere on the page.
     const mail = footer.locator('a[href^="mailto:"]');
-    await expect(mail).toHaveAttribute('href', `mailto:${site.contactEmail}`);
-    await expect(mail.locator('bdi[lang="en"][dir="ltr"]')).toHaveText(site.contactEmail);
+    if (site.contactEmail) {
+      await expect(mail).toHaveAttribute('href', `mailto:${site.contactEmail}`);
+      await expect(mail.locator('bdi[lang="en"][dir="ltr"]')).toHaveText(site.contactEmail);
+    } else {
+      await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    }
 
     // The site map is the no-JS navigation: it holds a link to every page of this locale.
     const map = page.locator('nav#site-map');
@@ -24,9 +29,9 @@ for (const route of CONTENT_ROUTES) {
     for (const target of PAGES) {
       await expect(map.locator(`a[href="${BASE}${pagePath(isArabic ? 'ar' : 'en', target)}"]`).first()).toBeAttached();
     }
-    // It names pages by their titles ("Key dates"), not the header's shorter labels ("Dates").
+    // It names pages with the header's labels, so one page has one name in the frame.
     const locale = isArabic ? 'ar' : 'en';
-    await expect(map.locator(`a[href="${BASE}${pagePath(locale, 'dates')}"]`)).toHaveText(t(locale).pages.dates);
+    await expect(map.locator(`a[href="${BASE}${pagePath(locale, 'venue')}"]`)).toHaveText(t(locale).nav.links.venue);
     await expect(map.locator(`a[href^="${BASE}/${isArabic ? 'en' : 'ar'}/"]`)).toHaveCount(0);
     await expect(map.locator('a[aria-current="page"]')).toHaveCount(1);
     await expect(map.locator('a[aria-current="page"]')).toHaveAttribute('href', route);

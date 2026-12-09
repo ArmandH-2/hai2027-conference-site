@@ -123,8 +123,9 @@
   --fw-small: 500;
   --tracking-display: -0.01em;
   --tracking-h2: -0.005em;
-  /* Reading width, about 65 characters (docs/ux/responsive.md). */
-  --measure: 65ch;
+  /* Reading width, about 65 to 75 characters (docs/ux/responsive.md): IBM Plex Serif's ch (the width of a zero) is
+     wider than its average letter, so 58ch, not 65ch, keeps lines under 80 characters, French included. */
+  --measure: 58ch;
 }
 
 /* §3: Latin fragments on an Arabic page (a paper title, a name) are set in IBM Plex Sans, so an Arabic page

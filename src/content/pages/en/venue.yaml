@@ -1,11 +1,13 @@
-# From the administration's official conference page (8 Dec 2026), English section (venue and format). The in-person sentence is Home's
-# (home.yaml) and the travel line the call's (call-for-papers.yaml), so each is written once.
+# From the administration's official conference page (8 Dec 2026), English section (venue and format). The travel line is the
+# call's (call-for-papers.yaml), so it is written once.
 page: venue
 title: "Venue and travel · HAI 2027"
 description: "Where the HAI 2027 conference takes place, at the Wardaniyeh Branch, and who can take part remotely."
 updated: "2026-12-08"
 
-venue: { heading: "Venue" }
+venue:
+  heading: "Venue"
+  text: "The conference is held in person at the Islamic University of Lebanon complex, Wardaniyeh Branch, on Wednesday and Thursday, {date}."
 gettingThere: { heading: "Getting there", mapLink: "Wardaniyeh Branch on OpenStreetMap" }
 remote:
   heading: "Remote participation"

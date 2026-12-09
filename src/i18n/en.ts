@@ -17,21 +17,16 @@ export const en = {
   },
   nav: {
     label: 'Main',
-    groups: { about: 'About', attend: 'Attend' },
     links: {
       home: 'Home',
       'call-for-papers': 'Call for papers',
       submit: 'Submit',
-      dates: 'Dates',
+      dates: 'Key dates',
       program: 'Program',
-      keynotes: 'Keynote speakers',
       committees: 'Committees',
-      partners: 'Partners and journals',
-      venue: 'Venue and travel',
-      attend: 'Register to attend',
+      venue: 'Venue',
       contact: 'Contact',
     },
-    remote: 'Remote participation',
   },
   menu: { open: 'Menu', close: 'Close' },
   pages: {
@@ -40,11 +35,8 @@ export const en = {
     submit: 'Submit',
     dates: 'Key dates',
     program: 'Program',
-    keynotes: 'Keynote speakers',
     committees: 'Committees',
-    partners: 'Partners and journals',
     venue: 'Venue and travel',
-    attend: 'Register to attend',
     contact: 'Contact',
   },
   footer: {
@@ -53,15 +45,13 @@ export const en = {
     siteMap: 'Site map',
     contact: 'Contact',
     tagline: 'Knowledge renewed, humanity leading',
-    copyright: '© 2027 Islamic University of Lebanon',
+    copyright: '© 2026 Islamic University of Lebanon',
     frenchCall: 'Appel à communications',
   },
   submit: {
     action: 'Submit an abstract',
     readCall: 'Read the full call for papers',
     reminderLabel: 'Abstract deadline reminder',
-    securityNote:
-      'This website never asks for a password. Submit only through the form linked on this page, on {domain}, and ignore emails that ask you to submit anywhere else.',
   },
   print: { submitAt: 'Submit at:', website: 'Website:' },
   status: {
@@ -79,25 +69,13 @@ export const en = {
     past: 'Conference held',
   },
   dates: {
-    columns: { date: 'Date', event: 'What happens' },
+    columns: { date: 'Date', event: 'Milestone' },
     next: 'next',
-    daysLeft: {
-      one: '{n} day left',
-      other: '{n} days left',
-    },
-    lastDay: 'Today is the last day to submit abstracts',
   },
   tba: {
-    program: 'The final scientific program and presentation guidelines are published on {date}.',
-    keynotes: 'Keynote speakers are announced once confirmed.',
-    fullPaper: 'Guidelines are sent with the acceptance notice and published here.',
-    registration: 'Registration opens once the organizers confirm the form.',
+    program: 'The final scientific program and presentation guidelines will be published on {date}.',
   },
   updated: { label: 'Last updated: {date}' },
   onThisPage: 'On this page',
-  privacy: {
-    formNote: 'Microsoft runs the form for the Islamic University of Lebanon. This website does not see or store what you enter.',
-    policyLink: 'Microsoft privacy statement',
-  },
-  notFound: { message: 'This page doesn’t exist.' },
+  notFound: { message: 'Page not found.' },
 } satisfies UiStrings;

@@ -1,8 +1,0 @@
-# From docs/ux/page-specs.md (Register to attend). "Attendance is free" is the call's first fee line.
-page: attend
-title: "التسجيل للحضور · مؤتمر الإنسانية في عصر الذكاء الاصطناعي"
-description: "التسجيل لحضور مؤتمر الإنسانية في عصر الذكاء الاصطناعي دون تقديم بحث. الحضور مجاني."
-updated: "2026-12-02"
-
-who: "هذا التسجيل مخصّص لمن يحضر المؤتمر دون تقديم بحث. لا يسجّل الباحثون هنا، فتقديم الملخص يسجّلهم."
-action: "سجّل للحضور"

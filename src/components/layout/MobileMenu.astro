@@ -2,23 +2,20 @@
 import Icon from '../Icon.astro';
 import LanguageLinks from './LanguageLinks.astro';
 import { t } from '../../i18n';
-import type { NavItem } from '../../lib/navigation';
+import type { NavLink } from '../../lib/navigation';
 import { pagePath, type PageId, type SiteLocale } from '../../lib/routes';
 
 interface Props {
-  locale: SiteLocale | 'fr';
+  locale: SiteLocale;
   page: PageId;
-  items: NavItem[];
+  items: NavLink[];
 }
 
 const { locale, page, items } = Astro.props;
-const uiLocale = locale === 'fr' ? 'en' : locale;
-const ui = t(uiLocale);
-const home = { label: ui.nav.links.home, href: pagePath(uiLocale, 'home'), current: page === 'home' };
-// The panel lists every page: the direct links first (Home leads), then each group under its heading,
-// the same order as the footer site map.
-const links = [home, ...items.flatMap((item) => (item.kind === 'link' ? [item] : []))];
-const groups = items.flatMap((item) => (item.kind === 'group' ? [item] : []));
+const ui = t(locale);
+const home = { label: ui.nav.links.home, href: pagePath(locale, 'home'), current: page === 'home' };
+// The panel lists every page, Home first, in the same order as the footer site map.
+const links = [home, ...items];
 ---
 
 {/* Below 1140 px. Without JavaScript the control is a link to the footer site map; menu.ts swaps in the
@@ -50,22 +47,6 @@ const groups = items.flatMap((item) => (item.kind === 'group' ? [item] : []));
           ))
         }
       </ul>
-      {
-        groups.map((group) => (
-          <div class="menu-dialog__group">
-            <h2 id={`menu-${group.id}`}>{group.label}</h2>
-            <ul class="menu-dialog__list" aria-labelledby={`menu-${group.id}`}>
-              {group.links.map((link) => (
-                <li>
-                  <a href={link.href} aria-current={link.current ? 'page' : undefined}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
     </nav>
     <LanguageLinks locale={locale} page={page} />
   </div>

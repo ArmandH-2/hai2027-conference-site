@@ -1,5 +1,5 @@
 # From the administration's official conference page (8 Dec 2026), French section. The article numbers are not on that page;
-# they are the same as on the Arabic and English calls. The page has no verse.
+# they are the same as on the Arabic and English calls.
 page: call-for-papers
 title: "Appel à communications · Colloque HAI 2027"
 description: "Appel à communications pour le colloque scientifique international à comité de lecture « L’humanité à l’ère de l’intelligence artificielle »"
@@ -134,6 +134,9 @@ publication:
   caveat: "L’acceptation du résumé ou la présentation de la recherche lors du colloque ne vaut pas acceptation définitive pour publication."
   caveatRest: "Aucune recherche n’est publiée qu’après avoir rempli les conditions, effectué toutes les modifications demandées et fait approuver sa version finale."
   proceedings: "Les recherches remplissant les conditions sont publiées dans les actes du colloque, dotés d’un numéro ISBN."
+  journals:
+    - "Les revues à comité de lecture participant au colloque seront annoncées dans une circulaire ultérieure (publication gratuite ou subventionnée)."
+    - "Les recherches retenues pour leur excellence scientifique, selon des critères annoncés, seront dévoilées pendant le colloque et proposées à la publication dans des revues à comité de lecture. Le colloque prend en charge les frais de publication des recherches subventionnées dans la limite du budget alloué, sous réserve du respect des exigences de la revue et de son acceptation définitive."
 
 dateLabels:
   abstract-deadline: "Date limite de réception des résumés"

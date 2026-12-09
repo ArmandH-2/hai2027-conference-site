@@ -1,5 +1,5 @@
 /* The pages after Home (docs/ux/page-specs.md): the page header and "Last updated", the call for papers with its side
-   column, LegalArticles and Verse (design-system §6), the committee table, and the 404 page. No cards or boxes:
+   column, LegalArticles (design-system §6), the committee table, and the 404 page. No cards or boxes:
    each block takes the shape of its content. */
 
 @layer components {
@@ -64,39 +64,6 @@
     font-family: var(--font-display);
     font-weight: 600;
     color: var(--heading);
-  }
-
-  /* §6 Verse: the two hemistichs on their own lines, set off by rules above and below. */
-  .verse {
-    display: grid;
-    gap: var(--space-3);
-    max-inline-size: var(--measure);
-    padding-block: var(--space-6);
-    border-block: 1px solid var(--line);
-  }
-
-  .verse blockquote {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .verse__arabic {
-    display: grid;
-    gap: var(--space-1);
-    font-family: var(--font-reading);
-    font-size: var(--fs-lead);
-    line-height: var(--lh-lead);
-    color: var(--heading);
-  }
-
-  .verse__translation {
-    font-style: italic;
-  }
-
-  .verse figcaption {
-    font-family: var(--font-display);
-    font-size: var(--fs-small);
-    line-height: var(--lh-small);
   }
 
   /* Call for papers: one reading column on phones; from 960 px a side column with the deadline and the section

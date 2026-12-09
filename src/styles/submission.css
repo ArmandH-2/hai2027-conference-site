@@ -31,16 +31,6 @@
     font-weight: 600;
   }
 
-  /* "(N days left)": a quiet line in body size, never a display number (rulebook V5). */
-  .submission__days {
-    display: block;
-    margin-block-start: var(--space-2);
-    font-family: var(--font-reading);
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
-    font-weight: 400;
-  }
-
   .submission .btn {
     margin-block-start: var(--space-2);
   }

@@ -11,8 +11,7 @@ interface Props {
 }
 
 const { locale, page, href } = Astro.props;
-// The French page has no strings of its own yet; the names below are the same in every locale.
-const ui = t(locale === 'fr' ? 'en' : locale);
+const ui = t(locale);
 
 // Each language is named in itself, so the visitor can find it without reading the current one.
 const links = [

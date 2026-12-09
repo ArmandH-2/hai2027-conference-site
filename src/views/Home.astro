@@ -1,9 +1,8 @@
 ---
 // Home (docs/ux/page-specs.md): from "what is this?" to the submit link in one screen, then the question,
-// themes, key dates and how to attend. Copy comes from the content files, dates from src/config/dates.ts.
+// themes, key dates and who may attend remotely. Copy comes from the content files, dates from src/config/dates.ts.
 import DatesTable from '../components/DatesTable.astro';
 import JsonLd from '../components/JsonLd.astro';
-import Notice from '../components/Notice.astro';
 import SubmissionBlock from '../components/SubmissionBlock.astro';
 import ThemeList from '../components/ThemeList.astro';
 import HomeAttending from '../components/sections/HomeAttending.astro';
@@ -72,7 +71,6 @@ const event = {
       <div class="home-dates">
         <DatesTable locale={locale} labels={call.dateLabels} />
         <div class="home-dates__notes">
-          <Notice lead={call.publication.caveat} rest={call.publication.caveatRest} />
           <p>{call.publication.proceedings}</p>
           <p>
             {home.dates.abstractLength}{' '}

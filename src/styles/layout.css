@@ -201,76 +201,27 @@
   .main-nav__item {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-1);
     min-block-size: var(--control-min-size);
-    padding: 0;
-    background: none;
-    border: 0;
     color: var(--heading);
     font-family: var(--font-display);
     font-size: var(--fs-body);
     line-height: var(--lh-h3);
     font-weight: 600;
     text-decoration-line: none;
-    cursor: pointer;
   }
 
   .main-nav__item:hover {
     color: var(--action);
   }
 
-  .main-nav__item[aria-expanded="true"] .main-nav__chevron {
-    transform: rotate(180deg);
-  }
-
-  .main-nav__group {
-    position: relative;
-  }
-
-  /* §4: the open disclosure list floats above the page, so it is a surface with the one shadow. */
-  .main-nav__menu {
-    position: absolute;
-    inset-block-start: 100%;
-    inset-inline-start: calc(-1 * var(--space-4));
-    z-index: 1;
-    min-inline-size: max-content;
-    margin: 0;
-    padding-block: var(--space-2);
-    list-style: none;
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-surface);
-    box-shadow: var(--shadow-float);
-  }
-
-  .main-nav__menu a {
-    display: flex;
-    align-items: center;
-    min-block-size: var(--control-min-size);
-    padding-inline: var(--space-4);
-    color: var(--heading);
-    font-family: var(--font-display);
-    font-size: var(--fs-body);
-    line-height: var(--lh-h3);
-    font-weight: 600;
-    text-decoration-line: none;
-  }
-
-  .main-nav__menu a:hover {
-    background-color: var(--tint);
-    color: var(--action);
-  }
-
-  /* Current page: aria-current plus a 2 px --action underline (design-system §2). A group whose list holds the
-     current page underlines its button too, so the current place shows while the list is closed. */
-  :is(.main-nav, .menu-dialog) [aria-current="page"],
-  .main-nav__item[data-current] {
+  /* Current page: aria-current plus a 2 px --action underline (design-system §2). */
+  :is(.main-nav, .menu-dialog) [aria-current="page"] {
     text-decoration-line: underline;
     text-decoration-color: var(--action);
     text-decoration-thickness: 2px;
   }
 
-  .main-nav :is([aria-current="page"], [data-current]) {
+  .main-nav [aria-current="page"] {
     text-underline-offset: 0.45em;
   }
 
@@ -318,18 +269,6 @@
     gap: var(--space-6);
   }
 
-  .menu-dialog__group {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .menu-dialog__group h2 {
-    margin: 0;
-    font-size: var(--fs-h3);
-    line-height: var(--lh-h3);
-    font-weight: 600;
-  }
-
   .menu-dialog__list {
     margin: 0;
     padding: 0;
@@ -348,7 +287,6 @@
 
   /* §4 motion: open menus fade in, only for visitors who have not asked for reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
-    .main-nav__menu,
     .menu-dialog[open] {
       transition: opacity var(--duration-menu) var(--ease);
 
@@ -393,24 +331,15 @@
     font-weight: 600;
   }
 
+  /* One column on phones; from 768 px the about text, the site map and the contact (once confirmed) share a row. */
   .site-footer__grid {
     display: grid;
     gap: var(--space-12);
 
     @variant tablet {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
       column-gap: var(--space-6);
-    }
-
-    @variant desktop {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
-    }
-  }
-
-  /* Without the site map (the single-file fallback), the about text and the contact share the row. */
-  .site-footer__grid--no-map {
-    @variant desktop {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -422,26 +351,6 @@
     align-content: start;
   }
 
-  .site-footer__about,
-  .site-footer__contact {
-    @variant tablet {
-      grid-column: 1 / -1;
-    }
-
-    @variant desktop {
-      grid-column: auto;
-    }
-  }
-
-  .site-footer__map {
-    @variant tablet {
-      grid-column: span 3;
-      grid-template-columns: subgrid;
-      grid-template-rows: auto auto;
-      grid-auto-flow: column;
-    }
-  }
-
   .site-footer__title {
     font-family: var(--font-display);
     font-size: var(--fs-h3);
@@ -449,6 +358,7 @@
     font-weight: 600;
   }
 
+  /* One column, so the links read top to bottom in the menu's order in both directions. */
   .site-footer__map ul {
     display: grid;
     gap: var(--space-2);
@@ -462,15 +372,6 @@
     font-family: var(--font-display);
     font-weight: 600;
     line-height: var(--lh-h3);
-  }
-
-  /* Stacked on phones a group heading needs room above it; in columns it sits level with the others. */
-  .site-footer__map h3 {
-    padding-block-start: var(--space-4);
-
-    @variant tablet {
-      padding-block-start: 0;
-    }
   }
 
   .site-footer__legal {

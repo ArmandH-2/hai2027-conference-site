@@ -40,14 +40,8 @@ const homeSchema = z.strictObject({
   question: z.strictObject({ heading: text, invitation: text }),
   themes: z.strictObject({ heading: text }),
   dates: z.strictObject({ heading: text, abstractLength: text, abstractLink: link }),
-  attending: z.strictObject({
-    heading: text,
-    /** {date} is the conference days. */
-    inPerson: text.includes('{date}'),
-    venueLink: link,
-    remote: text,
-    remoteLink: link,
-  }),
+  /** Who may take part remotely, with the link to the Venue page; the venue itself is in the facts above. */
+  attending: z.strictObject({ heading: text, remote: text, venueLink: link }),
 });
 
 const themeSchema = z.strictObject({
@@ -66,11 +60,6 @@ const callForPapersSchema = z.strictObject({
   summary: text.includes('{date}').includes('{deadline}'),
   invitation: z.strictObject({ heading: text, paragraphs: z.array(text).length(3) }),
   preamble: z.strictObject({ heading: text, paragraphs: z.array(text).length(3) }),
-  /**
-   * Al-Mutanabbi's verse: the two hemistichs in Arabic, then the English translation (English page only). The official
-   * French section has no verse, so the French page has none.
-   */
-  verse: z.strictObject({ hemistichs: z.tuple([text, text]), translation: text.optional(), attribution: text }).optional(),
   headings: z.strictObject({
     question: text,
     objectives: text,
@@ -101,6 +90,8 @@ const callForPapersSchema = z.strictObject({
     caveat: text,
     caveatRest: text,
     proceedings: text,
+    /** The partnership section's two publication lines: the partner journals, then the papers chosen for excellence. */
+    journals: z.tuple([text, text]),
   }),
   /** The label of every key date, by milestone id; the dates themselves are in src/config/dates.ts. */
   dateLabels: z.strictObject(Object.fromEntries(KEY_DATE_IDS.map((id) => [id, text])) as Record<(typeof KEY_DATE_IDS)[number], typeof text>),
@@ -119,8 +110,6 @@ const submitSchema = z.strictObject({
     /** The exact sequence on Microsoft CMT, as the official page gives it. */
     cmt: z.array(text).length(5),
   }),
-  data: section,
-  fullPaper: section,
   /** Microsoft's own English wording, required because the conference uses CMT; shown in English on both languages. */
   cmtAcknowledgment: z.strictObject({ heading: text, text }),
 });
@@ -132,9 +121,9 @@ const datesSchema = z.strictObject({
   note: text,
 });
 
-/** Pages whose copy is all in the UI strings and config today (the to-be-announced states). */
-const metaOnlySchema = z.strictObject({
-  page: z.enum(['program', 'keynotes']),
+/** The Program page's copy is in the UI strings and its date in config until the organizers publish the program. */
+const programSchema = z.strictObject({
+  page: z.literal('program'),
   ...meta,
 });
 
@@ -160,29 +149,14 @@ const committeesSchema = z.strictObject({
   scientific: z.strictObject({ heading: text, text }),
 });
 
-const partnersSchema = z.strictObject({
-  page: z.literal('partners'),
-  ...meta,
-  paragraphs: z.array(text).length(3),
-});
-
 const venueSchema = z.strictObject({
   page: z.literal('venue'),
   ...meta,
-  venue: section,
+  /** {date} is the conference days. */
+  venue: z.strictObject({ heading: text, text: text.includes('{date}') }),
   gettingThere: z.strictObject({ heading: text, mapLink: text }),
   remote: z.strictObject({ heading: text, text }),
   travel: section,
-});
-
-const attendSchema = z.strictObject({
-  page: z.literal('attend'),
-  ...meta,
-  /** Who registers here, and that authors do not. */
-  who: text,
-  action: text,
-  /** What happens on the day; given by the organizers with the form. */
-  onTheDay: text.optional(),
 });
 
 export const pageSchema = z.discriminatedUnion('page', [
@@ -190,12 +164,10 @@ export const pageSchema = z.discriminatedUnion('page', [
   callForPapersSchema,
   submitSchema,
   datesSchema,
-  metaOnlySchema,
+  programSchema,
   contactSchema,
   committeesSchema,
-  partnersSchema,
   venueSchema,
-  attendSchema,
 ]);
 
 export type PageContent = z.infer<typeof pageSchema>;
@@ -203,12 +175,10 @@ export type HomeContent = z.infer<typeof homeSchema>;
 export type CallForPapersContent = z.infer<typeof callForPapersSchema>;
 export type SubmitContent = z.infer<typeof submitSchema>;
 export type DatesContent = z.infer<typeof datesSchema>;
-export type MetaOnlyContent = z.infer<typeof metaOnlySchema>;
+export type ProgramContent = z.infer<typeof programSchema>;
 export type ContactContent = z.infer<typeof contactSchema>;
 export type CommitteesContent = z.infer<typeof committeesSchema>;
-export type PartnersContent = z.infer<typeof partnersSchema>;
 export type VenueContent = z.infer<typeof venueSchema>;
-export type AttendContent = z.infer<typeof attendSchema>;
 
 const LOCALES = ['ar', 'en'] as const;
 /** French exists only as the call for papers (PRD O2). */

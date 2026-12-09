@@ -1,0 +1,27 @@
+---
+// Program (docs/ux/page-specs.md, decision D6): until the organizers publish it, one dated sentence saying when, the
+// convention of university conference sites. No card, pill or placeholder box.
+import DatedText from '../components/DatedText.astro';
+import { milestones } from '../config/dates';
+import { t } from '../i18n';
+import ContentPage from '../layouts/ContentPage.astro';
+import { pageContent } from '../lib/content';
+import { pagePath, type SiteLocale } from '../lib/routes';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const content = await pageContent(locale, 'program');
+---
+
+<ContentPage locale={locale} page="program" meta={content}>
+  <section class="section">
+    <p><DatedText locale={locale} text={ui.tba.program} iso={milestones.programPublished} /></p>
+    <p>
+      <a href={pagePath(locale, 'dates')}>{ui.pages.dates}</a>
+    </p>
+  </section>
+</ContentPage>

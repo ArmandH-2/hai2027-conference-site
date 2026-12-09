@@ -10,12 +10,12 @@ export type ReadAsset = (urlPath: string) => Buffer;
 
 /**
  * Faces a language's file leaves out, as the site's fonts test expects of its pages: an Arabic page never draws
- * IBM Plex Serif, and an English one draws no Arabic UI face (the call's Arabic verse needs Noto Naskh Arabic).
+ * IBM Plex Serif, and an English one draws no Arabic face.
  * Inlined fonts ship whether a page draws them or not, so the file carries only its own.
  */
 const UNUSED_FONT: Record<SiteLocale, RegExp> = {
   ar: /\/ibm-plex-serif-[^/)]*\.woff2/,
-  en: /\/ibm-plex-sans-arabic-[^/)]*\.woff2/,
+  en: /\/[^/)]*-arabic-[^/)]*\.woff2/,
 };
 
 const MIME: Record<string, string> = {

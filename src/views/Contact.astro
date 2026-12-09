@@ -1,7 +1,7 @@
 ---
-// Contact (docs/ux/page-specs.md): the conference address as a mailto: link with no sentence introducing it, then the
-// three coordinators as the official page lists them, each number a tel: link. No form: the site collects no data.
-import MailLink from '../components/MailLink.astro';
+// Contact (docs/ux/page-specs.md): the conference address as a mailto: link with no sentence introducing it, once IUL
+// confirms it (src/config/site.ts), then the three coordinators as the official page lists them, each number a tel:
+// link. No form: the site collects no data.
 import { site, telHref } from '../config/site';
 import ContentPage from '../layouts/ContentPage.astro';
 import { pageContent } from '../lib/content';
@@ -16,9 +16,15 @@ const contact = await pageContent(locale, 'contact');
 ---
 
 <ContentPage locale={locale} page="contact" meta={contact}>
-  <section class="section">
-    <p class="contact-address"><MailLink /></p>
-  </section>
+  {
+    site.contactEmail && (
+      <section class="section">
+        <p class="contact-address">
+          <a href={`mailto:${site.contactEmail}`} dir="ltr">{site.contactEmail}</a>
+        </p>
+      </section>
+    )
+  }
 
   <section class="section" aria-labelledby="coordinators">
     <h2 id="coordinators">{contact.heading}</h2>
