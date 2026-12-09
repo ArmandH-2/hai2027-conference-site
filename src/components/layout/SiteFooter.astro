@@ -18,10 +18,14 @@ const ui = t(locale);
 // The French call has no site of its own to map: its footer names the conference and the university only.
 const map =
   siteMap && locale !== 'fr'
-    ? [
-        { href: pagePath(locale, 'home'), label: t(locale).nav.links.home, current: page === 'home' },
-        ...navItems(t(locale), locale, page ?? 'home').map((link) => ({ ...link, current: link.current && page !== null })),
-      ]
+    ? {
+        label: t(locale).footer.siteMap,
+        frenchCall: t(locale).footer.frenchCall,
+        links: [
+          { href: pagePath(locale, 'home'), label: t(locale).nav.links.home, current: page === 'home' },
+          ...navItems(t(locale), locale, page ?? 'home').map((link) => ({ ...link, current: link.current && page !== null })),
+        ],
+      }
     : null;
 const current = (isCurrent: boolean) => (isCurrent ? 'page' : undefined);
 
@@ -39,11 +43,11 @@ const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');
         {locale === 'ar' && <p>{t('ar').footer.tagline}</p>}
       </div>
       {map && (
-      <nav id="site-map" class="site-footer__map" aria-label={t(locale as 'ar' | 'en').footer.siteMap}>
-        <h2>{t(locale as 'ar' | 'en').footer.siteMap}</h2>
+      <nav id="site-map" class="site-footer__map" aria-label={map.label}>
+        <h2>{map.label}</h2>
         <ul>
           {
-            map.map((link) => (
+            map.links.map((link) => (
               <li>
                 <a href={link.href} aria-current={current(link.current)}>
                   {link.label}
@@ -55,7 +59,7 @@ const [beforeDates, afterDates] = ui.footer.aboutPlace.split('{dates}');
             FR_PUBLISHED && (
               <li>
                 <a href={FR_PATH} lang="fr" hreflang="fr">
-                  {t(locale as 'ar' | 'en').footer.frenchCall}
+                  {map.frenchCall}
                 </a>
               </li>
             )
