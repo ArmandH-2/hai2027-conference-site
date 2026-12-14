@@ -69,8 +69,8 @@ describe('nextWindows', () => {
 
   it('marks exactly one milestone as next on any day up to the conference', () => {
     expect(nextOn('2026-12-01T10:00:00Z')).toEqual(['abstract-deadline']);
-    expect(nextOn('2027-01-12T20:00:00Z')).toEqual(['abstract-deadline']);
-    expect(nextOn('2027-01-13T08:00:00Z')).toEqual(['decision']);
+    expect(nextOn('2027-01-20T20:00:00Z')).toEqual(['abstract-deadline']);
+    expect(nextOn('2027-01-21T08:00:00Z')).toEqual(['decision']);
     expect(nextOn('2027-03-18T10:00:00Z')).toEqual(['conference']);
   });
 
