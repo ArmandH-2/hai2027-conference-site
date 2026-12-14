@@ -3,7 +3,7 @@
  * or computes with: the browser schedule script imports it too, which a content file could not serve.
  */
 export const milestones = {
-  abstractDeadline: '2027-01-12',
+  abstractDeadline: '2027-01-20',
   decision: '2027-01-25',
   fullPaperDeadline: '2027-03-01',
   programPublished: '2027-03-11',

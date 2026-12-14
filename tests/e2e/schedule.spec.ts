@@ -8,7 +8,7 @@ const BASE = '/conferences/hai2027';
 const home = (locale: 'ar' | 'en') => `${BASE}${pagePath(locale, 'home')}`;
 // Beirut is UTC+2 in winter. Each instant is written in the zone it is about.
 const DEC_1_BEIRUT = new Date('2026-12-01T12:00:00+02:00');
-const JAN_12_NOON_BEIRUT = new Date('2027-01-12T12:00:00+02:00');
+const JAN_20_NOON_BEIRUT = new Date('2027-01-20T12:00:00+02:00');
 
 const block = (page: Page) => page.locator('[data-submission-block]');
 const bar = (page: Page) => page.locator('[data-submit-bar]');
@@ -19,12 +19,12 @@ test('on 1 December 2026 the block is open and names the deadline, with no count
   await page.goto(home('ar'));
   await expect(shownState(page)).toHaveCount(1);
   await expect(shownState(page)).toHaveAttribute('data-panel-state', 'open');
-  await expect(shownState(page)).toContainText('باب تقديم الملخصات مفتوح حتى 12 كانون الثاني (يناير) 2027');
+  await expect(shownState(page)).toContainText('باب تقديم الملخصات مفتوح حتى 20 كانون الثاني (يناير) 2027');
   await expect(shownState(page)).not.toContainText('متبق');
 });
 
 test('on the deadline day the block is still open', async ({ page }) => {
-  await page.clock.setFixedTime(JAN_12_NOON_BEIRUT);
+  await page.clock.setFixedTime(JAN_20_NOON_BEIRUT);
   await page.goto(home('en'));
   await expect(shownState(page)).toHaveAttribute('data-panel-state', 'open');
 });
@@ -32,11 +32,11 @@ test('on the deadline day the block is still open', async ({ page }) => {
 test.describe('a visitor in Los Angeles', () => {
   test.use({ timezoneId: 'America/Los_Angeles', viewport: { width: 360, height: 640 } });
 
-  test('sees submission closed at 14:30 local on 12 January, already the 13th in Beirut', async ({ page }) => {
-    await page.clock.setFixedTime(new Date('2027-01-12T14:30:00-08:00'));
+  test('sees submission closed at 14:30 local on 20 January, already the 21st in Beirut', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-01-20T14:30:00-08:00'));
     await page.goto(home('en'));
     await expect(shownState(page)).toHaveAttribute('data-panel-state', 'awaiting-decision');
-    await expect(shownState(page)).toContainText('Abstract submission closed on 12 January 2027');
+    await expect(shownState(page)).toContainText('Abstract submission closed on 20 January 2027');
     await expect(block(page).getByRole('link', { name: 'Submit an abstract' })).toBeHidden();
 
     // The deadline has passed, so the bar's call to submit an abstract is gone on every page.
@@ -100,7 +100,7 @@ test('without JavaScript the block shows the absolute deadline and the bar alway
 
   // The build-time state; the build runs before the deadline, so it is the open one.
   await expect(shownState(page)).toHaveAttribute('data-panel-state', 'open');
-  await expect(shownState(page).locator('time[datetime="2027-01-12"]')).toHaveText('12 January 2027');
+  await expect(shownState(page).locator('time[datetime="2027-01-20"]')).toHaveText('20 January 2027');
 
   await expect(bar(page)).toBeVisible();
   await context.close();

@@ -38,7 +38,7 @@ for (const locale of ['ar', 'en'] as const) {
     });
 
     test('moves the next marker once the abstract deadline has passed in Beirut', async ({ page }) => {
-      await page.clock.setFixedTime(new Date('2027-01-13T00:30:00+02:00'));
+      await page.clock.setFixedTime(new Date('2027-01-21T00:30:00+02:00'));
       await page.goto(home(locale));
       await expect(page.locator('.dates-table__next:visible')).toHaveCount(1);
       await expect(page.locator('.dates-table tbody tr').nth(1).locator('.dates-table__next')).toBeVisible();
