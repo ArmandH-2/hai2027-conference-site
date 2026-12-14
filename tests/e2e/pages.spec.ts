@@ -43,6 +43,10 @@ for (const locale of LOCALES) {
       const all = page.locator('.theme-list > li > details');
       if (!(await all.first().evaluate((details: HTMLDetailsElement) => details.open))) {
         await all.first().locator('summary').click();
+        // Let that click's toggle event run first: until it does, the page keeps its scroll position for the clicked
+        // heading and would undo the scroll below, which no reader can make within those few milliseconds.
+        await expect(all.first()).toHaveAttribute('open', '');
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       }
       const second = all.nth(1).locator('summary');
       await second.evaluate((summary) => window.scrollTo(0, summary.getBoundingClientRect().top + window.scrollY - 400));
