@@ -9,6 +9,10 @@ overrides:
   # minimatch 10, GHSA-g3hv-75wg-m249. glob 14 keeps the plain `glob(path)` call linkinator makes.
   # Remove this once a linkinator release depends on glob >= 14.0.2.
   linkinator>glob: 14.0.6
+  # css-what < 8.1.0 is affected by GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff. It is reached
+  # through cheerio (the built-site guard) and astro > svgo, both build-time only. Their latest releases still ask for
+  # css-what 6; the build, the built-site guard and every test pass on 8.1.0. Remove once they depend on >= 8.1.0.
+  css-what: 8.1.0
 auditConfig:
   ignoreGhsas:
     # glob <= 14.0.5 (moderate): an absolute `ignore` pattern is bypassed when the root or cwd path contains braces.
