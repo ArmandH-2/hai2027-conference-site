@@ -26,8 +26,13 @@ const siteCsp = {
   ],
 };
 
-const site = 'https://iul.edu.lb';
-const base = '/conferences/hai2027/';
+/**
+ * Where the site is served: the origin and the folder under it. IUL IT can build for another address without editing
+ * code, e.g. `SITE_ORIGIN=https://www.iul.edu.lb SITE_BASE=/hai2027/ pnpm build` (docs/runbooks/deploy.md). Every
+ * absolute URL, the sitemap, the CSP checks and the built-site guard read these two values.
+ */
+const site = process.env.SITE_ORIGIN || 'https://iul.edu.lb';
+const base = `/${(process.env.SITE_BASE || '/conferences/hai2027/').replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/');
 
 /** The call for papers in each language, for the sitemap: the same set every hreflang list carries. */
 const callForPapers = [
