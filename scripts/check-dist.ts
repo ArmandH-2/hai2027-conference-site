@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import astroConfig from '../astro.config.mjs';
 import { ALLOWED_HOSTS } from '../src/config/links.ts';
 import { checkCss } from './lib/css-rules.ts';
 import { checkHtml, type Violation } from './lib/dist-rules.ts';
@@ -21,10 +22,14 @@ for (const [kind, list] of [['HTML pages', pages], ['stylesheets', stylesheets]]
   }
 }
 
+// The site's own canonical, share and sitemap URLs name its host, which IT may set to another one (SITE_ORIGIN,
+// docs/runbooks/deploy.md), so the allowlist always includes it.
+const allowed = [...new Set([...ALLOWED_HOSTS, new URL(astroConfig.site!).hostname])];
+
 const byFile = new Map<string, Violation[]>();
 for (const file of [...pages, ...stylesheets]) {
   const text = readFileSync(dist + file, 'utf8');
-  const violations = file.endsWith('.css') ? checkCss(file, text) : checkHtml(file, text, ALLOWED_HOSTS);
+  const violations = file.endsWith('.css') ? checkCss(file, text) : checkHtml(file, text, allowed);
   if (violations.length > 0) byFile.set(file, violations);
 }
 
