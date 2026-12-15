@@ -6,11 +6,15 @@ The site presents the conference and sends authors to the official submission sy
 
 ## Status
 
-Eight pages are built in each of Arabic (`/ar/`) and English (`/en/`), 16 in all, plus the French call at `/fr/`: Home, the call for papers, Submit, key dates, program, committees, venue and contact. Keynote speakers, partners and registration pages return when the organizers supply their content (PRD D12). Also built: share cards, a sitemap with language alternates, a print stylesheet for the call, and a single-file fallback for WordPress while the `/conferences/hai2027/` folder does not exist yet ([ADR 0006](docs/architecture/adr/0006-hosting-and-deploy.md)). Deploying to `iul.edu.lb` waits on IUL IT (PRD O1). Progress per milestone: the [implementation plan](docs/plans/2026-11-25-implementation-plan.md).
+Eight pages are built in each of Arabic (`/ar/`) and English (`/en/`), 16 in all, plus the French call at `/fr/`: Home, the call for papers, Submit, key dates, program, committees, venue and contact. Keynote speakers, partners and registration pages return when the organizers supply their content (PRD D12). Also built: share cards, a sitemap with language alternates, a print stylesheet for the call, and a single-file fallback for WordPress while the `/conferences/hai2027/` folder does not exist yet ([ADR 0006](docs/architecture/adr/0006-hosting-and-deploy.md)). IUL IT deploys it: build and upload steps are in [`docs/runbooks/deploy.md`](docs/runbooks/deploy.md). Progress per milestone: the [implementation plan](docs/plans/2026-11-25-implementation-plan.md).
 
 ### Releases
 
 A release is a tag `vX.Y.Z` on a reviewed commit of `main`, published as a GitHub release. Publishing it runs `.github/workflows/release.yml`, which rebuilds that commit and attaches `dist.zip` and `dist.zip.sha256`: the exact files to upload, and the hash to check them against on the server.
+
+## Deploy
+
+See [`docs/runbooks/deploy.md`](docs/runbooks/deploy.md): choose the address (`SITE_ORIGIN` and `SITE_BASE`, default `https://iul.edu.lb/conferences/hai2027/`), run `pnpm build`, upload the contents of `dist/`.
 
 ## Develop
 
@@ -50,8 +54,8 @@ The pre-commit hook runs gitleaks on staged changes when gitleaks is installed.
 - Tailwind CSS v4 on native HTML elements (no component library) + [Tabler Icons](https://tabler.io/icons) ([ADR 0003](docs/architecture/adr/0003-components-and-icons.md))
 - Self-hosted fonts via Fontsource: IBM Plex Sans Arabic, Noto Naskh Arabic, IBM Plex Sans, IBM Plex Serif ([ADR 0004](docs/architecture/adr/0004-font-hosting.md))
 - Content in typed files in the repo, edited by the web team ([ADR 0005](docs/architecture/adr/0005-content-editing.md))
-- Deployed as static files under `iul.edu.lb/conferences/hai2027/` ([ADR 0006](docs/architecture/adr/0006-hosting-and-deploy.md))
+- Deployed as static files in a folder of `iul.edu.lb`, `/conferences/hai2027/` unless built for another address ([ADR 0006](docs/architecture/adr/0006-hosting-and-deploy.md))
 
 ## Team
 
-Built and maintained by the conference web team; repository owner [ArmandH-2](https://github.com/ArmandH-2). Content and approvals come from the conference's technical committee.
+Built by [SyntropyHQ](https://syntropyhq.co) ([ArmandH-2](https://github.com/ArmandH-2)) for the conference web team. Content and approvals come from the conference's technical committee.
